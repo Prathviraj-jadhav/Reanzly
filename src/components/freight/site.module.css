@@ -20,13 +20,40 @@
 .site :is(button, summary) {
   cursor: pointer;
 }
-.site :is(a, button):focus-visible {
+.site :is(a, button, summary):focus-visible {
   outline: 3px solid #119c76;
   outline-offset: 3px;
 }
-.site a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.site a {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site :is(a, button, summary) {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+}
+@media (hover: hover) {
+  .site a:not(.primary, .secondary, .card, .widget):hover,
+  .header nav button:hover,
+  .block summary:hover {
+    color: #007454;
+  }
+  .site a:is(.card, .widget):hover {
+    box-shadow:
+      0 0 0 2px #12826066,
+      0 6px 20px #0045360d;
+  }
+  .tabs a:hover,
+  .chat button:not([aria-pressed="true"]):hover {
+    background-color: #eaf7f0;
+  }
+}
+.header nav button[aria-expanded="true"],
+.block details[open] summary {
+  color: var(--green);
 }
 .site p {
   color: #515452;
@@ -178,7 +205,6 @@
     sans-serif;
   border-radius: 10px;
   border: 1px solid transparent;
-  transition: background 0.2s;
   text-decoration: none;
 }
 .site .primary {
@@ -455,7 +481,14 @@
   margin-top: 32px;
 }
 .block summary {
+  margin: -16px -24px;
+  padding: 16px 24px;
+  border-radius: inherit;
   font-weight: 600;
+}
+.block details[open] summary {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 .block details p {
   margin: 12px 0;
@@ -581,8 +614,6 @@
   min-height: 36px;
   font-weight: 600;
   color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .footerGrid h2 {
   margin: 0 0 10px;
@@ -600,9 +631,6 @@
   min-height: 31px;
   line-height: 1.35;
   padding-block: 4px;
-}
-.footerGrid a:hover {
-  color: var(--green);
 }
 .footerBase {
   display: flex;

@@ -29,7 +29,7 @@ export function Motion({ children }: { children: ReactNode }) {
                 if (entry.isIntersecting) tween.play();
                 else if (!el.contains(document.activeElement)) tween.reverse();
               },
-              { rootMargin: "-36px 0px" },
+              { rootMargin: "48px 0px" },
             );
             observer.observe(el);
             el.addEventListener("focusin", show);
