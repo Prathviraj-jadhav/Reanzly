@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   ShieldCheck,
   Database,
   LockKeyhole,
@@ -306,24 +307,31 @@ export function FreightSite({ page }: { page?: PageData }) {
           </aside>
         </main>
       </Motion>
-      <footer>
-        <div>
-          <Brand />
-          <p>The operating system for Indian freight.</p>
-          <a href="https://app.reanzly.com/login">Sign in to Reanzly</a>
-        </div>
-        {groups.map((g) => (
-          <div key={g.title}>
-            <strong>{g.title}</strong>
-            {g.links.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
+      <footer className={s.footer}>
+        <div className={s.footerGrid}>
+          <div className={s.identity}>
+            <Brand />
+            <p>The operating system for Indian freight.</p>
+            <a className={s.signIn} href="https://app.reanzly.com/login">
+              Sign in to Reanzly <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-        ))}
-        <div>
-          © Reanzly · <a href="mailto:hello@reanzly.com">hello@reanzly.com</a>
+          {groups.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <h2>{title}</h2>
+              <ul>
+                {links.map(({ href, label }) => (
+                  <li key={href}>
+                    <a href={href}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className={s.footerBase}>
+            <span>© {new Date().getFullYear()} Reanzly</span>
+            <a href="mailto:hello@reanzly.com">hello@reanzly.com</a>
+          </div>
         </div>
       </footer>
     </div>
