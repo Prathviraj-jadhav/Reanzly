@@ -66,17 +66,40 @@ function Actions({ links }: { links: LinkItem[] }) {
     </div>
   ) : null;
 }
+// The line and the position of the shipment share a single SVG coordinate system.
+function FreightRoute() {
+  return (
+    <div className={s.route} aria-hidden="true">
+      <svg viewBox="0 0 1200 370" preserveAspectRatio="none" fill="none">
+        <path
+          data-route
+          pathLength="1"
+          d="M105 110 C105 310 270 195 380 295 S745 359 858 295 S1080 312 1095 64"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <g data-shipment transform="translate(1095 64)">
+          <circle r="16" fill="currentColor" opacity=".14" />
+          <circle r="7" fill="currentColor" stroke="white" strokeWidth="3" />
+        </g>
+      </svg>
+      <span data-stop>Mumbai</span>
+      <span data-stop>Pune</span>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <>
-      <section className={s.hero}>
+      <section className={s.hero} data-hero>
         <span data-enter className={s.pill}>
           Trip management for fleet operators, brokers and 3PL teams
         </span>
-        <h1 data-enter>
-          The operating system
-          <br />
-          for Indian freight.
+        <h1>
+          <span data-enter>The operating system</span>{" "}
+          <span data-enter>for Indian freight.</span>
         </h1>
         <p data-enter>
           Dispatch, fleet, documents, billing, people and Rean AI work from one
@@ -91,9 +114,10 @@ function Hero() {
         <a className={s.trial} href="/plans">
           14-day free trial · Explore plans when you’re ready
         </a>
+        <FreightRoute />
         <Preview />
       </section>
-      <section className={s.trust}>
+      <section data-reveal className={s.trust}>
         <small>Replaces the patchwork</small>
         <div>
           {[
@@ -138,7 +162,7 @@ function Hero() {
               ],
             ] as const
           ).map(([Icon, title, copy, url]) => (
-            <a key={title} className={s.card} href={url}>
+            <a key={title} data-card className={s.card} href={url}>
               <Icon />
               <strong>{title}</strong>
               <p>{copy}</p>
@@ -153,7 +177,7 @@ function Content({ block: b }: { block: Block }) {
   const board = b.tag === "Planning" || b.tag === "Operations";
   const cards = b.cards.map((c, i) =>
     c.href && c.image ? (
-      <a key={c.title} href={c.href} className={s.widget}>
+      <a key={c.title} href={c.href} data-card className={s.widget}>
         <p>
           <strong>{c.title}</strong> {c.text}
         </p>
@@ -166,7 +190,7 @@ function Content({ block: b }: { block: Block }) {
         />
       </a>
     ) : (
-      <article key={c.id || c.title + i} id={c.id} className={s.card}>
+      <article key={c.id || c.title + i} id={c.id} data-card className={s.card}>
         {c.tag && <small>{c.tag}</small>}
         {c.title && <h3>{c.title}</h3>}
         {c.text && <p>{c.text}</p>}
@@ -294,7 +318,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           {(page?.blocks ?? home).map((b, i) => (
             <Content key={i} block={b} />
           ))}
-          <aside className={s.cta}>
+          <aside data-reveal className={s.cta}>
             <Image
               src="/freight/figma-lotus.png"
               width={60}

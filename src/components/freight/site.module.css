@@ -213,7 +213,8 @@
   background-size: 100% calc(100% + 92px);
   overflow: hidden;
   position: relative;
-  height: 968px;
+  isolation: isolate;
+  padding-bottom: 52px;
 }
 .pill {
   display: inline-block;
@@ -841,5 +842,140 @@
   }
   .walkthrough img {
     max-height: 310px;
+  }
+}
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 12;
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #054b3d, #09ad7b);
+}
+.hero h1 span {
+  display: block;
+}
+.hero h1 span:last-child {
+  color: #036049;
+}
+.hero .pill {
+  background: #ffffffcf;
+  border-color: #10553b21;
+  color: #124437;
+  box-shadow: 0 3px 12px #03362708;
+}
+.route {
+  position: relative;
+  pointer-events: none;
+  z-index: -1;
+  top: -326px;
+  height: 370px;
+  margin: 0 auto -370px;
+  max-width: 1460px;
+  color: #087353;
+}
+.route svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.route [data-route] {
+  opacity: 0.52;
+}
+.route [data-shipment] {
+  opacity: 0;
+}
+.route span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  left: 8.75%;
+  top: 110px;
+  transform: translate(-50%, -50%);
+  padding: 7px 14px;
+  border-radius: 24px;
+  background: #ffffffef;
+  border: 1px solid #10553b20;
+  box-shadow: 0 6px 24px #00413319;
+  font-weight: 550;
+  font-size: 13px;
+}
+.route span:last-child {
+  left: 91.25%;
+  top: 64px;
+}
+.route span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00765a;
+  box-shadow: 0 0 0 4px #39ca922a;
+}
+@media (max-width: 1050px) {
+  .route {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site :is(.primary, .secondary, .widget, .card:has(a), a.card) {
+    transition:
+      translate 0.25s,
+      box-shadow 0.25s,
+      background-color 0.25s;
+  }
+  .site :is(.primary, .secondary):not(:disabled):active {
+    translate: 0 1px;
+  }
+  @media (hover: hover) {
+    .site
+      :is(.primary, .secondary, .widget, .card:has(a), a.card):not(
+        :disabled
+      ):hover {
+      translate: 0 -3px;
+      box-shadow: 0 10px 25px #03443514;
+    }
+  }
+}
+@media print {
+  .progress,
+  .route {
+    display: none;
+  }
+}
+.preview [data-choice] {
+  position: relative;
+  isolation: isolate;
+}
+.preview [data-choice][aria-pressed="true"] {
+  background: transparent;
+  z-index: 1;
+}
+.preview [data-highlight] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green);
+  z-index: -1;
+  pointer-events: none;
+}
+.preview [data-screen] {
+  margin-top: 28px;
+}
+.preview .panel {
+  margin-top: 0;
+}
+.hero .panel {
+  outline: 6px solid #ffffff8a;
+  box-shadow:
+    0 28px 72px #034b3b24,
+    0 2px 6px #034b3b12;
+}
+@media (max-width: 720px) {
+  .preview [data-screen] {
+    margin-top: 18px;
   }
 }
