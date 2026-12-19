@@ -811,3 +811,35 @@
     transform: none !important;
   }
 }
+.walkthrough {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  align-items: center;
+  text-align: left;
+  gap: 28px;
+  padding: clamp(18px, 4vw, 48px);
+  min-height: 380px;
+}
+.walkthrough h3 {
+  margin: 10px 0;
+}
+.walkthrough img {
+  object-fit: contain;
+  max-height: 380px;
+  max-width: 100%;
+  width: auto;
+  margin: auto;
+}
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (max-width: 720px) {
+  .walkthrough {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .walkthrough img {
+    max-height: 310px;
+  }
+}

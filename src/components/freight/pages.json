@@ -4262,20 +4262,11 @@
         "id": "app-screens",
         "tag": "Inside the application",
         "title": "Take the dispatch desk.",
-        "intro": "Select a screen or watch a walkthrough of the trip and cost planners.",
+        "intro": "Follow a trip from the dispatch toolbar to the cost estimate, or select a step to inspect it.",
         "tool": "screens",
         "cards": [],
         "questions": [],
-        "actions": [
-          {
-            "label": "Plan trip video",
-            "href": "https://www.reanzly.com/assets/plan-trip.mp4"
-          },
-          {
-            "label": "Cost planner video",
-            "href": "https://www.reanzly.com/assets/cost-planner.mp4"
-          }
-        ],
+        "actions": [],
         "table": []
       },
       {

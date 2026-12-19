@@ -46,10 +46,41 @@ export function Questions() {
     </div>
   );
 }
+const steps = [
+  {
+    name: "Trips toolbar",
+    image: "register",
+    width: 775,
+    height: 96,
+    text: "Start at the dispatch desk. Choose Plan Trip to build a load or Cost Planner to review a lane.",
+  },
+  {
+    name: "Plan Trip",
+    image: "route",
+    width: 329,
+    height: 666,
+    text: "Assign a vehicle, check refrigeration and the previous odometer reading, then confirm the pickup location.",
+  },
+  {
+    name: "Choose a lane",
+    image: "cost",
+    width: 516,
+    height: 273,
+    text: "Set the origin and destination. This example follows a load from Mumbai to Pune.",
+  },
+  {
+    name: "Review the estimate",
+    image: "estimate",
+    width: 516,
+    height: 534,
+    text: "Check distance, movement, tolls and driver allowance before saving. Commercial amounts are masked in this example.",
+  },
+];
 export function Preview({ tour = false }: { tour?: boolean }) {
   const [index, setIndex] = useState(0);
   const root = useRef<HTMLDivElement>(null);
-  const names = tour ? ["Register", "Route", "Estimate", "Costs"] : labels;
+  const names = tour ? steps.map((step) => step.name) : labels;
+  const step = steps[index];
   useEffect(() => {
     if (
       !tour &&
@@ -92,25 +123,53 @@ export function Preview({ tour = false }: { tour?: boolean }) {
         ))}
       </div>
       <div data-panel key={index} className={s.panel}>
-        {index === 4 ? (
+        {tour ? (
+          <div className={s.walkthrough}>
+            <div aria-live="polite">
+              <small>
+                Step {index + 1} of {steps.length}
+              </small>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </div>
+            <Image
+              src={"/freight/app-" + step.image + ".jpg"}
+              width={step.width}
+              height={step.height}
+              alt={step.name + " in the Reanzly application"}
+              sizes="(max-width: 720px) 85vw, 540px"
+            />
+          </div>
+        ) : index === 4 ? (
           <Questions />
         ) : (
           <Image
             width={1568}
             height={735}
             loading={index === 0 && !tour ? "eager" : "lazy"}
-            src={
-              tour
-                ? "/freight/app-" +
-                  ["register", "route", "estimate", "cost"][index] +
-                  ".jpg"
-                : "/freight/figma-" + screens[index] + ".jpg"
-            }
+            src={"/freight/figma-" + screens[index] + ".jpg"}
             alt={"Reanzly " + names[index] + " screen"}
             sizes="(max-width: 1100px) 92vw, 1040px"
           />
         )}
       </div>
+      {tour && (
+        <div className={s.actions}>
+          <button
+            className={s.secondary}
+            onClick={() => setIndex(index - 1)}
+            disabled={index === 0}
+          >
+            Previous
+          </button>
+          <button
+            className={s.primary}
+            onClick={() => setIndex((index + 1) % steps.length)}
+          >
+            {index === steps.length - 1 ? "Start again" : "Next step"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
