@@ -36,7 +36,7 @@ import { MessageSquare, Loader2 } from "lucide-react";
  *   - authenticated + driver role → <DriverFieldApp />
  *   - authenticated + any other role → full desktop shell
  */
-export function AppShell() {
+export function AppShell({ children }: { children?: React.ReactNode }) {
   const { isAuthenticated, portal, currentRole, chatOpen, setChatOpen, activeView, marketingView, restoreSession } = useAppStore();
   // Offline-first: keep the sync store's online flag wired to the browser and
   // auto-flush the pending mutation queue when connectivity returns.
@@ -57,6 +57,7 @@ export function AppShell() {
   );
 
   // Boot splash - monochrome, matches design system.
+  if (!hydrated && children) return children;
   if (!hydrated) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background text-foreground">
@@ -87,6 +88,7 @@ export function AppShell() {
     // "auth" is now handled as a popup overlay inside LandingSite itself.
     // We render LandingSite for both "landing" and "auth" states so the
     // marketing page stays visible behind the auth modal.
+    if (children && marketingView === "landing") return children;
     return <LandingSite />;
   }
 

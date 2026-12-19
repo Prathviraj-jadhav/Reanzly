@@ -1,0 +1,62 @@
+"use client";
+import { useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { DeferredSection } from "../ui/deferred-section";
+import { Preview, Questions } from "./preview";
+import s from "./site.module.css";
+const loading = () => (
+  <div
+    role="status"
+    className="min-h-80 animate-pulse motion-reduce:animate-none"
+  >
+    Loading…
+  </div>
+);
+const Calculator = dynamic(() => import("./tools").then((m) => m.Calculator), {
+  loading,
+});
+const Contact = dynamic(() => import("./tools").then((m) => m.Contact), {
+  ssr: false,
+  loading,
+});
+const Memory = dynamic(() => import("./tools").then((m) => m.Memory), {
+  loading,
+});
+export function Tool({ name }: { name: string }) {
+  if (name === "screens") return <Preview tour />;
+  if (name === "ai") return <Questions />;
+  if (name === "contact") return <Contact />;
+  if (name === "memory") return <Memory />;
+  return (
+    <DeferredSection label="Cost estimator" minHeight="320px">
+      <Calculator roi={name === "roi"} />
+    </DeferredSection>
+  );
+}
+export function Filter({
+  tags,
+  children,
+}: {
+  tags: string[];
+  children: ReactNode[];
+}) {
+  const [filter, setFilter] = useState("All");
+  return (
+    <>
+      <div className={s.tabs}>
+        {["All", ...new Set(tags)].map((t) => (
+          <button
+            key={t}
+            aria-pressed={filter === t}
+            onClick={() => setFilter(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <div className={s.grid}>
+        {children.filter((_, i) => filter === "All" || tags[i] === filter)}
+      </div>
+    </>
+  );
+}

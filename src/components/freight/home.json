@@ -1,0 +1,731 @@
+[
+  {
+    "id": "handoffs",
+    "tag": "",
+    "title": "One record behind every screen",
+    "intro": "Real screens from the Reanzly app, from the first booking to the paid invoice, so your team learns one system instead of six.",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Trips",
+        "text": "assign vehicles, follow every load and catch a delay before the customer calls.",
+        "items": [],
+        "links": [],
+        "image": "/freight/figma-trips.jpg",
+        "href": "/dispatch"
+      },
+      {
+        "tag": "",
+        "title": "LR & POD",
+        "text": "create the lorry receipt, collect the signed proof of delivery and keep both with the trip.",
+        "items": [],
+        "links": [],
+        "image": "/freight/figma-documents.jpg",
+        "href": "/proof"
+      },
+      {
+        "tag": "",
+        "title": "Fleet map",
+        "text": "see vehicle locations, routes, speed and next stops.",
+        "items": [],
+        "links": [],
+        "image": "/freight/figma-map.jpg",
+        "href": "/fleet"
+      },
+      {
+        "tag": "",
+        "title": "GST billing",
+        "text": "raise the invoice from a matched LR and see what is still due.",
+        "items": [],
+        "links": [],
+        "image": "/freight/figma-billing.jpg",
+        "href": "/finance"
+      },
+      {
+        "tag": "",
+        "title": "Rean AI",
+        "text": "ask in plain words for a number, a trip or a draft invoice.",
+        "items": [],
+        "links": [],
+        "image": "/freight/figma-dashboard.jpg",
+        "href": "/?preview=rean#product-preview"
+      }
+    ],
+    "questions": [],
+    "actions": [],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Planning",
+    "title": "Plan the week before the trucks move.",
+    "intro": "See trips, service slots and billing runs in context before committing the next load.",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "Monday",
+        "title": "Mumbai to Pune",
+        "text": "Vehicle assignment and pickup slot.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Tuesday",
+        "title": "Vehicle service",
+        "text": "Check availability before booking.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Wednesday",
+        "title": "Invoice run",
+        "text": "Review signed proof and agreed rates.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Thursday",
+        "title": "Chennai to Bengaluru",
+        "text": "Confirm the driver and dispatch window.",
+        "items": [],
+        "links": []
+      }
+    ],
+    "questions": [],
+    "actions": [
+      {
+        "label": "Explore planning",
+        "href": "/move"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Operations",
+    "title": "Run today from one control tower.",
+    "intro": "Review the trips, documents and exceptions that need a decision next.",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "On the road",
+        "title": "RZ-1042",
+        "text": "Mumbai to Pune · transit update received.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Running late",
+        "title": "RZ-1045",
+        "text": "Pune to Surat · confirm the ETA.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Waiting for POD",
+        "title": "RZ-1038",
+        "text": "Mumbai to Nashik · signature missing.",
+        "items": [],
+        "links": []
+      },
+      {
+        "tag": "Ready to invoice",
+        "title": "RZ-1036",
+        "text": "Mumbai to Pune · signed proof received.",
+        "items": [],
+        "links": []
+      }
+    ],
+    "questions": [],
+    "actions": [
+      {
+        "label": "Explore dispatch",
+        "href": "/dispatch"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Freight calculator",
+    "title": "Ask the road.",
+    "intro": "Build an estimate from distance, fuel, tolls and other costs.",
+    "tool": "freight",
+    "cards": [],
+    "questions": [],
+    "actions": [
+      {
+        "label": "Open the freight calculator",
+        "href": "/freight-calculator"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Roles",
+    "title": "Seven roles, one record.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Owner",
+        "text": "Every branch, one screen. See branch activity, margin and outstanding collections.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Owner",
+            "href": "/platform"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Ops Manager",
+        "text": "Plan the day, watch the road. Assign loads and act on the trips that need a follow-up.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Ops Manager",
+            "href": "/move"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Fleet Manager",
+        "text": "Keep every vehicle earning. Plan service, vehicle availability and fuel checks around dispatch.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Fleet Manager",
+            "href": "/fleet"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Finance Manager",
+        "text": "From signed proof to cash. Review invoices, trip costs and payments from the same record.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Finance Manager",
+            "href": "/money"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Vendor",
+        "text": "Know what is assigned. See agreed work and the information needed to complete the handoff.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Vendor",
+            "href": "/connect"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Customer",
+        "text": "See where the load stands. Review the latest reported status and delivery proof.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Customer",
+            "href": "/proof"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Driver",
+        "text": "Built for the cab. Accept work, report progress and capture signed proof on the trip.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Driver",
+            "href": "/driver-app"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [
+      {
+        "label": "See all roles",
+        "href": "/roles"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Driver app",
+    "title": "Built for the cab, not the office.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Accept the trip",
+        "text": "Review the assignment before pickup.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Accept the trip",
+            "href": "/driver-app"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Update status",
+        "text": "Keep the next desk informed as the trip progresses.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Update status",
+            "href": "/tour#stage-1"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Capture the proof",
+        "text": "Record the signed quantity and delivery receipt.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Capture the proof",
+            "href": "/proof"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Trip lifecycle",
+    "title": "From booking to paid invoice.",
+    "intro": "Follow one sample load through six stages.",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Booking",
+        "text": "Confirm the customer, lane and rate.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Booking",
+            "href": "/tour#stage-0"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "In transit",
+        "text": "Check the last reported position and update time.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore In transit",
+            "href": "/tour#stage-1"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Delivery",
+        "text": "Match the signed proof to the booked quantity.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Delivery",
+            "href": "/tour#stage-2"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Costs",
+        "text": "Review fuel, tolls and contribution.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Costs",
+            "href": "/tour#stage-3"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Billing",
+        "text": "Raise an invoice with the agreed rate and proof.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Billing",
+            "href": "/tour#stage-4"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Payment",
+        "text": "Match the receipt and close the balance.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Payment",
+            "href": "/tour#stage-5"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Rean AI",
+    "title": "Ask about the work that needs your attention.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Which trips need attention?",
+        "text": "Check delayed loads and stale updates.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Which trips need attention?",
+            "href": "/rean-ai#rean-demo"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Which deliveries are missing proof?",
+        "text": "Review what accounts needs before it can invoice.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Which deliveries are missing proof?",
+            "href": "/rean-ai#rean-demo"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "What’s ready to invoice?",
+        "text": "Review the signed proof and agreed rate.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore What’s ready to invoice?",
+            "href": "/rean-ai#rean-demo"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [
+      {
+        "label": "Meet Rean",
+        "href": "/rean-ai"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Platform",
+    "title": "Every module, one record.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Move",
+        "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Move",
+            "href": "/move"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Fleet",
+        "text": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Fleet",
+            "href": "/fleet"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Money",
+        "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Money",
+            "href": "/money"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "People",
+        "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore People",
+            "href": "/people"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Stores",
+        "text": "Track warehouse activity and keep freight documents with the loads they belong to.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Stores",
+            "href": "/stores"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Connect",
+        "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Connect",
+            "href": "/connect"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Solutions",
+    "title": "Find the workflow that fits your business.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Fleet operators",
+        "text": "Plan loads, vehicle assignments and driver handoffs.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Fleet operators",
+            "href": "/transporters"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Manufacturers",
+        "text": "Tie freight back to the dispatch note.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Manufacturers",
+            "href": "/manufacturers"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Freight brokers",
+        "text": "Keep the carrier and customer rates straight.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Freight brokers",
+            "href": "/brokers"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "3PL teams",
+        "text": "Show consistent updates across clients.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore 3PL teams",
+            "href": "/third-party-logistics"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Multi-branch operators",
+        "text": "Leave the next branch a clear record.",
+        "items": [],
+        "links": [
+          {
+            "label": "Explore Multi-branch operators",
+            "href": "/branches"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "Plans",
+    "title": "Plans that grow with you.",
+    "intro": "",
+    "tool": "",
+    "cards": [
+      {
+        "tag": "",
+        "title": "Basic",
+        "text": "One branch moving off WhatsApp and spreadsheets.",
+        "items": [
+          "Dispatch and trips",
+          "Vehicles and drivers",
+          "Lorry receipts and POD",
+          "Core reports"
+        ],
+        "links": [
+          {
+            "label": "Discuss Basic",
+            "href": "/contact?topic=Basic"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Growth",
+        "text": "Teams running billing, people and several branches.",
+        "items": [
+          "Everything in Basic",
+          "Billing and collections",
+          "People and payroll",
+          "Rean AI and branch reporting"
+        ],
+        "links": [
+          {
+            "label": "Discuss Growth",
+            "href": "/contact?topic=Growth"
+          }
+        ]
+      },
+      {
+        "tag": "",
+        "title": "Enterprise",
+        "text": "Multi-branch operations with their own rules.",
+        "items": [
+          "Everything in Growth",
+          "Custom workflows and approvals",
+          "Integrations and access controls",
+          "Dedicated onboarding"
+        ],
+        "links": [
+          {
+            "label": "Discuss Enterprise",
+            "href": "/contact?topic=Enterprise"
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "actions": [
+      {
+        "label": "Compare plans",
+        "href": "/plans#compare"
+      }
+    ],
+    "table": []
+  },
+  {
+    "id": "",
+    "tag": "FAQs",
+    "title": "Questions, answered.",
+    "intro": "",
+    "tool": "",
+    "cards": [],
+    "questions": [
+      {
+        "question": "Can I see Reanzly before committing?",
+        "answer": "Follow the product tour or request a demo.",
+        "links": [
+          {
+            "label": "product tour",
+            "href": "/tour"
+          },
+          {
+            "label": "request a demo",
+            "href": "/contact?topic=Product%20walkthrough"
+          }
+        ]
+      },
+      {
+        "question": "Can we start with one branch?",
+        "answer": "Yes. Use the one-route pilot guide to plan the first handoff.",
+        "links": [
+          {
+            "label": "one-route pilot guide",
+            "href": "/pilot"
+          }
+        ]
+      },
+      {
+        "question": "How do I get pricing?",
+        "answer": "Review the plans and ask for a written proposal for your branches and modules.",
+        "links": [
+          {
+            "label": "the plans",
+            "href": "/plans"
+          }
+        ]
+      },
+      {
+        "question": "Will it work with our existing tools?",
+        "answer": "Review the integration planning guide with a sample record.",
+        "links": [
+          {
+            "label": "integration planning guide",
+            "href": "/integrations"
+          }
+        ]
+      }
+    ],
+    "actions": [],
+    "table": []
+  }
+]

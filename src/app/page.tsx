@@ -1,11 +1,19 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { Metadata } from "next";
+import { FreightSite } from "@/components/freight/site";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Reanzly - AI Logistics Operating System",
-  description: "Automate dispatch, billing, and fleet maintenance with AI agents.",
+  title: "Transport software for Indian fleets | Reanzly",
+  description:
+    "Manage dispatch, fleet, documents, billing, people and Rean AI from one trip record.",
+  alternates: { canonical: "https://www.reanzly.com/" },
+  icons: { icon: "/freight/lotus.png" },
 };
 
 export default function RootPage() {
-  return <AppShell />;
+  return (
+    <AppShell>
+      <FreightSite />
+    </AppShell>
+  );
 }

@@ -1,0 +1,150 @@
+[
+  {
+    "title": "Platform",
+    "links": [
+      {
+        "label": "Overview",
+        "href": "/platform"
+      },
+      {
+        "label": "Product tour",
+        "href": "/tour"
+      },
+      {
+        "label": "Move",
+        "href": "/move"
+      },
+      {
+        "label": "Fleet",
+        "href": "/fleet"
+      },
+      {
+        "label": "Money",
+        "href": "/money"
+      },
+      {
+        "label": "People",
+        "href": "/people"
+      },
+      {
+        "label": "Stores",
+        "href": "/stores"
+      },
+      {
+        "label": "Connect",
+        "href": "/connect"
+      },
+      {
+        "label": "Rean AI",
+        "href": "/rean-ai"
+      }
+    ]
+  },
+  {
+    "title": "Roles and solutions",
+    "links": [
+      {
+        "label": "Roles overview",
+        "href": "/roles"
+      },
+      {
+        "label": "Driver app",
+        "href": "/driver-app"
+      },
+      {
+        "label": "Solutions by business",
+        "href": "/solutions"
+      },
+      {
+        "label": "Fleet operators",
+        "href": "/transporters"
+      },
+      {
+        "label": "Manufacturers",
+        "href": "/manufacturers"
+      },
+      {
+        "label": "Freight brokers",
+        "href": "/brokers"
+      },
+      {
+        "label": "3PL teams",
+        "href": "/third-party-logistics"
+      },
+      {
+        "label": "Multi-branch operators",
+        "href": "/branches"
+      }
+    ]
+  },
+  {
+    "title": "Resources",
+    "links": [
+      {
+        "label": "All field notes",
+        "href": "/resources"
+      },
+      {
+        "label": "Freight calculator",
+        "href": "/freight-calculator"
+      },
+      {
+        "label": "Handoff ROI calculator",
+        "href": "/calculator"
+      },
+      {
+        "label": "Implementation",
+        "href": "/implementation"
+      },
+      {
+        "label": "Business memory check",
+        "href": "/memory-check"
+      },
+      {
+        "label": "Plans",
+        "href": "/plans"
+      },
+      {
+        "label": "Site map",
+        "href": "/site-map"
+      }
+    ]
+  },
+  {
+    "title": "Company",
+    "links": [
+      {
+        "label": "About",
+        "href": "/company"
+      },
+      {
+        "label": "Security and trust",
+        "href": "/security"
+      },
+      {
+        "label": "Investors",
+        "href": "/investors"
+      },
+      {
+        "label": "Channel partners",
+        "href": "/channel-partners"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      },
+      {
+        "label": "Privacy requests",
+        "href": "/contact?topic=Privacy%20notice"
+      },
+      {
+        "label": "Terms requests",
+        "href": "/contact?topic=Terms%20of%20service"
+      },
+      {
+        "label": "DPDP requests",
+        "href": "/contact?topic=DPDP%20notice"
+      }
+    ]
+  }
+]

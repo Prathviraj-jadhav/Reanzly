@@ -1,0 +1,4372 @@
+{
+  "branches": {
+    "title": "Multi-branch operators | Reanzly",
+    "description": "A load may start at one depot, change hands at another and be billed centrally. A named owner at each transfer makes the work visible.",
+    "headline": "Make a branch handover survive Monday.",
+    "tag": "Solutions / Multi-branch operators",
+    "intro": "A load may start at one depot, change hands at another and be billed centrally. A named owner at each transfer makes the work visible.",
+    "links": [
+      {
+        "label": "Inspect the booking →",
+        "href": "/tour#stage-0"
+      }
+    ],
+    "image": "/freight/freight-arch.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Operating questions",
+        "title": "Three decisions to bring into view.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Agree on shared references",
+            "text": "Use consistent customer, vehicle and trip identifiers across desks. Avoid a second booking for a transferred load.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Name the receiving desk",
+            "text": "Record when the destination branch takes ownership and which documents are still outstanding.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Review the backlog by branch",
+            "text": "Split missing proof, billing holds and delayed collections into separate queues with an accountable owner.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a working example.",
+      "text": "A cross-branch trip, the transfer note and the central billing record.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Multi-branch%20operators"
+        },
+        {
+          "label": "See the related module ↗",
+          "href": "/insights"
+        }
+      ]
+    }
+  },
+  "brokers": {
+    "title": "Freight brokers | Reanzly",
+    "description": "Customer freight and carrier hire belong to the same load. Small differences become surprisingly large at settlement time.",
+    "headline": "Keep both sides of the rate in view.",
+    "tag": "Solutions / Freight brokers",
+    "intro": "Customer freight and carrier hire belong to the same load. Small differences become surprisingly large at settlement time.",
+    "links": [
+      {
+        "label": "Inspect the sample invoice →",
+        "href": "/tour#stage-4"
+      }
+    ],
+    "image": "/freight/freight-margin.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Operating questions",
+        "title": "Three decisions to bring into view.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Record both agreements",
+            "text": "Capture customer and carrier terms separately. Note extras, advances and the person who authorised them.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Follow the paperwork",
+            "text": "Link the lorry receipt and proof to the load reference before chasing a carrier for another copy.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Settle with confidence",
+            "text": "Compare carrier balance with the agreed hire and advances. Review what the customer still owes separately.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a working example.",
+      "text": "A rate confirmation, advance record and completed lorry receipt.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Freight%20brokers"
+        },
+        {
+          "label": "See the related module ↗",
+          "href": "/proof"
+        }
+      ]
+    }
+  },
+  "calculator": {
+    "title": "Handoff ROI calculator | Reanzly",
+    "description": "Estimate time value per month from trip volume, minutes saved and hourly cost.",
+    "headline": "What’s a handoff worth?",
+    "tag": "Planning tool",
+    "intro": "Estimate the monthly value of staff time you could release. Replace the sample assumptions with a timing study from your own operation.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "How to read the result",
+        "intro": "Trips × minutes saved ÷ 60 gives monthly hours released. Multiply by hourly cost for estimated time value. With a positive monthly quote, ROI is the difference between time value and subscription cost divided by subscription cost. Released hours can support additional work. Actual cash savings depend on staffing and usage. This estimate excludes one-time setup costs.",
+        "tool": "roi",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "",
+      "text": "",
+      "links": []
+    }
+  },
+  "channel-partners": {
+    "title": "Channel partners | Reanzly",
+    "description": "Discuss referring freight operators, onboarding customers and written partner terms.",
+    "headline": "Grow with Reanzly.",
+    "tag": "Channel partners",
+    "intro": "Help the freight operators you already know move onto a shared trip record. Talk to us about the programme and how it would work for you.",
+    "links": [
+      {
+        "label": "Become a partner",
+        "href": "/contact?topic=Channel%20partner%20application"
+      },
+      {
+        "label": "See how partnering works",
+        "href": "#partner-model"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "partner-model",
+        "tag": "Partner model",
+        "title": "From introduction to rollout.",
+        "intro": "Referral, setup and recurring arrangements are confirmed in a written partner agreement.",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Introduce",
+            "text": "Connect Reanzly with an operator whose freight workflow you understand.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Onboard",
+            "text": "Help scope a representative lane, branch and handoff.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Onboard",
+                "href": "/implementation"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Support growth",
+            "text": "Review additional use cases once the first branch is working.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Support growth",
+                "href": "/platform"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Customers",
+        "title": "Customers you already know.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Transport companies",
+            "text": "Fleet owners and transport operators.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Transport companies",
+                "href": "/transporters"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Freight brokers",
+            "text": "Teams matching loads and trucks.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Freight brokers",
+                "href": "/brokers"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "3PL operators",
+            "text": "Teams coordinating clients, vehicles and delivery proof.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore 3PL operators",
+                "href": "/third-party-logistics"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Talk to us about partnering.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Channel%20partner%20application"
+        }
+      ]
+    }
+  },
+  "company": {
+    "title": "Company | Reanzly",
+    "description": "Learn why Reanzly is building one record for Indian freight teams.",
+    "headline": "We build the operating system for Indian freight.",
+    "tag": "Company",
+    "intro": "Freight teams need the same answer about a load across dispatch, the yard and accounts. We are building one record that every role can work from.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Reanzly%20introduction"
+      },
+      {
+        "label": "Write to us",
+        "href": "mailto:hello@reanzly.com"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Our mission",
+        "title": "One trip. One record. From booking to paid invoice.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "One record",
+            "text": "Do the work once and let the next team pick it up.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Handoffs first",
+            "text": "Give the next role the facts it needs to act.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Human review",
+            "text": "Let the person responsible approve the next step.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Human review",
+                "href": "/rean-ai"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Built for India",
+        "title": "The words your yard already uses.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Lorry receipt",
+            "text": "Keep the LR with the load and its signed proof.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Lorry receipt",
+                "href": "/proof"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Freight billing",
+            "text": "Follow the invoice to the payment record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Freight billing",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Meet us",
+            "text": "Discuss how Reanzly might fit your business.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Meet us",
+                "href": "/contact"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Work with us",
+        "title": "Explore Reanzly beyond the product.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Investors",
+            "text": "Read about the product and request the current deck.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Investors",
+                "href": "/investors"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Channel partners",
+            "text": "Discuss a partnership and written commercial terms.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Channel partners",
+                "href": "/channel-partners"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Security and trust",
+            "text": "Request current privacy and hosting information.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Security and trust",
+                "href": "/security"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Company%20enquiry"
+        }
+      ]
+    }
+  },
+  "connect": {
+    "title": "Connect | Reanzly",
+    "description": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+    "headline": "Your tools, partners and financing.",
+    "tag": "Connect",
+    "intro": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Connect"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Automation",
+            "text": "Review which handoffs should trigger a reminder or approval.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Automation",
+                "href": "/implementation"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Integrations",
+            "text": "Map source fields, exports and who reconciles each handoff.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Integrations",
+                "href": "/integrations"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Partner programme",
+            "text": "Discuss onboarding and commercial terms with Reanzly.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Partner programme",
+                "href": "/channel-partners"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Financial services",
+            "text": "Ask about availability and eligibility before planning a rollout.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Broker workflows",
+            "text": "Follow the load and preserve both sides of the rate.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Broker workflows",
+                "href": "/brokers"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "Rule 01",
+            "Delivery proof follow-up",
+            "Illustrative"
+          ],
+          [
+            "Export 02",
+            "Accounting reconciliation",
+            "Illustrative"
+          ],
+          [
+            "Partner 03",
+            "Onboarding discussion",
+            "Illustrative"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "People",
+            "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore People",
+                "href": "/people"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Connect"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "title": "Contact | Reanzly",
+    "description": "Tell the Reanzly team about your operation and prepare a demo or sales enquiry.",
+    "headline": "Tell us how you run freight.",
+    "tag": "Request a demo",
+    "intro": "Share your fleet, branches and the work you want to improve. We can use one sample trip to guide the conversation.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "contact",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "",
+      "text": "",
+      "links": []
+    }
+  },
+  "delivery-guide": {
+    "title": "A proof-of-delivery checklist | Reanzly",
+    "description": "Good proof lets the next person decide whether to invoice, investigate or request a clearer copy. Use this checklist at the point of handover.",
+    "headline": "A proof-of-delivery checklist.",
+    "tag": "Operations guide",
+    "intro": "Good proof lets the next person decide whether to invoice, investigate or request a clearer copy. Use this checklist at the point of handover.",
+    "links": [
+      {
+        "label": "Inspect delivery proof →",
+        "href": "/tour#stage-2"
+      }
+    ],
+    "image": "/freight/memory-proof.jpeg",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Identify the trip",
+            "text": "Check the customer, delivery address, lorry receipt and trip reference. A perfectly clear photo attached to the wrong load is still the wrong proof.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Check the receipt",
+            "text": "Read the quantity, receiving date and acknowledgement. Record damage or shortage as stated by the receiver. Preserve the original evidence.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Resolve the exception",
+            "text": "Assign missing details to a person and a follow-up date. Attach corrections to the original trip and retain the reason for the change.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Hand over to accounts",
+            "text": "Confirm what was accepted, what remains disputed and which document supports the bill. Keep the reference visible on the invoice.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Try it with your own team.",
+      "text": "Bring a sample record to a guided discussion.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=A%20proof-of-delivery%20checklist"
+        }
+      ]
+    }
+  },
+  "dispatch": {
+    "title": "Dispatch & trips | Reanzly",
+    "description": "Turn a booking into a load the next shift can actually find.",
+    "headline": "A truck number in a chat is quite the filing system.",
+    "tag": "Platform / Dispatch & trips",
+    "intro": "A customer calls with twelve tonnes for Pune. Before the truck rolls, capture who ordered it, what was agreed and who is responsible at each end.",
+    "links": [
+      {
+        "label": "Inspect the booking →",
+        "href": "/tour#stage-0"
+      }
+    ],
+    "image": "/freight/freight-arch.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Workflow",
+        "title": "At the desk.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Open the booking",
+            "text": "Record the customer, pickup and receiving addresses, load description, weight, agreed rate and required delivery window. Give the trip a reference that follows the freight.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Assign the vehicle",
+            "text": "Check availability and capacity against the load. Record the driver, vehicle and carrier. For hired capacity, keep the carrier rate next to the customer rate.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Release the trip",
+            "text": "Confirm the pickup contact, lorry receipt and dispatch time. The next dispatcher should be able to answer a customer call after reading one record.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "When plans change",
+            "title": "Handle the exception.",
+            "text": "If the assigned truck is delayed, record the replacement and revised pickup time against the same trip. Everyone can refer to the same booking when the customer calls.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "At handover",
+            "title": "What leaves this desk?",
+            "text": "An assigned load with an owner, vehicle, agreed rate and departure time.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Walk through dispatch & trips.",
+      "text": "Bring one anonymised record and one exception your team deals with regularly.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Dispatch%20%26%20trips"
+        }
+      ]
+    }
+  },
+  "driver-app": {
+    "title": "Driver app | Reanzly",
+    "description": "See how trip acceptance, status updates and signed proof fit into the driver workflow.",
+    "headline": "Built for the cab, not the office.",
+    "tag": "Driver app",
+    "intro": "The driver workflow keeps the assigned trip and its next action in one place.",
+    "links": [
+      {
+        "label": "See a sample trip",
+        "href": "/tour#stage-1"
+      },
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Driver%20app"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Driver workflow",
+        "title": "One job per screen.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Accept the trip",
+            "text": "Review the assignment and confirm who is taking it.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Accept the trip",
+                "href": "/dispatch"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Update the status",
+            "text": "Record loading, transit and delivery on the trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Update the status",
+                "href": "/tour#stage-1"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Capture signed proof",
+            "text": "Send the accepted quantity and signed receipt to the next desk.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Capture signed proof",
+                "href": "/proof"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Driver%20app"
+        }
+      ]
+    }
+  },
+  "finance": {
+    "title": "Billing & collections | Reanzly",
+    "description": "Follow the agreed rate through expenses, invoice and receipt.",
+    "headline": "Delivered is lovely. Paid is better.",
+    "tag": "Platform / Billing & collections",
+    "intro": "Follow a trip through customer billing and carrier settlement. Give the accounts team a clear starting point when a freight bill needs explaining.",
+    "links": [
+      {
+        "label": "Inspect the sample invoice →",
+        "href": "/tour#stage-4"
+      }
+    ],
+    "image": "/freight/freight-margin.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Workflow",
+        "title": "At the desk.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Build the bill",
+            "text": "Start with the agreed charge and approved extras. Check the signed proof and customer terms. Keep deductions and disputed items visible.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Check trip contribution",
+            "text": "Group fuel, tolls, driver allowances and hire against the trip. Subtract direct costs from freight revenue before comparing vehicles or routes.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Match the money",
+            "text": "Associate the bank receipt with the customer invoice. Record any partial payment and the remaining balance so follow-up starts with the correct number.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "When plans change",
+            "title": "Handle the exception.",
+            "text": "When a customer pays several invoices together, reconcile the amounts invoice by invoice. Leave the unallocated balance visible for the next review.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "At handover",
+            "title": "What leaves this desk?",
+            "text": "An invoice, a receipt trail and a trip contribution figure before overheads.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Walk through billing & collections.",
+      "text": "Bring one anonymised record and one exception your team deals with regularly.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Billing%20%26%20collections"
+        }
+      ]
+    }
+  },
+  "fleet": {
+    "title": "Fleet | Reanzly",
+    "description": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+    "headline": "Keep every vehicle earning.",
+    "tag": "Fleet",
+    "intro": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Fleet"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Vehicles",
+            "text": "See the vehicle, its papers and its trips.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Maintenance",
+            "text": "Plan service around upcoming loads.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Inspections",
+            "text": "Record checks and follow up on defects.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Issues and service",
+            "text": "Track an issue through resolution.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Reminders",
+            "text": "Keep renewals and service dates visible.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Fuel",
+            "text": "Capture fuel costs against vehicles and trips.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fuel",
+                "href": "/margin-guide"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "Vehicle 01",
+            "Freight vehicle · Mumbai hub",
+            "Available"
+          ],
+          [
+            "Vehicle 02",
+            "Service due · Pune yard",
+            "In service"
+          ],
+          [
+            "Vehicle 03",
+            "Assigned to RZ-1042",
+            "In transit"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "People",
+            "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore People",
+                "href": "/people"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Workflow",
+        "title": "At the desk.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Check readiness",
+            "text": "Review capacity, driver assignment, service commitments and vehicle documents before promising a pickup. A vehicle at the depot may already belong to another job.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Read the timestamp",
+            "text": "Check the last reported location and when it arrived. An old location should prompt a call before anyone promises the customer a new ETA.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Reconcile the driver account",
+            "text": "Associate attendance, trip allowances and advances with the assigned driver. Give accounts the trip reference when handing over settlement details.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "When plans change",
+            "title": "Handle the exception.",
+            "text": "A missing location update calls for a manual check-in. Capture the time and the source, then confirm the revised arrival window with the receiving desk.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "At handover",
+            "title": "What leaves this desk?",
+            "text": "A dispatchable vehicle, an accountable driver and a dated status update.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Fleet"
+        }
+      ]
+    }
+  },
+  "freight-calculator": {
+    "title": "Freight calculator | Reanzly",
+    "description": "Estimate sample trip costs from distance, fuel, tolls and allowances.",
+    "headline": "Ask the road.",
+    "tag": "Freight calculator",
+    "intro": "Enter distance, fuel and tolls to see an itemised trip estimate.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Estimate",
+        "title": "Build up the trip cost.",
+        "intro": "",
+        "tool": "freight",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "How it works",
+        "title": "What goes into the estimate.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Distance and fuel",
+            "text": "Distance divided by fuel economy gives litres. Multiply by your fuel price.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Tolls and allowances",
+            "text": "Add route tolls, driver allowances, detention and loading costs where they apply.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Check the margin",
+            "text": "Compare the trip cost with the agreed rate before promising a price.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Check the margin",
+                "href": "/margin-guide"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Freight%20calculator"
+        }
+      ]
+    }
+  },
+  "implementation": {
+    "title": "Implementation and onboarding | Reanzly",
+    "description": "Plan a branch rollout from workflow mapping through adoption.",
+    "headline": "Get the next shift ready.",
+    "tag": "Field notes / Implementation",
+    "intro": "A new system earns its place when the second dispatcher can pick up a trip without calling the first one at dinner. Plan the rollout around that handover.",
+    "links": [
+      {
+        "label": "Inspect the booking →",
+        "href": "/tour#stage-0"
+      }
+    ],
+    "image": "/freight/freight-arch.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Rollout plan",
+        "title": "From the first desk to the next branch.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Map the work",
+            "text": "Choose one lane and shadow the people who book, dispatch, receive and bill it. Capture the documents they use and one exception each person handles.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Set the rules",
+            "text": "Agree branch ownership, vehicle identifiers, driver records and who may approve a rate change. Ask two dispatchers to describe the same load using the agreed fields.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Rehearse the migration",
+            "text": "Bring a limited export of customers, vehicles and outstanding jobs. Compare counts and open balances against the source and resolve duplicate references before expanding.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Train by role",
+            "text": "Have dispatch book a test trip, the receiver record a shortage and accounts explain why billing is on hold. Let the next shift repeat the exercise with only the saved record.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Run a pilot",
+            "text": "Follow one route through an ordinary delivery and an exception. Assign owners for missing details and review the time from delivery to an invoice-ready record.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Expand and review",
+            "text": "Choose the next branch only after staff can complete and reconcile the pilot. Revisit stale trips, unresolved proof and bills awaiting approval at the first review.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Scope the first branch.",
+      "text": "Tell us who will own the pilot and which handoff currently costs your team the most time.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Implementation%20plan"
+        }
+      ]
+    }
+  },
+  "insights": {
+    "title": "Reports & integrations | Reanzly",
+    "description": "Find what is waiting at each branch and inspect the underlying trips.",
+    "headline": "Bring the trip record. Spare us the guesswork.",
+    "tag": "Platform / Reports & integrations",
+    "intro": "A weekly report earns its place when the branch manager can go from a total to the trips behind it. Start with the question the team will act on.",
+    "links": [
+      {
+        "label": "Inspect the transit update →",
+        "href": "/tour#stage-1"
+      }
+    ],
+    "image": "/freight/dispatch-desk.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Workflow",
+        "title": "At the desk.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Choose a measure",
+            "text": "Review delivered trips awaiting proof, accepted proof awaiting invoice and overdue invoices separately. Each queue has a different owner.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Check the inputs",
+            "text": "Agree on the GPS provider and device, FASTag issuer, ledger structure and file format. Bring sample records to the integration discussion.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Reconcile before rollout",
+            "text": "Match a handful of trip references, toll timestamps and invoice totals across systems. Decide who owns exceptions and how often the team reviews them.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "When plans change",
+            "title": "Handle the exception.",
+            "text": "If a toll event appears twice or arrives late, compare the vehicle, trip window and source reference before including it in trip costs.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "At handover",
+            "title": "What leaves this desk?",
+            "text": "A report with a defined owner, a traceable source and an agreed next action.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Walk through reports & integrations.",
+      "text": "Bring one anonymised record and one exception your team deals with regularly.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Reports%20%26%20integrations"
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "title": "Integration planning | Reanzly",
+    "description": "Prepare the data and ownership for fleet and finance connections.",
+    "headline": "Connect the records behind a trip.",
+    "tag": "Platform / Integrations",
+    "intro": "A GPS ping can locate a truck. It takes a vehicle match and a timestamp to say which customer needs an update. Use this guide to scope the connections your operation requires.",
+    "links": [
+      {
+        "label": "Inspect the transit update →",
+        "href": "/tour#stage-1"
+      }
+    ],
+    "image": "/freight/dispatch-desk.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Connection scope",
+        "title": "What comes across?",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "GPS and telematics",
+            "text": "Bring the provider name, vehicle identifiers and a sample position report. Agree how often the feed updates and how a dispatcher recognises a stale reading.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "FASTag and fuel",
+            "text": "Match tag or fleet-card transactions to a vehicle, transaction time and active trip. Decide how accounts will handle a late toll entry or fuel drawn between jobs.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Registration and driver records",
+            "text": "For VAHAN and Sarathi requirements, identify the checks, authorised access and review interval. Assign someone to resolve unmatched registrations and licence details.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Tax and movement documents",
+            "text": "For E-Way Bill, NIC or GSTN workflows, bring one example document and its associated lorry receipt. Confirm access, permitted document actions and the team responsible for corrections.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Custom systems",
+            "text": "For an existing ERP, warehouse or accounting system, agree which system owns each reference and the direction of exchange. Test an edited trip and a duplicate import alongside the first successful transfer.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a sample export.",
+      "text": "A few anonymised rows and the name of your current provider are enough to start the conversation.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Integration%20scope"
+        }
+      ]
+    }
+  },
+  "investors": {
+    "title": "Investors | Reanzly",
+    "description": "Learn what Reanzly is building for freight teams and request current investor materials.",
+    "headline": "One record for Indian logistics.",
+    "tag": "Investors",
+    "intro": "Reanzly brings the workflows scattered across calls, spreadsheets and messaging into one freight record.",
+    "links": [
+      {
+        "label": "Request the investor deck",
+        "href": "/contact?topic=Investor%20deck"
+      },
+      {
+        "label": "About Reanzly",
+        "href": "/company"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "The problem",
+        "title": "Logistics runs on a patchwork.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Orders and dispatch",
+            "text": "A booking, vehicle assignment and update can sit with different people.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Proof and billing",
+            "text": "Accounts needs the signed proof and agreed rate before it can bill.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Collections",
+            "text": "Following a payment back to the original trip can take several handoffs.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "The product",
+        "title": "One platform, one record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Fleet",
+            "text": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet",
+                "href": "/fleet"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "People",
+            "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore People",
+                "href": "/people"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Stores",
+            "text": "Track warehouse activity and keep freight documents with the loads they belong to.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Stores",
+                "href": "/stores"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Connect",
+            "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Connect",
+                "href": "/connect"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Business model",
+        "title": "Module subscriptions and staged rollout.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Subscription",
+            "text": "Customers discuss a written plan covering the modules and branches in scope.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Subscription",
+                "href": "/plans"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Implementation",
+            "text": "A branch pilot is a practical starting point.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Implementation",
+                "href": "/implementation"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Distribution",
+            "text": "Partners can discuss where they fit in selling and onboarding the product.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Distribution",
+                "href": "/channel-partners"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Next steps",
+        "title": "Request the current materials.",
+        "intro": "This page describes the product. It is not an offer of securities.",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "",
+            "text": "This page describes the product. It is not an offer of securities.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [
+          {
+            "label": "Request the investor deck",
+            "href": "/contact?topic=Investor%20deck"
+          }
+        ],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "",
+      "text": "",
+      "links": []
+    }
+  },
+  "manufacturers": {
+    "title": "Manufacturers | Reanzly",
+    "description": "When your own vehicle and an outside carrier both serve a plant, the gate sees a truck. Finance sees two different cost structures.",
+    "headline": "See the freight behind the dispatch note.",
+    "tag": "Solutions / Manufacturers",
+    "intro": "When your own vehicle and an outside carrier both serve a plant, the gate sees a truck. Finance sees two different cost structures.",
+    "links": [
+      {
+        "label": "Inspect the transit update →",
+        "href": "/tour#stage-1"
+      }
+    ],
+    "image": "/freight/dispatch-desk.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Operating questions",
+        "title": "Three decisions to bring into view.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Plan the gate slot",
+            "text": "Tie dispatch readiness to load weight, vehicle type and the receiver’s window.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Compare owned and hired capacity",
+            "text": "Keep hire charges or direct operating costs against the trip. Divide by accepted tonnes for a comparable view.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Verify carrier bills",
+            "text": "Match the delivery note and approved freight terms before releasing payment.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a working example.",
+      "text": "One outward dispatch note, a carrier quote and the receiving acknowledgement.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Manufacturers"
+        },
+        {
+          "label": "See the related module ↗",
+          "href": "/finance"
+        }
+      ]
+    }
+  },
+  "margin-guide": {
+    "title": "Read a trip margin | Reanzly",
+    "description": "A full truck can still be a poor trip. Start with agreed freight and separate the cost of this run from the monthly cost of operating the business.",
+    "headline": "Read a trip margin.",
+    "tag": "Finance guide",
+    "intro": "A full truck can still be a poor trip. Start with agreed freight and separate the cost of this run from the monthly cost of operating the business.",
+    "links": [
+      {
+        "label": "Inspect the sample invoice →",
+        "href": "/tour#stage-4"
+      }
+    ],
+    "image": "/freight/freight-margin.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Write down the revenue",
+            "text": "Use the approved customer freight and accepted extras. Keep disputed detention separate until both parties agree.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Count each direct cost once",
+            "text": "For an owned truck, collect fuel, tolls and direct allowances. For a hired truck, check what the carrier rate already includes before adding expenses.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Read the sample",
+            "text": "On ₹24,000 of freight, ₹9,600 fuel, ₹1,800 tolls and ₹6,200 other direct costs leave ₹6,400 contribution. The contribution margin is about 26.7%.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Ask the next question",
+            "text": "Compare the route with similar loads, payloads and return journeys. Fixed overheads and financing still need to be covered before this becomes business profit.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Try it with your own team.",
+      "text": "Bring a sample record to a guided discussion.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Read%20a%20trip%20margin"
+        }
+      ]
+    }
+  },
+  "memory-check": {
+    "title": "Operational memory check | Reanzly",
+    "description": "Check four freight handoffs for reliance on individual memory.",
+    "headline": "How much of your business runs on memory?",
+    "tag": "Field tool / Four handoffs",
+    "intro": "Take one recently completed trip. Mark each handoff where the next person can find the answer in a shared record. Leave a box empty if they need to ask a colleague.",
+    "links": [
+      {
+        "label": "Inspect delivery proof →",
+        "href": "/tour#stage-2"
+      }
+    ],
+    "image": "/freight/memory-proof.jpeg",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "memory",
+        "cards": [],
+        "questions": [],
+        "actions": [
+          {
+            "label": "Build a pilot around this trip ↗",
+            "href": "/pilot"
+          }
+        ],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring the hardest handoff.",
+      "text": "Use one real trip to show us where context gets lost.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Operational%20memory%20check"
+        }
+      ]
+    }
+  },
+  "money": {
+    "title": "Money | Reanzly",
+    "description": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+    "headline": "Bill it, collect it, book it.",
+    "tag": "Money",
+    "intro": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Money"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Invoice",
+            "text": "Draft the invoice from the signed POD.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Invoice",
+                "href": "/finance"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Payments",
+            "text": "Match collections to invoices and track what is due.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Payments",
+                "href": "/tour#stage-5"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Expenses",
+            "text": "Track expenses such as fuel, tolls and detention.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Expenses",
+                "href": "/margin-guide"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Ledger",
+            "text": "Keep financial records connected to the trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Ledger",
+                "href": "/finance"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "INV-0001",
+            "Signed proof received",
+            "Ready to invoice"
+          ],
+          [
+            "INV-0002",
+            "Payment due",
+            "Open"
+          ],
+          [
+            "INV-0003",
+            "Receipt matched",
+            "Paid"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "People",
+            "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore People",
+                "href": "/people"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Connect",
+            "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Connect",
+                "href": "/connect"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Money"
+        }
+      ]
+    }
+  },
+  "move": {
+    "title": "Move | Reanzly",
+    "description": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+    "headline": "From booking to signed proof.",
+    "tag": "Move",
+    "intro": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Move"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Trips",
+            "text": "Book, assign and track every load on one board.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Trips",
+                "href": "/dispatch"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Lorry receipts and e-way bills",
+            "text": "Keep the lorry receipt and the e-way bill with the load.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Lorry receipts and e-way bills",
+                "href": "/proof"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Proof of delivery",
+            "text": "Match the signed quantity to the lorry receipt.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Proof of delivery",
+                "href": "/delivery-guide"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Fleet map",
+            "text": "Find the latest vehicle location and check its timestamp.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet map",
+                "href": "/fleet"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Planning",
+            "text": "Plan loads, vehicle assignments and handoffs.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Planning",
+                "href": "/tour#stage-0"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "RZ-1042",
+            "Mumbai to Pune",
+            "In transit"
+          ],
+          [
+            "RZ-1043",
+            "Delhi to Jaipur",
+            "Loading"
+          ],
+          [
+            "RZ-1044",
+            "Chennai to Bengaluru",
+            "POD pending"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Fleet",
+            "text": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet",
+                "href": "/fleet"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Stores",
+            "text": "Track warehouse activity and keep freight documents with the loads they belong to.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Stores",
+                "href": "/stores"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Move"
+        }
+      ]
+    }
+  },
+  "people": {
+    "title": "People | Reanzly",
+    "description": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+    "headline": "People and customers on one record.",
+    "tag": "People",
+    "intro": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=People"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "CRM",
+            "text": "Keep customers, lanes and agreed rates in context.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "HR",
+            "text": "Manage staff records and responsibilities.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore HR",
+                "href": "/roles"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Team chat",
+            "text": "Share the record when a handoff needs a conversation.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Team chat",
+                "href": "/tour"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "Customer A",
+            "Mumbai to Pune rate card",
+            "Active"
+          ],
+          [
+            "Dispatch team",
+            "Mumbai hub shift",
+            "Assigned"
+          ],
+          [
+            "Driver 01",
+            "Trip assignment RZ-1042",
+            "Confirmed"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Connect",
+            "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Connect",
+                "href": "/connect"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=People"
+        }
+      ]
+    }
+  },
+  "pilot": {
+    "title": "How to pilot one route | Reanzly",
+    "description": "A pilot should settle a business question. Choose one route with recurring loads, a cooperative customer and both dispatch and accounts available.",
+    "headline": "How to pilot one route.",
+    "tag": "Implementation guide",
+    "intro": "A pilot should settle a business question. Choose one route with recurring loads, a cooperative customer and both dispatch and accounts available.",
+    "links": [
+      {
+        "label": "Inspect the transit update →",
+        "href": "/tour#stage-1"
+      }
+    ],
+    "image": "/freight/dispatch-desk.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Choose the baseline",
+            "text": "Take a small recent set of completed trips. Record time spent locating proof and the elapsed time from delivery to invoice. Note why any invoice waited.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Prepare the records",
+            "text": "Check vehicle registrations, carrier names, customer terms and opening balances. Agree the source of truth for each field with the people who enter it.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Run the handover",
+            "text": "Follow a load through assignment, receipt and billing. Include an exception, such as short delivery or a replacement vehicle. Check who saw the change.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Decide when to expand",
+            "text": "Reconcile each pilot invoice and identify unresolved differences. Agree who owns training, data cleanup and sign-off before the next branch joins.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Try it with your own team.",
+      "text": "Bring a sample record to a guided discussion.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=How%20to%20pilot%20one%20route"
+        }
+      ]
+    }
+  },
+  "plans": {
+    "title": "Plans | Reanzly",
+    "description": "Compare Basic, Growth and Enterprise and ask Reanzly for written scope and pricing.",
+    "headline": "Plans that grow with you.",
+    "tag": "Plans",
+    "intro": "Tell us your fleet, branches and the modules you want. We’ll put the proposed plan in writing.",
+    "links": [
+      {
+        "label": "Get it in writing",
+        "href": "/contact?topic=Plan%20comparison"
+      },
+      {
+        "label": "Compare plans",
+        "href": "#compare"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Plans",
+        "title": "Start with what your team runs.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Basic",
+            "text": "One branch moving off WhatsApp and spreadsheets.",
+            "items": [
+              "Dispatch and trips",
+              "Vehicles and drivers",
+              "Lorry receipts and POD",
+              "Core reports"
+            ],
+            "links": [
+              {
+                "label": "Discuss Basic",
+                "href": "/contact?topic=Basic"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Growth",
+            "text": "Teams running billing, people and several branches.",
+            "items": [
+              "Everything in Basic",
+              "Billing and collections",
+              "People and payroll",
+              "Rean AI and branch reporting"
+            ],
+            "links": [
+              {
+                "label": "Discuss Growth",
+                "href": "/contact?topic=Growth"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Enterprise",
+            "text": "Multi-branch operations with their own rules.",
+            "items": [
+              "Everything in Growth",
+              "Custom workflows and approvals",
+              "Integrations and access controls",
+              "Dedicated onboarding"
+            ],
+            "links": [
+              {
+                "label": "Discuss Enterprise",
+                "href": "/contact?topic=Enterprise"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "compare",
+        "tag": "Compare",
+        "title": "What is in each plan.",
+        "intro": "Use this as a guide. Your written proposal confirms module availability, fees and rollout.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Area",
+            "Basic",
+            "Growth",
+            "Enterprise"
+          ],
+          [
+            "Dispatch, vehicles and signed proof",
+            "Core",
+            "Core",
+            "Core"
+          ],
+          [
+            "Billing, collections and people",
+            "Discuss scope",
+            "Available in scope",
+            "Available in scope"
+          ],
+          [
+            "Rean AI and branch reports",
+            "Discuss scope",
+            "Available in scope",
+            "Available in scope"
+          ],
+          [
+            "Custom workflows and integrations",
+            "Discuss scope",
+            "Discuss scope",
+            "Tailored scope"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How we scope",
+        "title": "A plan in writing, not a sales script.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Tell us what you run",
+            "text": "Share routes, branches, people and existing tools.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Review the proposal",
+            "text": "Check the modules, integrations and onboarding in writing.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Start with one branch",
+            "text": "Pilot one freight journey and review the evidence.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Start with one branch",
+                "href": "/pilot"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Plan%20comparison"
+        }
+      ]
+    }
+  },
+  "platform": {
+    "title": "Platform | Reanzly",
+    "description": "Explore Reanzly’s connected freight modules and follow one record from booking to payment.",
+    "headline": "One platform for every trip.",
+    "tag": "Platform",
+    "intro": "Dispatch, fleet, documents, billing and reports work from the same trip record. Switch on what you need today and add the rest when you are ready.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Platform%20demo"
+      },
+      {
+        "label": "See a sample trip",
+        "href": "/tour"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "modules",
+        "tag": "Modules",
+        "title": "Every module, one record.",
+        "intro": "Each module works on its own and shares the trip record.",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Fleet",
+            "text": "Keep vehicle records, maintenance, inspections, service and fuel beside the trips they ran.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet",
+                "href": "/fleet"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "People",
+            "text": "Keep customer details, people and team conversations close to the trips and bills they touch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore People",
+                "href": "/people"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Stores",
+            "text": "Track warehouse activity and keep freight documents with the loads they belong to.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Stores",
+                "href": "/stores"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Connect",
+            "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Connect",
+                "href": "/connect"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Rean AI",
+            "text": "Explore answers and drafts from a trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Rean AI",
+                "href": "/rean-ai"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Security and trust",
+            "text": "Review data access and audit questions with our team.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Security and trust",
+                "href": "/security"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Trip lifecycle",
+        "title": "How a trip moves between roles.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Booking",
+            "text": "Confirm the customer, lane and rate.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Booking",
+                "href": "/tour#stage-0"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "In transit",
+            "text": "Check the last reported position and update time.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore In transit",
+                "href": "/tour#stage-1"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Delivery",
+            "text": "Match the signed proof to the booked quantity.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Delivery",
+                "href": "/tour#stage-2"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Costs",
+            "text": "Review fuel, tolls and contribution.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Costs",
+                "href": "/tour#stage-3"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Billing",
+            "text": "Raise an invoice with the agreed rate and proof.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Billing",
+                "href": "/tour#stage-4"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Payment",
+            "text": "Match the receipt and close the balance.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Payment",
+                "href": "/tour#stage-5"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Integrations",
+        "title": "Works with the tools you already run.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Accounting exports",
+            "text": "Plan how invoices and receipts go to accounts.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Accounting exports",
+                "href": "/integrations"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "CSV and Excel",
+            "text": "Review field mapping and prepare a sample import.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore CSV and Excel",
+                "href": "/implementation"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Live rollout",
+            "text": "Pilot one representative route before you expand.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Live rollout",
+                "href": "/pilot"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Platform%20demo"
+        }
+      ]
+    }
+  },
+  "proof": {
+    "title": "Documents & delivery | Reanzly",
+    "description": "Keep the lorry receipt and delivery evidence with the shipment.",
+    "headline": "The goods arrived. Get that in writing.",
+    "tag": "Platform / Documents & delivery",
+    "intro": "A delivery photo in a chat is excellent evidence that somebody has a photo. Accounts needs to know which trip it clears.",
+    "links": [
+      {
+        "label": "Inspect delivery proof →",
+        "href": "/tour#stage-2"
+      }
+    ],
+    "image": "/freight/memory-proof.jpeg",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Workflow",
+        "title": "At the desk.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Identify the consignment",
+            "text": "Put the trip reference, customer and lorry receipt number together. Check the destination and expected quantity before unloading.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Review the handover",
+            "text": "Match the received quantity, date and receiver acknowledgement against the load. Check whether there is a shortage, damage note or missing signature.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Release for billing",
+            "text": "Attach the accepted proof to the same trip. If there is a discrepancy, record what needs resolution and who will follow up before the invoice is prepared.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "When plans change",
+            "title": "Handle the exception.",
+            "text": "If a signature is unreadable, keep the trip in review. Ask for a clear copy against the same reference so the replacement reaches the correct invoice.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "At handover",
+            "title": "What leaves this desk?",
+            "text": "A reviewed delivery record that accounts can reconcile with the rate.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "“Delivered” is a claim. Show the signature.",
+        "intro": "The truck can leave the gate. The proof still owes accounts a visit. Match the signed quantity to the lorry receipt before the invoice goes out.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [
+          {
+            "label": "Read the handover checklist ↗",
+            "href": "/delivery-guide"
+          }
+        ],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Walk through documents & delivery.",
+      "text": "Bring one anonymised record and one exception your team deals with regularly.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Documents%20%26%20delivery"
+        }
+      ]
+    }
+  },
+  "rean-ai": {
+    "title": "Rean AI | Reanzly",
+    "description": "Explore illustrative Rean AI answers and understand where review and approval fit.",
+    "headline": "Meet Rean.",
+    "tag": "Rean AI",
+    "intro": "Ask about trips, bills and people, review the records behind the answer, then decide what to do next.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Rean%20AI"
+      },
+      {
+        "label": "See what it can do",
+        "href": "#rean-demo"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "rean-demo",
+        "tag": "Try it",
+        "title": "From a question to a next step.",
+        "intro": "",
+        "tool": "ai",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Lane",
+            "Contribution",
+            "Review"
+          ],
+          [
+            "Mumbai to Pune",
+            "8%",
+            "Detention"
+          ],
+          [
+            "Chennai to Bengaluru",
+            "9%",
+            "Waiting time"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "What Rean does",
+        "title": "Answers, drafts and early warnings.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Answers",
+            "text": "Ask in plain language and review the records behind the result.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Drafts",
+            "text": "Prepare a possible next step for a person to check.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Watches",
+            "text": "Review signals such as late trips, missing proof and invoices due.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "You stay in control",
+        "title": "Rean proposes. You decide.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Ask",
+            "text": "Start with a question tied to your work.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Review",
+            "text": "Check the underlying record and suggested action.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Approve",
+            "text": "Confirm what should happen next.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Trace",
+            "text": "Refer back to the trip or approval record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Trace",
+                "href": "/security"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Try asking",
+        "title": "Questions owners ask on a Monday.",
+        "intro": "",
+        "tool": "",
+        "cards": [],
+        "questions": [
+          {
+            "question": "Which trips need attention?",
+            "answer": "Start with the last reported location and the committed delivery window.",
+            "links": []
+          },
+          {
+            "question": "Where are we missing signed proof?",
+            "answer": "Review delivered trips whose proof still needs to be filed.",
+            "links": []
+          },
+          {
+            "question": "What’s ready to invoice?",
+            "answer": "Check the signed proof and agreed rate before raising the invoice.",
+            "links": []
+          }
+        ],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Rean%20AI"
+        }
+      ]
+    }
+  },
+  "resources": {
+    "title": "Field notes | Reanzly",
+    "description": "Practical guides on dispatch, delivery proof, trip margins and rollout.",
+    "headline": "Notes from the yard.",
+    "tag": "Field notes",
+    "intro": "Practical guides for the work after booking: detention, proof of delivery, billing and the handoffs that slow teams down.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Featured",
+        "title": "Why detention hides inside your freight rate.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "",
+            "text": "Separate time spent waiting from what the lane earns, so the loss stays visible when you review the next rate.",
+            "items": [],
+            "links": [
+              {
+                "label": "Read the margin guide",
+                "href": "/margin-guide"
+              }
+            ],
+            "image": "/freight/figma-billing.jpg"
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Browse notes",
+        "title": "Find a guide for your next handoff.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "Billing",
+            "title": "Why detention hides inside your freight rate",
+            "text": "Separate waiting time from the rate so you can see the margin trip by trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/margin-guide"
+              }
+            ]
+          },
+          {
+            "tag": "POD and documents",
+            "title": "A proof-of-delivery checklist",
+            "text": "Check the signed receipt, quantity and any exceptions before billing.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/delivery-guide"
+              }
+            ]
+          },
+          {
+            "tag": "Dispatch",
+            "title": "How to pilot one route",
+            "text": "Pick a representative lane and document the handoffs from booking to payment.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/pilot"
+              }
+            ]
+          },
+          {
+            "tag": "Dispatch",
+            "title": "Get the next shift ready",
+            "text": "Plan a rollout by branch, role and handoff.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/implementation"
+              }
+            ]
+          },
+          {
+            "tag": "Fleet",
+            "title": "Estimate a freight trip",
+            "text": "Work through distance, fuel and the allowances that affect your cost.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/freight-calculator"
+              }
+            ]
+          },
+          {
+            "tag": "Billing",
+            "title": "Estimate the value of a better handoff",
+            "text": "Put a number on time your team could recover.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/calculator"
+              }
+            ]
+          },
+          {
+            "tag": "POD and documents",
+            "title": "Check what still relies on memory",
+            "text": "Find the handoff that needs a shared record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Open guide",
+                "href": "/memory-check"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": [],
+        "filterable": true
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Field%20notes"
+        }
+      ]
+    }
+  },
+  "roles": {
+    "title": "Roles | Reanzly",
+    "description": "Explore seven roles that work from one Reanzly trip record.",
+    "headline": "Seven roles, one record.",
+    "tag": "Roles",
+    "intro": "Everyone who touches a trip gets their own view of the same record, from the person planning the load to the person closing the books.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Roles%20and%20access"
+      },
+      {
+        "label": "Explore business workflows",
+        "href": "/solutions"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Who uses Reanzly",
+        "title": "Each role sees the work it needs.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Owner",
+            "text": "Every branch, one screen. See branch activity, margin and outstanding collections.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Owner",
+                "href": "/platform"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Ops Manager",
+            "text": "Plan the day, watch the road. Assign loads and act on the trips that need a follow-up.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Ops Manager",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Fleet Manager",
+            "text": "Keep every vehicle earning. Plan service, vehicle availability and fuel checks around dispatch.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet Manager",
+                "href": "/fleet"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Finance Manager",
+            "text": "From signed proof to cash. Review invoices, trip costs and payments from the same record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Finance Manager",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Vendor",
+            "text": "Know what is assigned. See agreed work and the information needed to complete the handoff.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Vendor",
+                "href": "/connect"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Customer",
+            "text": "See where the load stands. Review the latest reported status and delivery proof.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Customer",
+                "href": "/proof"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Driver",
+            "text": "Built for the cab. Accept work, report progress and capture signed proof on the trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Driver",
+                "href": "/driver-app"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "One record",
+        "title": "Choose who can view, update or approve.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Roles and permissions",
+            "text": "Discuss which people need access to the parts of a trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Roles and permissions",
+                "href": "/security"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Handoffs",
+            "text": "Follow an example from booking through payment.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Handoffs",
+                "href": "/tour"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Roles%20and%20access"
+        }
+      ]
+    }
+  },
+  "security": {
+    "title": "Security and trust | Reanzly",
+    "description": "Discuss access controls, activity history, data hosting and privacy requirements with Reanzly.",
+    "headline": "Your freight data stays yours.",
+    "tag": "Security and trust",
+    "intro": "Discuss how your team needs to handle access, activity history, hosting and privacy before you roll out.",
+    "links": [
+      {
+        "label": "Talk to us about security",
+        "href": "/contact?topic=Security%20and%20trust"
+      },
+      {
+        "label": "See roles",
+        "href": "/roles"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Trust",
+        "title": "What to review with Reanzly.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "DPDP and GDPR",
+            "text": "Ask for the current privacy information relevant to your operation.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore DPDP and GDPR",
+                "href": "/contact?topic=Privacy%20and%20compliance"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Indian data residency",
+            "text": "Confirm production and backup locations for your proposed setup.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Indian data residency",
+                "href": "/contact?topic=Indian%20data%20residency"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Tenant isolation",
+            "text": "Discuss company and branch access boundaries with the implementation team.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Tenant isolation",
+                "href": "/roles"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Roles and permissions",
+        "title": "People see what their job needs.",
+        "intro": "This table is an example. Confirm access and approvals against your rollout scope.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Role",
+            "Typical access",
+            "Approval to confirm"
+          ],
+          [
+            "Dispatcher",
+            "Trip assignments and updates",
+            "Vehicle reassignment"
+          ],
+          [
+            "Finance",
+            "Rates, invoices and payments",
+            "Billing approval"
+          ],
+          [
+            "Driver",
+            "Assigned trips and delivery evidence",
+            "Submission of proof"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "Audit trail",
+        "title": "Follow a change back to its record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Who changed it",
+            "text": "Review the actor and role.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "What changed",
+            "text": "Check which record was updated.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "When it changed",
+            "text": "Use the timestamp to resolve a handoff.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Security%20and%20trust"
+        }
+      ]
+    }
+  },
+  "site-map": {
+    "title": "Site map | Reanzly",
+    "description": "Find every public Reanzly page by topic.",
+    "headline": "Find your way around Reanzly.",
+    "tag": "Site map",
+    "intro": "Browse the public pages, tools and workflows.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Public pages",
+        "title": "All pages by topic.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Solutions by business",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Multi-branch operators",
+                "href": "/branches"
+              },
+              {
+                "label": "Freight brokers",
+                "href": "/brokers"
+              },
+              {
+                "label": "Manufacturers",
+                "href": "/manufacturers"
+              },
+              {
+                "label": "3PL teams",
+                "href": "/third-party-logistics"
+              },
+              {
+                "label": "Fleet operators",
+                "href": "/transporters"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Field notes",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Handoff ROI calculator",
+                "href": "/calculator"
+              },
+              {
+                "label": "A proof-of-delivery checklist",
+                "href": "/delivery-guide"
+              },
+              {
+                "label": "Implementation and onboarding",
+                "href": "/implementation"
+              },
+              {
+                "label": "Read a trip margin",
+                "href": "/margin-guide"
+              },
+              {
+                "label": "Operational memory check",
+                "href": "/memory-check"
+              },
+              {
+                "label": "How to pilot one route",
+                "href": "/pilot"
+              },
+              {
+                "label": "Freight calculator",
+                "href": "/freight-calculator"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Main pages",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Company",
+                "href": "/company"
+              },
+              {
+                "label": "Transport software for Indian fleets",
+                "href": "/"
+              },
+              {
+                "label": "Plans",
+                "href": "/plans"
+              },
+              {
+                "label": "Platform",
+                "href": "/platform"
+              },
+              {
+                "label": "Field notes",
+                "href": "/resources"
+              },
+              {
+                "label": "Solutions by business",
+                "href": "/solutions"
+              },
+              {
+                "label": "Roles",
+                "href": "/roles"
+              },
+              {
+                "label": "Rean AI",
+                "href": "/rean-ai"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Company",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Contact",
+                "href": "/contact"
+              },
+              {
+                "label": "Security and trust",
+                "href": "/security"
+              },
+              {
+                "label": "Investors",
+                "href": "/investors"
+              },
+              {
+                "label": "Channel partners",
+                "href": "/channel-partners"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Platform",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Dispatch & trips",
+                "href": "/dispatch"
+              },
+              {
+                "label": "Billing & collections",
+                "href": "/finance"
+              },
+              {
+                "label": "Fleet",
+                "href": "/fleet"
+              },
+              {
+                "label": "Reports & integrations",
+                "href": "/insights"
+              },
+              {
+                "label": "Integration planning",
+                "href": "/integrations"
+              },
+              {
+                "label": "Documents & delivery",
+                "href": "/proof"
+              },
+              {
+                "label": "Interactive trip tour",
+                "href": "/tour"
+              },
+              {
+                "label": "Move",
+                "href": "/move"
+              },
+              {
+                "label": "Money",
+                "href": "/money"
+              },
+              {
+                "label": "People",
+                "href": "/people"
+              },
+              {
+                "label": "Stores",
+                "href": "/stores"
+              },
+              {
+                "label": "Connect",
+                "href": "/connect"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Roles",
+            "text": "",
+            "items": [],
+            "links": [
+              {
+                "label": "Driver app",
+                "href": "/driver-app"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "",
+      "text": "",
+      "links": []
+    }
+  },
+  "solutions": {
+    "title": "Solutions by business | Reanzly",
+    "description": "Choose your workflow by the way you move freight.",
+    "headline": "Same truck. Different headaches.",
+    "tag": "Solutions",
+    "intro": "The carrier, the shipper and the broker look at the same load and see different decisions. Pick the business closest to yours.",
+    "links": [
+      {
+        "label": "Inspect the booking →",
+        "href": "/tour#stage-0"
+      }
+    ],
+    "image": "/freight/freight-arch.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Business workflows",
+        "title": "Find your operating model.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "Fleet operators",
+            "title": "Keep the next load moving.",
+            "text": "Your dispatcher needs a ready truck. Your owner needs to know what the last run earned. A shared trip reference gives both conversations a starting point.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Fleet operators",
+                "href": "/transporters"
+              }
+            ]
+          },
+          {
+            "tag": "Manufacturers",
+            "title": "See the freight behind the dispatch note.",
+            "text": "When your own vehicle and an outside carrier both serve a plant, the gate sees a truck. Finance sees two different cost structures.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Manufacturers",
+                "href": "/manufacturers"
+              }
+            ]
+          },
+          {
+            "tag": "Freight brokers",
+            "title": "Keep both sides of the rate in view.",
+            "text": "Customer freight and carrier hire belong to the same load. Small differences become surprisingly large at settlement time.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Freight brokers",
+                "href": "/brokers"
+              }
+            ]
+          },
+          {
+            "tag": "3PL teams",
+            "title": "Answer the client before the review call.",
+            "text": "Clients ask about their consignments. Your team works across routes, vehicles and branches. Agree on the same customer reference at booking.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore 3PL teams",
+                "href": "/third-party-logistics"
+              }
+            ]
+          },
+          {
+            "tag": "Multi-branch operators",
+            "title": "Make a branch handover survive Monday.",
+            "text": "A load may start at one depot, change hands at another and be billed centrally. A named owner at each transfer makes the work visible.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Multi-branch operators",
+                "href": "/branches"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "",
+      "text": "",
+      "links": []
+    }
+  },
+  "stores": {
+    "title": "Stores | Reanzly",
+    "description": "Track warehouse activity and keep freight documents with the loads they belong to.",
+    "headline": "Stock and paperwork, tied to the trip.",
+    "tag": "Stores",
+    "intro": "Track warehouse activity and keep freight documents with the loads they belong to.",
+    "links": [
+      {
+        "label": "Request a demo",
+        "href": "/contact?topic=Stores"
+      },
+      {
+        "label": "See all modules",
+        "href": "/platform#modules"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "What’s inside",
+        "title": "Every module shares the record.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Warehouse",
+            "text": "Record stock moving in and out.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Documents",
+            "text": "Keep the receipt, signed proof and supporting paperwork with the trip.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Documents",
+                "href": "/proof"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "Sample record",
+        "title": "See it the way your team does.",
+        "intro": "These sample records illustrate how teams can review a handoff.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [],
+        "table": [
+          [
+            "Reference",
+            "Record",
+            "Status"
+          ],
+          [
+            "Inward 01",
+            "Mumbai warehouse · 12 tonnes",
+            "Received"
+          ],
+          [
+            "Outward 02",
+            "Trip RZ-1042",
+            "Dispatched"
+          ],
+          [
+            "Document 03",
+            "Signed delivery receipt",
+            "Filed"
+          ]
+        ]
+      },
+      {
+        "id": "",
+        "tag": "How it connects",
+        "title": "One record underneath.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Move",
+            "text": "Trips, lorry receipts, proof of delivery, the fleet map and planning, all on one trip record.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Move",
+                "href": "/move"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Money",
+            "text": "Keep invoices, payments, trip expenses and ledger entries tied to the signed proof of delivery.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Money",
+                "href": "/money"
+              }
+            ]
+          },
+          {
+            "tag": "",
+            "title": "Connect",
+            "text": "Plan how Reanzly fits your accounting, reporting and partner workflows.",
+            "items": [],
+            "links": [
+              {
+                "label": "Explore Connect",
+                "href": "/connect"
+              }
+            ]
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring your messiest trip.",
+      "text": "Bring one route, one trip record and the handoff you want to improve.",
+      "links": [
+        {
+          "label": "Start your free trial",
+          "href": "https://app.reanzly.com/signup"
+        },
+        {
+          "label": "Request a demo",
+          "href": "/contact?topic=Stores"
+        }
+      ]
+    }
+  },
+  "third-party-logistics": {
+    "title": "3PL teams | Reanzly",
+    "description": "Clients ask about their consignments. Your team works across routes, vehicles and branches. Agree on the same customer reference at booking.",
+    "headline": "Answer the client before the review call.",
+    "tag": "Solutions / 3PL teams",
+    "intro": "Clients ask about their consignments. Your team works across routes, vehicles and branches. Agree on the same customer reference at booking.",
+    "links": [
+      {
+        "label": "Inspect the transit update →",
+        "href": "/tour#stage-1"
+      }
+    ],
+    "image": "/freight/dispatch-desk.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Operating questions",
+        "title": "Three decisions to bring into view.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Assign client ownership",
+            "text": "Record the client reference, handling instructions and the person responsible for exceptions.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Review delivery exceptions",
+            "text": "Distinguish a delayed load from missing proof on a completed delivery. Assign each to the right desk.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Prepare the account review",
+            "text": "Reconcile trips, accepted quantities, invoices and outstanding balances before presenting the client summary.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a working example.",
+      "text": "An anonymised client report and a trip with a delivery exception.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=3PL%20teams"
+        },
+        {
+          "label": "See the related module ↗",
+          "href": "/insights"
+        }
+      ]
+    }
+  },
+  "tour": {
+    "title": "Interactive trip tour | Reanzly",
+    "description": "Trace a sample load from Mumbai to Pune in six steps.",
+    "headline": "A trip sheet with receipts.",
+    "tag": "Interactive product tour",
+    "intro": "Twelve tonnes leave Mumbai. Now follow the paperwork. Step through the sample trip or inspect the real app screens below.",
+    "links": [],
+    "blocks": [
+      {
+        "id": "",
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "id": "stage-0",
+            "tag": "Dispatch desk · Sample trip RZ–1042",
+            "title": "Assign the load",
+            "text": "Three calls to find the driver is two calls too many. Dispatch records the pickup slot, vehicle and agreed rate before the truck leaves.",
+            "items": [
+              "Booked load · 12 tonnes",
+              "Vehicle · MH 04 AB 2841",
+              "Driver · Ravi Patil"
+            ],
+            "links": []
+          },
+          {
+            "id": "stage-1",
+            "tag": "Fleet manager · Sample trip RZ–1042",
+            "title": "Check the last update",
+            "text": "“Five minutes away” has had a very long career. The last update puts the truck at Lonavala at 11:10. Check that timestamp before promising an arrival.",
+            "items": [
+              "Last report · Lonavala",
+              "Reported at · 11:10 am",
+              "Delivery slot · 2:00 pm"
+            ],
+            "links": []
+          },
+          {
+            "id": "stage-2",
+            "tag": "Receiving desk · Sample trip RZ–1042",
+            "title": "Review the signature",
+            "text": "Twelve tonnes left Mumbai. Check that twelve arrived in Pune. A missing signature today is an awkward invoice call tomorrow.",
+            "items": [
+              "Received · 12 tonnes",
+              "Arrived · 1:40 pm",
+              "Proof · Signed"
+            ],
+            "links": []
+          },
+          {
+            "id": "stage-3",
+            "tag": "Fleet owner · Sample trip RZ–1042",
+            "title": "Review contribution",
+            "text": "Revenue looks splendid until fuel and tolls join the meeting. Deduct direct costs to see this trip’s contribution before overheads.",
+            "items": [
+              "Freight · ₹24,000",
+              "Direct costs · ₹17,600",
+              "Contribution · ₹6,400"
+            ],
+            "links": []
+          },
+          {
+            "id": "stage-4",
+            "tag": "Accounts · Sample trip RZ–1042",
+            "title": "Prepare the invoice",
+            "text": "Accounts has the agreed rate and signed proof. Raise the invoice and put its due date on record. Optimism has yet to clear a bank transfer.",
+            "items": [
+              "Invoice · INV–1042",
+              "Invoice value · ₹24,000",
+              "Terms · 30 days"
+            ],
+            "links": []
+          },
+          {
+            "id": "stage-5",
+            "tag": "Accounts · Sample trip RZ–1042",
+            "title": "Match the receipt",
+            "text": "The money landed. Match it to the invoice so the next shift can see a zero balance without reopening the entire WhatsApp archive.",
+            "items": [
+              "Invoiced · ₹24,000",
+              "Received · ₹24,000",
+              "Outstanding · ₹0"
+            ],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      },
+      {
+        "id": "app-screens",
+        "tag": "Inside the application",
+        "title": "Take the dispatch desk.",
+        "intro": "Select a screen or watch a walkthrough of the trip and cost planners.",
+        "tool": "screens",
+        "cards": [],
+        "questions": [],
+        "actions": [
+          {
+            "label": "Plan trip video",
+            "href": "https://www.reanzly.com/assets/plan-trip.mp4"
+          },
+          {
+            "label": "Cost planner video",
+            "href": "https://www.reanzly.com/assets/cost-planner.mp4"
+          }
+        ],
+        "table": []
+      },
+      {
+        "id": "",
+        "tag": "",
+        "title": "“Delivered” is a claim. Show the signature.",
+        "intro": "The truck can leave the gate. The proof still owes accounts a visit. Match the signed quantity to the lorry receipt before the invoice goes out.",
+        "tool": "",
+        "cards": [],
+        "questions": [],
+        "actions": [
+          {
+            "label": "Read the handover checklist ↗",
+            "href": "/delivery-guide"
+          }
+        ],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "See your route next.",
+      "text": "Bring the part of the trip where information usually gets stuck.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Sample%20trip"
+        }
+      ]
+    }
+  },
+  "transporters": {
+    "title": "Fleet operators | Reanzly",
+    "description": "Your dispatcher needs a ready truck. Your owner needs to know what the last run earned. A shared trip reference gives both conversations a starting point.",
+    "headline": "Keep the next load moving.",
+    "tag": "Solutions / Fleet operators",
+    "intro": "Your dispatcher needs a ready truck. Your owner needs to know what the last run earned. A shared trip reference gives both conversations a starting point.",
+    "links": [
+      {
+        "label": "Inspect the booking →",
+        "href": "/tour#stage-0"
+      }
+    ],
+    "image": "/freight/freight-arch.webp",
+    "blocks": [
+      {
+        "id": "",
+        "tag": "Operating questions",
+        "title": "Three decisions to bring into view.",
+        "intro": "",
+        "tool": "",
+        "cards": [
+          {
+            "tag": "",
+            "title": "Compare free vehicles with confirmed loads",
+            "text": "Check availability, payload and driver assignment before promising the pickup.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Close the driver advance",
+            "text": "Match fuel, tolls and allowances to the trip. Carry any balance into a named settlement.",
+            "items": [],
+            "links": []
+          },
+          {
+            "tag": "",
+            "title": "Compare repeat runs",
+            "text": "Review direct margin on the same lane across vehicles. Investigate unusual costs before accepting the next rate.",
+            "items": [],
+            "links": []
+          }
+        ],
+        "questions": [],
+        "actions": [],
+        "table": []
+      }
+    ],
+    "cta": {
+      "title": "Bring a working example.",
+      "text": "Vehicle list, one completed trip and its expense sheet.",
+      "links": [
+        {
+          "label": "Request a demo ↗",
+          "href": "/contact?topic=Fleet%20operators"
+        },
+        {
+          "label": "See the related module ↗",
+          "href": "/fleet"
+        }
+      ]
+    }
+  }
+}
