@@ -79,7 +79,6 @@ const steps = [
 export function Preview({ tour = false }: { tour?: boolean }) {
   const [index, setIndex] = useState(0);
   const root = useRef<HTMLDivElement>(null);
-  const previous = useRef(0);
   const names = tour ? steps.map((step) => step.name) : labels;
   const step = steps[index];
   useEffect(() => {
@@ -93,30 +92,12 @@ export function Preview({ tour = false }: { tour?: boolean }) {
   }, [tour]);
   useGSAP(
     () => {
-      const buttons = root.current!.querySelectorAll("button[data-choice]");
-      const old = buttons[previous.current];
-      const active = buttons[index];
-      previous.current = index;
-      if (!old || old === active) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const from = old.getBoundingClientRect();
-        const to = active.getBoundingClientRect();
-        gsap.from("[data-highlight]", {
-          x: from.left - to.left,
-          y: from.top - to.top,
-          scaleX: from.width / to.width,
-          transformOrigin: "left center",
-          duration: 0.36,
-          ease: "power3.out",
-          clearProps: "transform",
-        });
         gsap.from("[data-panel]", {
           opacity: 0,
-          // Stay inside the smallest mobile page gutter throughout the transition.
-          x: from.left < to.left ? 12 : -12,
           duration: 0.38,
-          clearProps: "opacity,transform",
+          clearProps: "opacity",
         });
       });
       return () => mm.revert();
@@ -132,48 +113,44 @@ export function Preview({ tour = false }: { tour?: boolean }) {
       <div className={s.tabs} role="group" aria-label="Product screens">
         {names.map((name, i) => (
           <button
-            data-choice
             key={name}
             aria-pressed={index === i}
             onClick={() => setIndex(i)}
           >
-            {index === i && <span data-highlight aria-hidden="true" />}
             {name}
           </button>
         ))}
       </div>
-      <div data-screen>
-        <div data-panel key={index} className={s.panel}>
-          {tour ? (
-            <div className={s.walkthrough}>
-              <div aria-live="polite">
-                <small>
-                  Step {index + 1} of {steps.length}
-                </small>
-                <h3>{step.name}</h3>
-                <p>{step.text}</p>
-              </div>
-              <Image
-                src={"/freight/app-" + step.image + ".jpg"}
-                width={step.width}
-                height={step.height}
-                alt={step.name + " in the Reanzly application"}
-                sizes="(max-width: 720px) 85vw, 540px"
-              />
+      <div data-panel key={index} className={s.panel}>
+        {tour ? (
+          <div className={s.walkthrough}>
+            <div aria-live="polite">
+              <small>
+                Step {index + 1} of {steps.length}
+              </small>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
             </div>
-          ) : index === 4 ? (
-            <Questions />
-          ) : (
             <Image
-              width={1568}
-              height={735}
-              loading={index === 0 && !tour ? "eager" : "lazy"}
-              src={"/freight/figma-" + screens[index] + ".jpg"}
-              alt={"Reanzly " + names[index] + " screen"}
-              sizes="(max-width: 1100px) 92vw, 1040px"
+              src={"/freight/app-" + step.image + ".jpg"}
+              width={step.width}
+              height={step.height}
+              alt={step.name + " in the Reanzly application"}
+              sizes="(max-width: 720px) 85vw, 540px"
             />
-          )}
-        </div>
+          </div>
+        ) : index === 4 ? (
+          <Questions />
+        ) : (
+          <Image
+            width={1568}
+            height={735}
+            loading={index === 0 && !tour ? "eager" : "lazy"}
+            src={"/freight/figma-" + screens[index] + ".jpg"}
+            alt={"Reanzly " + names[index] + " screen"}
+            sizes="(max-width: 1100px) 92vw, 1040px"
+          />
+        )}
       </div>
       {tour && (
         <div className={s.actions}>
