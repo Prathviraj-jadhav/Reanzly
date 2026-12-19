@@ -113,7 +113,8 @@ export function Preview({ tour = false }: { tour?: boolean }) {
         });
         gsap.from("[data-panel]", {
           opacity: 0,
-          x: from.left < to.left ? 22 : -22,
+          // Stay inside the smallest mobile page gutter throughout the transition.
+          x: from.left < to.left ? 12 : -12,
           duration: 0.38,
           clearProps: "opacity,transform",
         });
