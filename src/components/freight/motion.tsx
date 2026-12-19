@@ -15,6 +15,22 @@ export function Motion({ children }: { children: ReactNode }) {
           clearProps: "opacity",
         });
         if (!("IntersectionObserver" in window)) return;
+        const haze = ref.current!.querySelector<HTMLElement>("[data-haze]");
+        let visibility: IntersectionObserver | undefined;
+        if (haze) {
+          const fade = gsap.to(haze, {
+            opacity: 0.85,
+            duration: 5,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            paused: true,
+          });
+          visibility = new IntersectionObserver(([entry]) => {
+            fade.paused(!entry.isIntersecting);
+          });
+          visibility.observe(haze);
+        }
         const observers = Array.from(
           ref.current!.querySelectorAll<HTMLElement>("[data-reveal]"),
           (el) => {
@@ -39,7 +55,10 @@ export function Motion({ children }: { children: ReactNode }) {
             };
           },
         );
-        return () => observers.forEach((dispose) => dispose());
+        return () => {
+          visibility?.disconnect();
+          observers.forEach((dispose) => dispose());
+        };
       });
       return () => mm.revert();
     },

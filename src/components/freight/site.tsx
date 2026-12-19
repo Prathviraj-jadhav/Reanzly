@@ -70,6 +70,7 @@ function Hero() {
   return (
     <>
       <section className={s.hero}>
+        <div data-haze aria-hidden="true" className={s.haze} />
         <span data-enter className={s.pill}>
           Trip management for fleet operators, brokers and 3PL teams
         </span>

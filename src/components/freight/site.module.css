@@ -240,6 +240,22 @@
   overflow: hidden;
   position: relative;
   height: 968px;
+  isolation: isolate;
+}
+.haze {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  /* Reuse the responsive artwork and keep the text area clear. */
+  background: var(--paper);
+  background-image: inherit;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 115% 110%;
+  transform: scaleX(-1);
+  mask-image: linear-gradient(to right, black, transparent 42% 58%, black);
 }
 .pill {
   display: inline-block;
