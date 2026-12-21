@@ -8,6 +8,7 @@ import {
   Layers,
 } from "lucide-react";
 import { Header, Brand } from "./navigation";
+import { FreightLink } from "./link";
 import { Preview } from "./preview";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
@@ -55,13 +56,13 @@ function Actions({ links }: { links: LinkItem[] }) {
   return links.length ? (
     <div className={s.actions}>
       {links.map(({ href, label }, i) => (
-        <a
+        <FreightLink
           key={href + label}
           className={i === 0 ? s.primary : s.secondary}
           href={href}
         >
           {label}
-        </a>
+        </FreightLink>
       ))}
     </div>
   ) : null;
@@ -89,9 +90,9 @@ function Hero() {
             { href: demo, label: "Request a demo" },
           ]}
         />
-        <a className={s.trial} href="/plans">
+        <FreightLink className={s.trial} href="/plans">
           14-day free trial · Explore plans when you’re ready
-        </a>
+        </FreightLink>
         <Preview />
       </section>
       <section className={s.trust}>
@@ -139,11 +140,11 @@ function Hero() {
               ],
             ] as const
           ).map(([Icon, title, copy, url]) => (
-            <a key={title} className={s.card} href={url}>
+            <FreightLink key={title} className={s.card} href={url}>
               <Icon />
               <strong>{title}</strong>
               <p>{copy}</p>
-            </a>
+            </FreightLink>
           ))}
         </div>
       </section>
@@ -154,7 +155,7 @@ function Content({ block: b }: { block: Block }) {
   const board = b.tag === "Planning" || b.tag === "Operations";
   const cards = b.cards.map((c, i) =>
     c.href && c.image ? (
-      <a key={c.title} href={c.href} className={s.widget}>
+      <FreightLink key={c.title} href={c.href} className={s.widget}>
         <p>
           <strong>{c.title}</strong> {c.text}
         </p>
@@ -165,7 +166,7 @@ function Content({ block: b }: { block: Block }) {
           height={735}
           sizes="(max-width:720px) 90vw, 550px"
         />
-      </a>
+      </FreightLink>
     ) : (
       <article key={c.id || c.title + i} id={c.id} className={s.card}>
         {c.tag && <small>{c.tag}</small>}
@@ -182,9 +183,9 @@ function Content({ block: b }: { block: Block }) {
           </ul>
         )}
         {c.links.map((a) => (
-          <a key={a.href + a.label} href={a.href}>
+          <FreightLink key={a.href + a.label} href={a.href}>
             {a.label}
-          </a>
+          </FreightLink>
         ))}
       </article>
     ),
@@ -250,9 +251,9 @@ function Content({ block: b }: { block: Block }) {
           <summary>{q.question}</summary>
           <p>{q.answer}</p>
           {q.links.map((a) => (
-            <a key={a.href} href={a.href}>
+            <FreightLink key={a.href} href={a.href}>
               {a.label} →{" "}
-            </a>
+            </FreightLink>
           ))}
         </details>
       ))}
@@ -323,7 +324,7 @@ export function FreightSite({ page }: { page?: PageData }) {
               <ul>
                 {links.map(({ href, label }) => (
                   <li key={href}>
-                    <a href={href}>{label}</a>
+                    <FreightLink href={href}>{label}</FreightLink>
                   </li>
                 ))}
               </ul>

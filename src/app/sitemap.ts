@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import pages from "@/components/freight/pages.json";
+import { freightPaths } from "@/components/freight/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", ...Object.keys(pages)].map((slug) => ({
-    url: `https://www.reanzly.com/${slug}`,
+  return ["/", ...Object.values(freightPaths)].map((path) => ({
+    url: `https://www.reanzly.com${path}`,
   }));
 }

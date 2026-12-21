@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { freightRedirects } from "./src/components/freight/routes";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -7,6 +8,9 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  async redirects() {
+    return freightRedirects();
+  },
 };
 
 export default nextConfig;

@@ -2,16 +2,17 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, Search } from "lucide-react";
 import Image from "next/image";
+import { FreightLink } from "./link";
 import groups from "./navigation.json";
 import styles from "./site.module.css";
 
 const demo = "/contact?topic=Product%20walkthrough";
 export function Brand() {
   return (
-    <a href="/" className={styles.brand}>
+    <FreightLink href="/" className={styles.brand}>
       <Image alt="" width={40} height={29} src="/freight/figma-lotus.png" />
       Reanzly
-    </a>
+    </FreightLink>
   );
 }
 const menus = ["Platform", "Roles", "Field notes", "Company"];
@@ -23,6 +24,12 @@ export function Header() {
   const dialog = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  function afterNavigation() {
+    setMenu(null);
+    setMobile(false);
+    setQuery("");
+    dialog.current?.close();
+  }
   useEffect(() => {
     function close(e: Event) {
       if (!bar.current?.contains(e.target as Node)) {
@@ -50,9 +57,9 @@ export function Header() {
         {menu === i && (
           <div>
             {groups[i].links.slice(0, counts[i]).map((link) => (
-              <a key={link.href} href={link.href}>
+              <FreightLink key={link.href} href={link.href} onNavigate={afterNavigation}>
                 {link.label}
-              </a>
+              </FreightLink>
             ))}
           </div>
         )}
@@ -96,8 +103,8 @@ export function Header() {
       <nav aria-label="Primary" data-open={mobile}>
         {dropdown(0)}
         {dropdown(1)}
-        <a href="/rean-ai">Rean AI</a>
-        <a href="/plans">Plans</a>
+        <FreightLink href="/rean-ai" onNavigate={afterNavigation}>Rean AI</FreightLink>
+        <FreightLink href="/plans" onNavigate={afterNavigation}>Plans</FreightLink>
         {dropdown(2)}
         {dropdown(3)}
         <button
@@ -111,9 +118,9 @@ export function Header() {
         </button>
       </nav>
       <a href="https://app.reanzly.com/login">Sign in</a>
-      <a className={styles.primary} href={demo}>
+      <FreightLink className={styles.primary} href={demo} onNavigate={afterNavigation}>
         Request a demo
-      </a>
+      </FreightLink>
       <dialog aria-label="Find a page" ref={dialog} className={styles.search}>
         <form method="dialog">
           <button aria-label="Close search">
@@ -130,9 +137,9 @@ export function Header() {
           onChange={(e) => setQuery(e.target.value)}
         />
         {results.map((link) => (
-          <a key={link.href} href={link.href}>
+          <FreightLink key={link.href} href={link.href} onNavigate={afterNavigation}>
             {link.label}
-          </a>
+          </FreightLink>
         ))}
         {!results.length && <p>No matching pages.</p>}
       </dialog>
