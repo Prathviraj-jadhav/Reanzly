@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 
 const motionPreference = "(prefers-reduced-motion: no-preference)";
+const scrollEdge = 72;
 
 function observeReveals(reveals: Map<HTMLElement, gsap.core.Animation>) {
   if (!("IntersectionObserver" in window)) {
@@ -33,6 +34,64 @@ function observeReveals(reveals: Map<HTMLElement, gsap.core.Animation>) {
     target.addEventListener("focusin", finish);
     observer.observe(target);
     return () => target.removeEventListener("focusin", finish);
+  });
+
+  return () => {
+    observer.disconnect();
+    listeners.forEach((remove) => remove());
+  };
+}
+
+function observeScrollFades(root: HTMLElement) {
+  if (!("IntersectionObserver" in window)) return;
+
+  const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+  const targets = sections.flatMap((section) => {
+    const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-motion-item]"));
+    if (!cards.length) return [section];
+    // Reveal the headings and cards separately, so their opacity never multiplies.
+    return [...section.querySelectorAll<HTMLElement>(":scope > small, :scope > h2, :scope > p"), ...cards];
+  });
+
+  const states = new Map(targets.map((target) => {
+    const { top, bottom, width, height } = target.getBoundingClientRect();
+    const visible = width > 0 && height > 0 && bottom >= scrollEdge && top <= window.innerHeight - scrollEdge;
+    const fade = gsap.fromTo(target, { opacity: 0.8 }, {
+      opacity: 1,
+      duration: 0.36,
+      ease: "sine.inOut",
+      paused: true,
+    });
+    fade.progress(visible || target.contains(document.activeElement) ? 1 : 0).pause();
+    const state = { fade, visible };
+    return [target, state] as const;
+  }));
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const target = entry.target as HTMLElement;
+      const state = states.get(target);
+      if (!state) continue;
+      state.visible = entry.isIntersecting;
+      if (target.contains(document.activeElement)) state.fade.progress(1).pause();
+      else if (state.visible) state.fade.play();
+      else state.fade.reverse();
+    }
+  }, { rootMargin: `-${scrollEdge}px 0px` });
+
+  const listeners = [...states].map(([target, state]) => {
+    const focus = () => state.fade.progress(1).pause();
+    const blur = (event: FocusEvent) => {
+      if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
+      if (!state.visible) state.fade.reverse();
+    };
+    target.addEventListener("focusin", focus);
+    target.addEventListener("focusout", blur);
+    observer.observe(target);
+    return () => {
+      target.removeEventListener("focusin", focus);
+      target.removeEventListener("focusout", blur);
+    };
   });
 
   return () => {
@@ -93,21 +152,16 @@ export function Motion({ children }: { children: ReactNode }) {
         const opening = root.querySelectorAll<HTMLElement>("[data-enter]");
         if (opening.length) entrance(opening, { y: 10, stagger: 0.055 }).play();
 
-        const reveals = new Map<HTMLElement, gsap.core.Animation>();
-        root.querySelectorAll<HTMLElement>("[data-reveal], [data-motion-item]").forEach((target) => {
-          const isItem = target.hasAttribute("data-motion-item");
-          reveals.set(target, entrance(target, { y: isItem ? 10 : 4, duration: isItem ? 0.38 : 0.34 }));
-        });
-        const stopReveals = observeReveals(reveals);
+        const stopFades = observeScrollFades(root);
 
         const haze = root.querySelector<HTMLElement>("[data-haze]");
-        if (!haze || !("IntersectionObserver" in window)) return stopReveals;
+        if (!haze || !("IntersectionObserver" in window)) return stopFades;
         const fade = gsap.to(haze, { opacity: 0.85, duration: 5, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true });
         const visibility = new IntersectionObserver(([entry]) => fade.paused(!entry.isIntersecting));
         visibility.observe(haze);
         return () => {
           visibility.disconnect();
-          stopReveals?.();
+          stopFades?.();
         };
       });
       return () => media.revert();

@@ -39,7 +39,7 @@ function Actions({ links, animate = false }: { links: LinkItem[]; animate?: bool
 function Hero() {
   return (
     <>
-      <section className={s.hero}>
+      <section className={s.hero} data-reveal>
         <div data-haze aria-hidden="true" className={s.haze} />
         <span data-enter className={s.pill}>
           Trip management for fleet operators, brokers and 3PL teams
@@ -259,7 +259,7 @@ export function FreightSite({ page }: { page?: PageData }) {
       <Motion>
         <main id="content">
           {page ? (
-            <section className={`${s.inner} ${d.innerHero}`}>
+            <section className={`${s.inner} ${d.innerHero}`} data-reveal>
               <div data-haze aria-hidden="true" className={s.haze} />
               <small data-enter>{page.tag}</small>
               <h1 data-enter>{page.headline}</h1>
