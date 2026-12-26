@@ -35,6 +35,7 @@
 }
 
 .previewPanel {
+  container-type: inline-size;
   isolation: isolate;
   position: relative;
   margin-top: 37px;
@@ -124,12 +125,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.layered .artwork img {
-  aspect-ratio: 1440 / 750;
-  object-fit: cover;
-  object-position: top;
 }
 
 .layered .artwork::after {
@@ -232,15 +227,6 @@
   margin: 30px auto 0;
 }
 
-.featureTile img {
-  height: auto;
-  object-position: top left;
-}
-
-.featureTile:nth-child(n + 3) img {
-  object-position: top left;
-}
-
 @media (max-width: 720px) {
   .switcher {
     gap: 2px;
@@ -258,10 +244,6 @@
     height: 14px;
   }
 
-  .layered .artwork img {
-    aspect-ratio: 1440 / 790;
-  }
-
   .layered .artwork::after {
     inset: 30% 0 0;
   }
@@ -273,5 +255,97 @@
     width: auto;
     padding: 0 10px 10px;
     margin-top: -12px;
+  }
+}
+
+.homePreview {
+  scroll-margin-top: 22px;
+  margin-top: clamp(25px, 3vw, 36px);
+}
+
+.previewSizing {
+  overflow-anchor: none;
+}
+
+.showcase .artwork img {
+  aspect-ratio: 1440 / 733;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.assistantPreview > div:last-child {
+  min-height: calc(50.9cqw + 54px);
+  align-content: center;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, #fff, #edf6ef);
+}
+
+.featureTile[class] {
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 20px 0;
+  border: 1px solid #dbe8dd;
+  background: radial-gradient(ellipse at 50% 100%, #d9eddf, transparent 84%), #f1f6f1;
+  border-radius: 9px;
+}
+
+.featureCopy {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.featureCopy strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #114335;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.featureCopy svg {
+  flex: 0 0 auto;
+  margin-top: 5px;
+  color: #0d5c46;
+}
+
+.featureArtwork {
+  margin-top: auto;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #dbe4dd;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  box-shadow: 0 6px 20px #082b211c;
+}
+
+.featureArtwork::after {
+  content: "";
+  position: absolute;
+  inset: 60% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, #e3eee5a8);
+}
+
+.featureTile .featureArtwork img {
+  display: block;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: top left;
+  border-radius: 0;
+}
+
+@media (max-width: 720px) {
+  .assistantPreview > div:last-child {
+    align-content: start;
+    min-height: 0;
+  }
+
+  .featureTile[class] {
+    padding: 15px 15px 0;
   }
 }

@@ -125,6 +125,41 @@ export function usePanelMotion(ref: RefObject<HTMLElement | null>, change: numbe
   }, { scope: ref, dependencies: [change, enabled], revertOnUpdate: true });
 }
 
+// Keep the frame mounted so it can resize smoothly as users swap screens.
+export function useShowcaseMotion(
+  frame: RefObject<HTMLDivElement | null>,
+  previousHeight: RefObject<number | null>,
+  index: number,
+) {
+  useGSAP(() => {
+    const element = frame.current;
+    const start = previousHeight.current;
+    if (!element?.firstElementChild || start === null) return;
+
+    const panel = element.firstElementChild;
+    const end = panel.getBoundingClientRect().height;
+    const media = gsap.matchMedia();
+    media.add(motionPreference, () => {
+      if (Math.abs(start - end) > 1) {
+        gsap.fromTo(element, { height: start, overflow: "clip" }, {
+          height: end,
+          duration: 0.28,
+          ease: "power2.out",
+          clearProps: "height,overflow",
+        });
+      }
+      gsap.fromTo(panel, { opacity: 0.86, y: 3 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.26,
+        ease: "power2.out",
+        clearProps: "opacity,transform",
+      });
+    });
+    return () => media.revert();
+  }, { scope: frame, dependencies: [index], revertOnUpdate: true });
+}
+
 export function useFormMotion(ref: RefObject<HTMLFormElement | null>) {
   useGSAP(() => {
     const form = ref.current;
@@ -155,7 +190,12 @@ export function Motion({ children }: { children: ReactNode }) {
         const stopFades = observeScrollFades(root);
 
         const haze = root.querySelector<HTMLElement>("[data-haze]");
-        if (!haze || !("IntersectionObserver" in window)) return stopFades;
+        if (!haze) return stopFades;
+        if (haze.dataset.haze === "ambient") {
+          gsap.to(haze, { opacity: 0.42, duration: 0.85, ease: "sine.out" });
+          return stopFades;
+        }
+        if (!("IntersectionObserver" in window)) return stopFades;
         const fade = gsap.to(haze, { opacity: 0.85, duration: 5, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true });
         const visibility = new IntersectionObserver(([entry]) => fade.paused(!entry.isIntersecting));
         visibility.observe(haze);

@@ -24,7 +24,7 @@ export function ProductFrame({ screen, priority = false, showLink = false }: { s
   const content = productScreens[screen];
   const layered = showLink && screen === "dashboard";
   return (
-    <figure className={layered ? `${p.frame} ${p.layered}` : p.frame}>
+    <figure className={[p.frame, showLink && p.showcase, layered && p.layered].filter(Boolean).join(" ")}>
       <WindowBar label={content.label} />
       <div className={p.artwork}>
         <ProductArtwork screen={screen} sizes="(max-width: 720px) 92vw, (max-width: 1110px) 94vw, 1040px" priority={priority} />
@@ -56,7 +56,7 @@ export function ProductFrame({ screen, priority = false, showLink = false }: { s
 
 export function ProductWindow({ children }: { children: ReactNode }) {
   return (
-    <div className={p.frame}>
+    <div className={p.frame + " " + p.assistantPreview}>
       <WindowBar label="Rean AI" />
       {children}
     </div>

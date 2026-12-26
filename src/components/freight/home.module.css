@@ -1,0 +1,157 @@
+main .hero {
+  --hero-texture: url(/freight/figma-haze.webp);
+  padding: clamp(38px, 4.3vw, 62px) 24px clamp(52px, 6vw, 84px);
+  background-color: #f8faf7;
+  background-image:
+    radial-gradient(ellipse at 50% 26%, #f8faf7 15%, #f8faf7d9 49%, transparent 75%),
+    linear-gradient(180deg, #f9f9f9, #f9f9f94d 17%, #eff6ef33 68%, #f1f6f0 96%),
+    var(--hero-texture);
+  background-position: center, center, center bottom;
+  background-size: 100% 100%, 100% 100%, cover;
+}
+
+main .hero .haze {
+  background: var(--hero-texture) center bottom / cover no-repeat;
+  mask-image: linear-gradient(to top, black, transparent 80%);
+  transform: none;
+}
+
+main .hero .pill {
+  color: #315448;
+  border-color: #d6e3da;
+  border-radius: 6px;
+  background: #f5faf5;
+}
+
+main .hero h1 {
+  margin-top: clamp(19px, 2.1vw, 28px);
+  color: #063225;
+}
+
+main .hero > p {
+  max-width: 590px;
+  margin-top: 17px;
+  background: transparent;
+}
+
+main .hero > div[data-enter] {
+  margin-top: 23px;
+}
+
+main .hero .trial {
+  margin-top: 13px;
+  color: #495d51;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  main .hero .trial:hover {
+    text-decoration: underline;
+  }
+}
+
+main .trust {
+  padding: clamp(42px, 5.3vw, 74px) 0;
+  border-top: 1px solid #e0eae1;
+  background: linear-gradient(180deg, #f1f6f0, #f9fbf8);
+}
+
+main .trust > div:first-of-type {
+  width: min(840px, calc(100% - 32px));
+  margin: 18px auto 22px;
+  gap: 7px;
+}
+
+main .trust > div:first-of-type span {
+  padding: 5px 10px;
+  border: 1px solid #dbe6dc;
+  border-radius: 5px;
+  background: #f9fcf9;
+  color: #4b6256;
+  font-size: 13px;
+}
+
+main .trust h2 {
+  gap: 9px;
+  color: #073f31;
+  font-family: Newsreader, Georgia, serif;
+  font-size: clamp(28px, 4vw, 45px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+main .trust h2 svg {
+  flex: 0 0 22px;
+}
+
+main .trust .grid {
+  margin-top: 25px;
+  gap: 10px;
+}
+
+main .trust .card {
+  position: relative;
+  gap: 7px;
+  padding: 20px;
+  border-radius: 9px;
+  border-color: #dce8df;
+}
+
+main .trust .card :is(svg, strong) {
+  color: #073f31;
+}
+
+main .trust .card:nth-child(n) svg {
+  background: #e8f3ea;
+  color: #14604b;
+}
+
+main .trust .card > svg:last-child {
+  position: absolute;
+  inset: 18px 18px auto auto;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+}
+
+main .trust .card p {
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  main .hero {
+    --hero-texture: url(/freight/figma-haze-mobile.webp);
+    padding: 28px 16px 44px;
+  }
+
+  main .hero h1 {
+    font-size: clamp(31px, 9.6vw, 45px);
+  }
+
+  main .trust h2 {
+    justify-content: center;
+    text-align: left;
+    margin-inline: auto;
+    max-width: 420px;
+  }
+
+  main .trust .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main .trust .card {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+  main .trust .card > svg:last-child {
+    inset: 13px 13px auto auto;
+  }
+}
+
+@media (max-width: 360px) {
+  main .trust .card p {
+    font-size: 12px;
+  }
+}

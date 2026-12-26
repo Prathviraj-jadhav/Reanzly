@@ -20,6 +20,7 @@ import { detailIcon } from "./detail-icons";
 import { ProductFrame } from "./product-frame";
 import productStyles from "./product.module.css";
 import d from "./details.module.css";
+import h from "./home.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
@@ -41,9 +42,9 @@ function Actions({ links, animate = false }: { links: LinkItem[]; animate?: bool
 function Hero() {
   return (
     <>
-      <section className={s.hero} data-reveal>
-        <div data-haze aria-hidden="true" className={s.haze} />
-        <span data-enter className={s.pill}>
+      <section className={`${s.hero} ${h.hero}`} data-reveal>
+        <div data-haze="ambient" aria-hidden="true" className={`${s.haze} ${h.haze}`} />
+        <span data-enter className={s.pill + " " + h.pill}>
           Trip management for fleet operators, brokers and 3PL teams
         </span>
         <h1 data-enter>
@@ -62,12 +63,12 @@ function Hero() {
             demo,
           ]}
         />
-        <FreightLink className={s.trial} href="/plans">
+        <FreightLink className={s.trial + " " + h.trial} href="/plans">
           14-day free trial · Explore plans when you’re ready
         </FreightLink>
         <Preview />
       </section>
-      <section className={s.trust} data-reveal>
+      <section className={`${s.trust} ${h.trust}`} data-reveal>
         <small>Replaces the patchwork</small>
         <div>
           {[
@@ -81,9 +82,9 @@ function Hero() {
           ))}
         </div>
         <h2>
-          <ArrowRight /> one trip record, booking to paid invoice
+          <ArrowRight aria-hidden="true" /> one trip record, booking to paid invoice
         </h2>
-        <div className={s.grid}>
+        <div className={s.grid + " " + h.grid}>
           {(
             [
               [
@@ -112,10 +113,11 @@ function Hero() {
               ],
             ] as const
           ).map(([Icon, title, copy, url]) => (
-            <FreightLink key={title} className={s.card} href={url} data-motion-item>
+            <FreightLink key={title} className={s.card + " " + h.card} href={url} data-motion-item>
               <Icon />
               <strong>{title}</strong>
               <p>{copy}</p>
+              <ArrowUpRight size={16} aria-hidden="true" />
             </FreightLink>
           ))}
         </div>
@@ -133,16 +135,19 @@ function Content({ block: b }: { block: Block }) {
     const productImage = c.image?.startsWith("/freight/product/");
     if (c.href && c.image) return (
       <FreightLink key={c.title} href={c.href} className={productImage ? `${s.widget} ${productStyles.featureTile}` : s.widget} data-motion-item>
-        <p>
-          <strong>{c.title}</strong> {c.text}
-        </p>
-        <Image
-          src={c.image}
-          alt={c.title + " preview"}
-          width={productImage ? 1440 : 1568}
-          height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
-          sizes="(max-width:720px) 90vw, 550px"
-        />
+        <div className={productStyles.featureCopy}>
+          <p><strong>{c.title}</strong> {c.text}</p>
+          <ArrowUpRight size={19} aria-hidden="true" />
+        </div>
+        <div className={productStyles.featureArtwork}>
+          <Image
+            src={c.image}
+            alt={c.title + " preview"}
+            width={productImage ? 1440 : 1568}
+            height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
+            sizes="(max-width:720px) 90vw, 550px"
+          />
+        </div>
       </FreightLink>
     );
     const Icon = detailed ? detailIcon(c.links[0]?.href, c.title) : null;
