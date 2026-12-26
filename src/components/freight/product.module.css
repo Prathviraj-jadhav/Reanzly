@@ -1,0 +1,277 @@
+.switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #dce6df;
+  border-radius: 9px;
+  background: #fcfefc;
+  box-shadow: 0 6px 20px #00352512;
+}
+
+.switcher button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: #41514a;
+}
+
+.switcher button:hover {
+  background: #ebf4ee;
+  color: var(--green);
+}
+
+.switcher button[aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+
+.previewPanel {
+  isolation: isolate;
+  position: relative;
+  margin-top: 37px;
+}
+
+.previewPanel::before,
+.previewPanel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #c5d8cd;
+  box-shadow: 0 -4px 22px #1b58370a;
+  border-radius: 13px 13px 0 0;
+  pointer-events: none;
+}
+
+.previewPanel::before {
+  inset: -18px 8% auto;
+  height: 31px;
+  background: #e2efe5bb;
+}
+
+.previewPanel::after {
+  inset: -9px 4% auto;
+  height: 33px;
+  background: #f1f8f1;
+}
+
+.frame {
+  margin: 0;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid #cbd9d0;
+  border-radius: 11px;
+  background: #fdfefd;
+  box-shadow: 0 27px 68px -28px #00352559, 0 6px 18px #00352512;
+}
+
+.windowBar {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 9px;
+  min-height: 41px;
+  padding: 5px 14px;
+  border-bottom: 1px solid #dce4de;
+  background: #f7faf7;
+  color: #41564d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.windowControls {
+  display: flex;
+  gap: 5px;
+}
+
+.windowControls i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3b7ac;
+}
+
+.windowLabel {
+  text-align: center;
+}
+
+.sample {
+  justify-self: end;
+  padding: 2px 6px;
+  border: 1px solid #dce8df;
+  border-radius: 4px;
+  background: #edf5ee;
+  color: #315d49;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.artwork {
+  position: relative;
+  background: #f1f6f2;
+  isolation: isolate;
+}
+
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.layered .artwork img {
+  aspect-ratio: 1440 / 750;
+  object-fit: cover;
+  object-position: top;
+}
+
+.layered .artwork::after {
+  content: "";
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(180deg, transparent, #eef5ef45 35%, #f3f8f4 98%);
+  pointer-events: none;
+}
+
+.callouts {
+  display: grid;
+  gap: 9px;
+  position: absolute;
+  z-index: 1;
+  right: 3%;
+  bottom: 7%;
+  width: min(34%, 326px);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  border: 1px solid #cfdfd5;
+  border-radius: 8px;
+  padding: 11px;
+  background: #fcfefd;
+  color: #183b2e;
+  box-shadow: 0 12px 28px #00352526;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.callout > svg {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 5px;
+  color: var(--green);
+  background: #e6f2e9;
+}
+
+.callout strong,
+.callout span {
+  display: block;
+}
+
+.callout span {
+  margin-top: 2px;
+  color: #4d6258;
+}
+
+.caption,
+.captionActions {
+  display: flex;
+  align-items: center;
+}
+
+.caption {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 10px 15px;
+  border-top: 1px solid #e0e8e2;
+  color: #41554a;
+  background: #fdfefd;
+  font-size: 13px;
+}
+
+.caption p {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+.captionActions {
+  gap: 10px;
+}
+
+.productLink,
+.openScreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.openScreen {
+  min-width: 36px;
+  border: 1px solid #dce6df;
+  border-radius: 5px;
+}
+
+.detailPreview {
+  max-width: 1040px;
+  margin: 30px auto 0;
+}
+
+.featureTile img {
+  height: auto;
+  object-position: top left;
+}
+
+.featureTile:nth-child(n + 3) img {
+  object-position: top left;
+}
+
+@media (max-width: 720px) {
+  .switcher {
+    gap: 2px;
+  }
+
+  .switcher button {
+    gap: 5px;
+    min-height: 38px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .switcher svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .layered .artwork img {
+    aspect-ratio: 1440 / 790;
+  }
+
+  .layered .artwork::after {
+    inset: 30% 0 0;
+  }
+
+  .callouts {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    padding: 0 10px 10px;
+    margin-top: -12px;
+  }
+}

@@ -1,3 +1,5 @@
+import type { ProductScreen } from "./product-screens";
+
 export type LinkItem = { href: string; label: string };
 
 type Card = {
@@ -17,6 +19,7 @@ export type Block = {
   tag: string;
   id: string;
   tool: string;
+  productScreen?: ProductScreen;
   filterable?: boolean;
   cards: Card[];
   actions: LinkItem[];

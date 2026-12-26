@@ -1,10 +1,21 @@
 "use client";
 import Image from "next/image";
+import { ClipboardList, FileCheck2, LayoutDashboard, MapPin, ReceiptText, Sparkles, UsersRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePanelMotion } from "./motion";
+import { ProductFrame, ProductWindow } from "./product-frame";
+import { productScreens } from "./product-screens";
+import p from "./product.module.css";
 import s from "./site.module.css";
-const screens = ["dashboard", "map", "documents", "billing", "rean"];
-const labels = ["Dashboard", "Fleet map", "LR & POD", "Billing", "Rean AI"];
+const productTabs = [
+  { screen: "dashboard", icon: LayoutDashboard },
+  { screen: "fleet", icon: MapPin },
+  { screen: "documents", icon: FileCheck2 },
+  { screen: "billing", icon: ReceiptText },
+  { screen: "rean", icon: Sparkles },
+  { screen: "trips", icon: ClipboardList },
+  { screen: "customer", icon: UsersRound },
+] as const;
 const examples = [
   [
     "Which trips need attention?",
@@ -79,14 +90,14 @@ const steps = [
 export function Preview({ tour = false }: { tour?: boolean }) {
   const [index, setIndex] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
-  const names = tour ? steps.map((step) => step.name) : labels;
+  const tab = productTabs[index];
   const step = steps[index];
   useEffect(() => {
     if (
       !tour &&
       new URLSearchParams(location.search).get("preview") === "rean"
     ) {
-      const frame = requestAnimationFrame(() => setIndex(4));
+      const frame = requestAnimationFrame(() => setIndex(productTabs.findIndex(({ screen }) => screen === "rean")));
       return () => cancelAnimationFrame(frame);
     }
   }, [tour]);
@@ -96,18 +107,17 @@ export function Preview({ tour = false }: { tour?: boolean }) {
       className={s.preview}
       id={tour ? undefined : "product-preview"}
     >
-      <div className={s.tabs} role="group" aria-label="Product screens">
-        {names.map((name, i) => (
-          <button
-            key={name}
-            aria-pressed={index === i}
-            onClick={() => setIndex(i)}
-          >
-            {name}
+      <div className={tour ? s.tabs : p.switcher} role="group" aria-label="Product screens">
+        {tour ? steps.map(({ name }, i) => (
+          <button type="button" key={name} aria-pressed={index === i} onClick={() => setIndex(i)}>{name}</button>
+        )) : productTabs.map(({ screen, icon: Icon }, i) => (
+          <button type="button" key={screen} aria-pressed={index === i} onClick={() => setIndex(i)}>
+            <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+            {screen === "rean" ? "Rean AI" : productScreens[screen].label}
           </button>
         ))}
       </div>
-      <div ref={panel} data-panel key={index} className={s.panel}>
+      <div ref={panel} data-panel key={index} className={tour ? s.panel : p.previewPanel}>
         {tour ? (
           <div className={s.walkthrough}>
             <div aria-live="polite">
@@ -125,17 +135,10 @@ export function Preview({ tour = false }: { tour?: boolean }) {
               sizes="(max-width: 720px) 85vw, 540px"
             />
           </div>
-        ) : index === 4 ? (
-          <Questions />
+        ) : tab.screen === "rean" ? (
+          <ProductWindow><Questions /></ProductWindow>
         ) : (
-          <Image
-            width={1568}
-            height={735}
-            loading={index === 0 && !tour ? "eager" : "lazy"}
-            src={"/freight/figma-" + screens[index] + ".jpg"}
-            alt={"Reanzly " + names[index] + " screen"}
-            sizes="(max-width: 1100px) 92vw, 1040px"
-          />
+          <ProductFrame screen={tab.screen} priority={index === 0} showLink />
         )}
       </div>
       {tour && (

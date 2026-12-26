@@ -12,7 +12,7 @@
         "text": "assign vehicles, follow every load and catch a delay before the customer calls.",
         "items": [],
         "links": [],
-        "image": "/freight/figma-trips.jpg",
+        "image": "/freight/product/trips.webp",
         "href": "/dispatch"
       },
       {
@@ -21,7 +21,7 @@
         "text": "create the lorry receipt, collect the signed proof of delivery and keep both with the trip.",
         "items": [],
         "links": [],
-        "image": "/freight/figma-documents.jpg",
+        "image": "/freight/product/lorry-receipts.webp",
         "href": "/proof"
       },
       {
@@ -30,7 +30,7 @@
         "text": "see vehicle locations, routes, speed and next stops.",
         "items": [],
         "links": [],
-        "image": "/freight/figma-map.jpg",
+        "image": "/freight/product/fleet-map.webp",
         "href": "/fleet"
       },
       {
@@ -39,7 +39,7 @@
         "text": "raise the invoice from a matched LR and see what is still due.",
         "items": [],
         "links": [],
-        "image": "/freight/figma-billing.jpg",
+        "image": "/freight/product/invoices.webp",
         "href": "/finance"
       },
       {
@@ -48,7 +48,7 @@
         "text": "ask in plain words for a number, a trip or a draft invoice.",
         "items": [],
         "links": [],
-        "image": "/freight/figma-dashboard.jpg",
+        "image": "/freight/product/owner-dashboard.webp",
         "href": "/?preview=rean#product-preview"
       }
     ],

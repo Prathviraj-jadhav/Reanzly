@@ -234,12 +234,11 @@
   background: url(/freight/figma-haze.webp) center top/cover no-repeat;
 }
 .hero {
-  padding: 56px 20px 0;
+  padding: 56px 20px 44px;
   background-position: center -92px;
   background-size: 100% calc(100% + 92px);
   overflow: hidden;
   position: relative;
-  height: 968px;
   isolation: isolate;
 }
 .haze {

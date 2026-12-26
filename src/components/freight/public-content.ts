@@ -4,6 +4,7 @@ import { enquiry } from "./enquiry";
 import previousHome from "./home.json";
 import previousPages from "./pages.json";
 import { freightPaths } from "./routes";
+import { productScreens, type ProductScreen } from "./product-screens";
 
 export const homeBlocks: Block[] = previousHome.flatMap((entry, index) => {
   if (index === 0) return [entry, offerBlock, finderBlock];
@@ -28,12 +29,24 @@ const additions: Partial<Record<keyof typeof previousPages, Block[]>> = {
   "site-map": [block("Services, marketplace, partners and new software guides", "Browse the additional public pages.", { cards: Object.entries(businessPages).map(([slug, page]) => card(page.title.replace(/ \| Reanzly$/, ""), page.intro, { label: "View the page", href: freightPaths[slug] })) })],
 };
 
-export function publicPage(slug: string): PageData | undefined {
-  if (Object.hasOwn(businessPages, slug)) return businessPages[slug];
-  if (!Object.hasOwn(previousPages, slug)) return;
+const screensByPage: Partial<Record<string, ProductScreen>> = {
+  platform: "dashboard",
+  dispatch: "trips",
+  fleet: "fleet",
+  proof: "documents",
+  finance: "billing",
+  "customer-portal": "customer",
+};
 
+export function publicPage(slug: string): PageData | undefined {
   const key = slug as keyof typeof previousPages;
-  const page = previousPages[key];
+  const page = Object.hasOwn(businessPages, slug) ? businessPages[slug] : Object.hasOwn(previousPages, key) ? previousPages[key] : undefined;
+  if (!page) return;
   const related = additions[key];
-  return related ? { ...page, blocks: [...page.blocks, ...related] } : page;
+  const screen = screensByPage[slug];
+  const blocks = [...page.blocks, ...(related ?? [])];
+  if (screen) {
+    blocks.splice(1, 0, block(`${productScreens[screen].label} preview`, "", { id: "workspace-screen", productScreen: screen }));
+  }
+  return { ...page, blocks };
 }

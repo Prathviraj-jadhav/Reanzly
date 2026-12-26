@@ -17,6 +17,8 @@ import { homeBlocks } from "./public-content";
 import type { Block, LinkItem, PageData } from "./content-types";
 import { enquiry } from "./enquiry";
 import { detailIcon } from "./detail-icons";
+import { ProductFrame } from "./product-frame";
+import productStyles from "./product.module.css";
 import d from "./details.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
@@ -128,16 +130,17 @@ function Content({ block: b }: { block: Block }) {
   const featured = b.id === "business-ecosystem";
   const detailed = featured || directoryBlocks.has(b.id);
   const cards = b.cards.map((c, i) => {
+    const productImage = c.image?.startsWith("/freight/product/");
     if (c.href && c.image) return (
-      <FreightLink key={c.title} href={c.href} className={s.widget} data-motion-item>
+      <FreightLink key={c.title} href={c.href} className={productImage ? `${s.widget} ${productStyles.featureTile}` : s.widget} data-motion-item>
         <p>
           <strong>{c.title}</strong> {c.text}
         </p>
         <Image
           src={c.image}
           alt={c.title + " preview"}
-          width={1568}
-          height={735}
+          width={productImage ? 1440 : 1568}
+          height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
           sizes="(max-width:720px) 90vw, 550px"
         />
       </FreightLink>
@@ -174,6 +177,11 @@ function Content({ block: b }: { block: Block }) {
       {b.title && <h2>{b.title}</h2>}
       {b.intro && <p>{b.intro}</p>}
       {b.tool && <Tool name={b.tool} />}
+      {b.productScreen && (
+        <div className={productStyles.detailPreview}>
+          <ProductFrame screen={b.productScreen} />
+        </div>
+      )}
       {board && (
         <div className={s.bar}>
           <strong>
