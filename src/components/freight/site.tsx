@@ -1,15 +1,9 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ShieldCheck,
-  Database,
-  LockKeyhole,
-  Layers,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
-import { Preview } from "./preview";
+import { HomepageIntro } from "./homepage";
+import homepageStyles from "./homepage.module.css";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
@@ -50,7 +44,6 @@ export type PageData = {
   blocks: Block[];
   cta: { title: string; text: string; links: LinkItem[] };
 };
-const demo = "/contact?topic=Product%20walkthrough";
 const signup = "https://app.reanzly.com/signup";
 function Actions({ links }: { links: LinkItem[] }) {
   return links.length ? (
@@ -66,90 +59,6 @@ function Actions({ links }: { links: LinkItem[] }) {
       ))}
     </div>
   ) : null;
-}
-function Hero() {
-  return (
-    <>
-      <section className={s.hero}>
-        <div data-haze aria-hidden="true" className={s.haze} />
-        <span data-enter className={s.pill}>
-          Trip management for fleet operators, brokers and 3PL teams
-        </span>
-        <h1 data-enter>
-          The operating system
-          <br />
-          for Indian freight.
-        </h1>
-        <p data-enter>
-          Dispatch, fleet, documents, billing, people and Rean AI work from one
-          trip record, so nobody re-types a load or chases a signed receipt.
-        </p>
-        <Actions
-          links={[
-            { href: signup, label: "Start 14-day free trial" },
-            { href: demo, label: "Request a demo" },
-          ]}
-        />
-        <FreightLink className={s.trial} href="/plans">
-          14-day free trial · Explore plans when you’re ready
-        </FreightLink>
-        <Preview />
-      </section>
-      <section className={s.trust}>
-        <small>Replaces the patchwork</small>
-        <div>
-          {[
-            "Phone calls",
-            "WhatsApp groups",
-            "Tally exports",
-            "Spreadsheets",
-            "Unchecked freight bills",
-          ].map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-        <h2>
-          <ArrowRight /> one trip record, booking to paid invoice
-        </h2>
-        <div className={s.grid}>
-          {(
-            [
-              [
-                ShieldCheck,
-                "DPDP + GDPR",
-                "Discuss your privacy requirements",
-                "/contact?topic=Privacy%20and%20compliance",
-              ],
-              [
-                Database,
-                "Indian data residency",
-                "Discuss your hosting requirements",
-                "/contact?topic=Indian%20data%20residency",
-              ],
-              [
-                LockKeyhole,
-                "Row-level tenant isolation",
-                "Company records are kept separate",
-                "/security",
-              ],
-              [
-                Layers,
-                "Audit trail",
-                "Who changed what, and when",
-                "/security",
-              ],
-            ] as const
-          ).map(([Icon, title, copy, url]) => (
-            <FreightLink key={title} className={s.card} href={url}>
-              <Icon />
-              <strong>{title}</strong>
-              <p>{copy}</p>
-            </FreightLink>
-          ))}
-        </div>
-      </section>
-    </>
-  );
 }
 function Content({ block: b }: { block: Block }) {
   const board = b.tag === "Planning" || b.tag === "Operations";
@@ -266,18 +175,18 @@ export function FreightSite({ page }: { page?: PageData }) {
     ? page.cta
     : {
         title: "Bring your messiest trip.",
-        text: "Bring one route, one trip record and the handoff you want to improve.",
+        text: "Show us where your team loses time, from the first booking to the last invoice.",
         links: [
           { href: signup, label: "Start your free trial" },
-          { href: demo, label: "Request a demo" },
+          { href: "#homepage-enquiry", label: "Request a demo" },
         ],
       };
   return (
-    <div className={s.site}>
+    <div className={page ? s.site : `${s.site} ${s.homeTheme} ${homepageStyles.theme}`}>
       <a className={s.skip} href="#content">
         Skip to content
       </a>
-      <Header />
+      <Header homepage={!page} />
       <Motion>
         <main id="content">
           {page ? (
@@ -291,14 +200,14 @@ export function FreightSite({ page }: { page?: PageData }) {
               )}
             </section>
           ) : (
-            <Hero />
+            <HomepageIntro />
           )}
           {(page?.blocks ?? home).map((b, i) => (
             <Content key={i} block={b} />
           ))}
           <aside className={s.cta}>
             <Image
-              src="/freight/figma-lotus.png"
+              src={page ? "/freight/figma-lotus.png" : "/freight/home/lotus-blue.svg"}
               width={60}
               height={44}
               alt=""
@@ -312,8 +221,8 @@ export function FreightSite({ page }: { page?: PageData }) {
       <footer className={s.footer}>
         <div className={s.footerGrid}>
           <div className={s.identity}>
-            <Brand />
-            <p>The operating system for Indian freight.</p>
+            <Brand homepage={!page} />
+            <p>{page ? "The operating system for Indian freight." : "One stop for logistics business owners."}</p>
             <a className={s.signIn} href="https://app.reanzly.com/login">
               Sign in to Reanzly <ArrowUpRight size={16} aria-hidden="true" />
             </a>

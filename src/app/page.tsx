@@ -3,11 +3,11 @@ import { FreightSite } from "@/components/freight/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Transport software for Indian fleets | Reanzly",
+  title: "One-stop logistics business solutions | Reanzly",
   description:
-    "Manage dispatch, fleet, documents, billing, people and Rean AI from one trip record.",
+    "Run trips, fleet, people and billing in Reanzly. Explore software, services and business opportunities for logistics owners.",
   alternates: { canonical: "https://www.reanzly.com/" },
-  icons: { icon: "/freight/lotus.png" },
+  icons: { icon: { url: "/freight/home/lotus-blue.svg", type: "image/svg+xml" } },
 };
 
 export default function RootPage() {
