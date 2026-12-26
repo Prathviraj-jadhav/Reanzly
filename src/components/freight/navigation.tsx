@@ -16,6 +16,7 @@ export function Brand({ homepage = false }: { homepage?: boolean }) {
   );
 }
 const menus = ["Platform", "Roles", "Field notes", "Company"];
+const homepageMenus = ["Software", "Solutions", "Resources", "Company"];
 const counts = [8, 3, 4, 5];
 export function Header({ homepage = false }: { homepage?: boolean }) {
   const [menu, setMenu] = useState<number | null>(null);
@@ -51,7 +52,7 @@ export function Header({ homepage = false }: { homepage?: boolean }) {
           aria-expanded={menu === i}
           onClick={() => setMenu(menu === i ? null : i)}
         >
-          {menus[i]}
+          {(homepage ? homepageMenus : menus)[i]}
           <ChevronDown size={14} />
         </button>
         {menu === i && (
@@ -103,10 +104,21 @@ export function Header({ homepage = false }: { homepage?: boolean }) {
       <nav aria-label="Primary" data-open={mobile}>
         {dropdown(0)}
         {dropdown(1)}
-        <FreightLink href="/rean-ai" onNavigate={afterNavigation}>Rean AI</FreightLink>
-        <FreightLink href="/plans" onNavigate={afterNavigation}>Plans</FreightLink>
+        {homepage ? (
+          <>
+            <FreightLink href="#homepage-enquiry" onNavigate={afterNavigation}>Services</FreightLink>
+            <FreightLink href="/brokers" onNavigate={afterNavigation}>Marketplace</FreightLink>
+            <FreightLink href="/channel-partners" onNavigate={afterNavigation}>Partners</FreightLink>
+          </>
+        ) : (
+          <>
+            <FreightLink href="/rean-ai" onNavigate={afterNavigation}>Rean AI</FreightLink>
+            <FreightLink href="/plans" onNavigate={afterNavigation}>Plans</FreightLink>
+          </>
+        )}
         {dropdown(2)}
         {dropdown(3)}
+        {homepage && <a className={styles.mobileSignIn} href="https://app.reanzly.com/login">Sign in</a>}
         <button
           aria-label="Search the site"
           onClick={() => {
@@ -119,7 +131,7 @@ export function Header({ homepage = false }: { homepage?: boolean }) {
       </nav>
       <a href="https://app.reanzly.com/login">Sign in</a>
       <FreightLink className={styles.primary} href={homepage ? "#homepage-enquiry" : demo} onNavigate={afterNavigation}>
-        Request a demo
+        {homepage ? "Book a demo" : "Request a demo"}
       </FreightLink>
       <dialog aria-label="Find a page" ref={dialog} className={styles.search}>
         <form method="dialog">

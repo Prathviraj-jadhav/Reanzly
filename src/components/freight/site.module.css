@@ -90,17 +90,18 @@
 }
 
 .site.homeTheme {
-  --green: var(--home-blue-700);
+  --green: var(--home-blue-200);
   --paper: var(--home-paper);
   --line: var(--home-neutral-200);
   background: var(--home-paper);
   color: var(--home-ink);
+  color-scheme: dark;
   font: 400 16px/1.5 var(--home-font);
   padding-top: 0;
 }
 
 .site.homeTheme :is(a, button, summary, input, textarea):focus-visible {
-  outline-color: var(--home-blue-700);
+  outline-color: var(--home-blue-400);
 }
 
 .site.homeTheme :is(h1, h2) {
@@ -117,12 +118,13 @@
 
 .site.homeTheme .primary { background: var(--home-blue-600); }
 .site.homeTheme .primary:hover { background: var(--home-blue-700); }
+.site.homeTheme .secondary { background: var(--home-paper); color: var(--home-ink); border-color: var(--home-neutral-300); }
 .site.homeTheme .secondary:hover,
-.homeTheme .dropdown a:hover,
-.homeTheme .search a:hover { background: var(--home-blue-50); }
+.site.homeTheme .dropdown a:hover,
+.site.homeTheme .search a:hover { background: var(--home-blue-950); }
 
-.homeTheme :where(.header, .footer, .block) :is(a:not(.primary, .secondary, .card, .widget), nav button):hover {
-  color: var(--home-blue-800);
+.site.homeTheme :where(.header, .footer, .block) :is(a:not(.primary, .secondary, .card, .widget), nav button):hover {
+  color: var(--home-blue-200);
 }
 
 .site.homeTheme :is(a.card, a.widget):hover {
@@ -130,29 +132,55 @@
 }
 
 .site.homeTheme :where(p) { color: var(--home-neutral-700); }
-.site.homeTheme small { font-family: var(--home-mono); }
+.site.homeTheme small { font-family: var(--home-mono); color: var(--home-neutral-700); }
 
 .homeTheme .header {
   width: 100%;
   border: 0;
   border-bottom: 1px solid var(--home-neutral-200);
   border-radius: 0;
-  padding-inline: max(24px, calc((100% - 1320px) / 2));
-  min-height: 67px;
+  padding-inline: max(20px, calc((100% - 1232px) / 2));
+  min-height: 58px;
+  color: var(--home-neutral-700);
+  background: var(--home-paper);
+}
+
+.homeTheme .brand { color: var(--home-ink); }
+.homeTheme .header nav { gap: clamp(12px, 1.4vw, 24px); }
+.homeTheme .mobileSignIn { display: none; }
+.site.homeTheme :is(.dropdown > div, .search, nav[data-open="true"]) { background: var(--home-surface); color: var(--home-ink); }
+.site.homeTheme .search::backdrop { background: #0009; }
+
+.site.homeTheme :is(.card, .tool, .chat, .block details, .table, .tabs, .block[id="handoffs"], .widget) {
+  background: var(--home-surface);
+  color: var(--home-ink);
+}
+
+.site.homeTheme :is(.tool input:not([type="checkbox"]), .tool textarea, .search input, .grid[data-board="true"]) {
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.site.homeTheme :is(.tool output, .chat > div:last-child, .chat button[aria-pressed="true"], .tabs a:hover, .chat button:hover) {
+  background: var(--home-blue-950);
+  color: var(--home-ink);
 }
 
 .site.homeTheme .cta {
-  background: var(--home-blue-50);
-  border: 1px solid var(--home-blue-200);
+  background: var(--home-surface);
+  border: 1px solid var(--home-neutral-200);
   border-radius: var(--home-radius);
 }
 
-.homeTheme .footer { background: var(--home-paper); }
-.homeTheme .footerGrid { color: var(--home-neutral-700); }
+.site.homeTheme .footer { background: var(--home-paper); }
+.site.homeTheme :is(.footerGrid, .footerBase) { color: var(--home-neutral-700); }
 .site.homeTheme .footerGrid h2 { font: 400 12px/1.5 var(--home-mono); letter-spacing: .04em; }
 
 @media (max-width: 480px) {
   .homeTheme .header { padding-inline: 16px; }
+  .homeTheme .header > a[href="https://app.reanzly.com/login"] { display: none; }
+  .homeTheme .header .primary { display: inline-flex; }
+  .homeTheme .mobileSignIn { display: inline-flex; }
 }
 .skip {
   position: absolute;

@@ -29,7 +29,7 @@ export function HomeEnquiry() {
       subject: `Reanzly · ${topic.subject}`,
       body: [
         "Hi Reanzly,",
-        `I’m getting in touch about this priority: ${topic.label.toLowerCase()}.`,
+        `My first priority is to ${topic.label.toLowerCase()}.`,
         message,
         `${name}\n${company}\n${email}`,
       ].filter(Boolean).join("\n\n"),
@@ -51,8 +51,8 @@ export function HomeEnquiry() {
     <section className={styles.enquiry} id="homepage-enquiry" aria-labelledby="enquiry-title">
       <div className={styles.enquiryIntro}>
         <span className={styles.kicker}><ArrowDownRight size={16} aria-hidden="true" /> Start with one problem</span>
-        <h2 id="enquiry-title">Bring us the bit that keeps breaking.</h2>
-        <p>Pick what’s eating your time. We’ll know where to start the conversation.</p>
+        <h2 id="enquiry-title">Pick your paperwork.</h2>
+        <p>Tell us what’s eating your time. It’ll take less time than your last group-chat argument.</p>
       </div>
       <div className={styles.enquiryPanel}>
         <form onSubmit={prepare} onChange={() => { setBrief(null); setStatus(""); }}>
