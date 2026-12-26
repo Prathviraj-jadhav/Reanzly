@@ -7,17 +7,17 @@ import groups from "./navigation.json";
 import styles from "./site.module.css";
 
 const demo = "/contact?topic=Product%20walkthrough";
-export function Brand({ homepage = false }: { homepage?: boolean }) {
+export function Brand() {
   return (
     <FreightLink href="/" className={styles.brand}>
-      <Image alt="" width={40} height={29} src={homepage ? "/freight/home/lotus-blue.svg" : "/freight/figma-lotus.png"} />
+      <Image alt="" width={40} height={29} src="/freight/figma-lotus.png" />
       Reanzly
     </FreightLink>
   );
 }
 const menus = ["Platform", "Roles", "Field notes", "Company"];
 const counts = [8, 3, 4, 5];
-export function Header({ homepage = false }: { homepage?: boolean }) {
+export function Header() {
   const [menu, setMenu] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState("");
@@ -87,7 +87,7 @@ export function Header({ homepage = false }: { homepage?: boolean }) {
         }
       }}
     >
-      <Brand homepage={homepage} />
+      <Brand />
       <button
         className={styles.mobile}
         ref={toggle}
@@ -118,8 +118,8 @@ export function Header({ homepage = false }: { homepage?: boolean }) {
         </button>
       </nav>
       <a href="https://app.reanzly.com/login">Sign in</a>
-      <FreightLink className={styles.primary} href={homepage ? "#homepage-enquiry" : demo} onNavigate={afterNavigation}>
-        {homepage ? "Book a demo" : "Request a demo"}
+      <FreightLink className={styles.primary} href={demo} onNavigate={afterNavigation}>
+        Request a demo
       </FreightLink>
       <dialog aria-label="Find a page" ref={dialog} className={styles.search}>
         <form method="dialog">
