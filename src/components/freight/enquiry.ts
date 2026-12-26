@@ -33,6 +33,6 @@ export function getEnquiryType(value: string | null) {
   return value && Object.hasOwn(enquiryTypes, value) ? enquiryTypes[value as EnquiryType] : undefined;
 }
 
-export function enquiry(kind: EnquiryType, topic: string, label = enquiryTypes[kind].label): LinkItem {
+export function enquiry(kind: EnquiryType, topic: string, label: string = enquiryTypes[kind].label): LinkItem {
   return { label, href: `/contact?${new URLSearchParams({ intent: kind, topic })}` };
 }
