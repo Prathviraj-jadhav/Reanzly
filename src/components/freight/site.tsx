@@ -21,9 +21,9 @@ import d from "./details.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
-function Actions({ links }: { links: LinkItem[] }) {
+function Actions({ links, animate = false }: { links: LinkItem[]; animate?: boolean }) {
   return links.length ? (
-    <div className={s.actions}>
+    <div className={s.actions} data-enter={animate || undefined}>
       {links.map(({ href, label }, i) => (
         <FreightLink
           key={href + label}
@@ -54,6 +54,7 @@ function Hero() {
           trip record, so nobody re-types a load or chases a signed receipt.
         </p>
         <Actions
+          animate
           links={[
             { href: signup, label: "Start 14-day free trial" },
             demo,
@@ -64,7 +65,7 @@ function Hero() {
         </FreightLink>
         <Preview />
       </section>
-      <section className={s.trust}>
+      <section className={s.trust} data-reveal>
         <small>Replaces the patchwork</small>
         <div>
           {[
@@ -109,7 +110,7 @@ function Hero() {
               ],
             ] as const
           ).map(([Icon, title, copy, url]) => (
-            <FreightLink key={title} className={s.card} href={url}>
+            <FreightLink key={title} className={s.card} href={url} data-motion-item>
               <Icon />
               <strong>{title}</strong>
               <p>{copy}</p>
@@ -128,7 +129,7 @@ function Content({ block: b }: { block: Block }) {
   const detailed = featured || directoryBlocks.has(b.id);
   const cards = b.cards.map((c, i) => {
     if (c.href && c.image) return (
-      <FreightLink key={c.title} href={c.href} className={s.widget}>
+      <FreightLink key={c.title} href={c.href} className={s.widget} data-motion-item>
         <p>
           <strong>{c.title}</strong> {c.text}
         </p>
@@ -143,7 +144,7 @@ function Content({ block: b }: { block: Block }) {
     );
     const Icon = detailed ? detailIcon(c.links[0]?.href, c.title) : null;
     return (
-      <article key={c.id || c.title + i} id={c.id} className={detailed ? `${s.card} ${d.detailCard}` : s.card}>
+      <article key={c.id || c.title + i} id={c.id} className={detailed ? `${s.card} ${d.detailCard}` : s.card} data-motion-item={detailed || undefined}>
         {Icon && <span className={d.cardIcon} aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>}
         {c.tag && <small>{c.tag}</small>}
         {c.title && <h3>{c.title}</h3>}
@@ -259,10 +260,11 @@ export function FreightSite({ page }: { page?: PageData }) {
         <main id="content">
           {page ? (
             <section className={`${s.inner} ${d.innerHero}`}>
-              <small>{page.tag}</small>
+              <div data-haze aria-hidden="true" className={s.haze} />
+              <small data-enter>{page.tag}</small>
               <h1 data-enter>{page.headline}</h1>
-              <p>{page.intro}</p>
-              <Actions links={page.links} />
+              <p data-enter>{page.intro}</p>
+              <Actions animate links={page.links} />
               {page.image && (
                 <Image width={860} height={440} src={page.image} alt="" />
               )}
@@ -273,7 +275,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           {(page?.blocks ?? homeBlocks).map((b, i) => (
             <Content key={i} block={b} />
           ))}
-          <aside className={`${s.cta} ${d.closing}`}>
+          <aside className={`${s.cta} ${d.closing}`} data-reveal>
             <Image
               src="/freight/figma-lotus.png"
               width={60}

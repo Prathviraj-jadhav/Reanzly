@@ -1,68 +1,118 @@
 "use client";
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+
 gsap.registerPlugin(useGSAP);
+
+const motionPreference = "(prefers-reduced-motion: no-preference)";
+
+function observeReveals(reveals: Map<HTMLElement, gsap.core.Animation>) {
+  if (!("IntersectionObserver" in window)) {
+    reveals.forEach((animation) => animation.play());
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const target = entry.target as HTMLElement;
+      const animation = reveals.get(target);
+      if (target.contains(document.activeElement)) animation?.progress(1).pause();
+      else animation?.play();
+      observer.unobserve(target);
+    }
+  }, { rootMargin: "32px 0px" });
+
+  const listeners = [...reveals].map(([target, animation]) => {
+    const finish = () => {
+      animation.progress(1).pause();
+      observer.unobserve(target);
+    };
+    target.addEventListener("focusin", finish);
+    observer.observe(target);
+    return () => target.removeEventListener("focusin", finish);
+  });
+
+  return () => {
+    observer.disconnect();
+    listeners.forEach((remove) => remove());
+  };
+}
+
+function entrance(target: gsap.TweenTarget, { y = 8, duration = 0.42, stagger = 0 }: { y?: number; duration?: number; stagger?: number } = {}) {
+  return gsap.fromTo(target, { opacity: 0.62, y }, {
+    opacity: 1,
+    y: 0,
+    duration,
+    stagger,
+    ease: "power2.out",
+    clearProps: "opacity,transform",
+    immediateRender: false,
+    paused: true,
+  });
+}
+
+export function usePanelMotion(ref: RefObject<HTMLElement | null>, change: number | string | boolean, enabled = true) {
+  useGSAP(() => {
+    const element = ref.current;
+    if (!element || !enabled) return;
+    const media = gsap.matchMedia();
+    media.add(motionPreference, () => {
+      if (!element.contains(document.activeElement)) entrance(element, { y: 6, duration: 0.32 }).play();
+    });
+    return () => media.revert();
+  }, { scope: ref, dependencies: [change, enabled], revertOnUpdate: true });
+}
+
+export function useFormMotion(ref: RefObject<HTMLFormElement | null>) {
+  useGSAP(() => {
+    const form = ref.current;
+    if (!form) return;
+    const media = gsap.matchMedia();
+    media.add(motionPreference, () => {
+      const fields = form.querySelectorAll<HTMLElement>("[data-form-field]");
+      if (!fields.length) return;
+      const reveal = entrance(fields, { y: 8, duration: 0.36, stagger: 0.035 });
+      return observeReveals(new Map([[form, reveal]]));
+    });
+    return () => media.revert();
+  }, { scope: ref });
+}
+
 export function Motion({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-enter]", {
-          opacity: 0,
-          duration: 0.5,
-          clearProps: "opacity",
+      const root = ref.current;
+      if (!root) return;
+      const media = gsap.matchMedia();
+      media.add(motionPreference, () => {
+        const opening = root.querySelectorAll<HTMLElement>("[data-enter]");
+        if (opening.length) entrance(opening, { y: 10, stagger: 0.055 }).play();
+
+        const reveals = new Map<HTMLElement, gsap.core.Animation>();
+        root.querySelectorAll<HTMLElement>("[data-reveal], [data-motion-item]").forEach((target) => {
+          const isItem = target.hasAttribute("data-motion-item");
+          reveals.set(target, entrance(target, { y: isItem ? 10 : 4, duration: isItem ? 0.38 : 0.34 }));
         });
-        if (!("IntersectionObserver" in window)) return;
-        const haze = ref.current!.querySelector<HTMLElement>("[data-haze]");
-        let visibility: IntersectionObserver | undefined;
-        if (haze) {
-          const fade = gsap.to(haze, {
-            opacity: 0.85,
-            duration: 5,
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true,
-            paused: true,
-          });
-          visibility = new IntersectionObserver(([entry]) => {
-            fade.paused(!entry.isIntersecting);
-          });
-          visibility.observe(haze);
-        }
-        const observers = Array.from(
-          ref.current!.querySelectorAll<HTMLElement>("[data-reveal]"),
-          (el) => {
-            const tween = gsap.fromTo(
-              el,
-              { opacity: 0 },
-              { opacity: 1, duration: 0.3, paused: true },
-            );
-            const show = () => tween.progress(1).pause();
-            const observer = new IntersectionObserver(
-              ([entry]) => {
-                if (entry.isIntersecting) tween.play();
-                else if (!el.contains(document.activeElement)) tween.reverse();
-              },
-              { rootMargin: "48px 0px" },
-            );
-            observer.observe(el);
-            el.addEventListener("focusin", show);
-            return () => {
-              observer.disconnect();
-              el.removeEventListener("focusin", show);
-            };
-          },
-        );
+        const stopReveals = observeReveals(reveals);
+
+        const haze = root.querySelector<HTMLElement>("[data-haze]");
+        if (!haze || !("IntersectionObserver" in window)) return stopReveals;
+        const fade = gsap.to(haze, { opacity: 0.85, duration: 5, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true });
+        const visibility = new IntersectionObserver(([entry]) => fade.paused(!entry.isIntersecting));
+        visibility.observe(haze);
         return () => {
-          visibility?.disconnect();
-          observers.forEach((dispose) => dispose());
+          visibility.disconnect();
+          stopReveals?.();
         };
       });
-      return () => mm.revert();
+      return () => media.revert();
     },
-    { scope: ref },
+    { scope: ref, dependencies: [pathname], revertOnUpdate: true },
   );
   return <div ref={ref}>{children}</div>;
 }

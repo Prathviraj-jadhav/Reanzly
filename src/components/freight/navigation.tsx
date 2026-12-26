@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, Search } from "lucide-react";
 import Image from "next/image";
 import { FreightLink } from "./link";
+import { usePanelMotion } from "./motion";
+import f from "./forms.module.css";
 import groups from "./navigation.json";
 import styles from "./site.module.css";
 
@@ -21,9 +23,12 @@ export function Header() {
   const [menu, setMenu] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const searchResults = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  usePanelMotion(searchResults, query, searchOpen);
   function afterNavigation() {
     setMenu(null);
     setMobile(false);
@@ -74,17 +79,21 @@ export function Header() {
       ref={bar}
       className={styles.header}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && !dialog.current?.open) {
-          if (menu !== null)
-            bar.current
-              ?.querySelector<HTMLButtonElement>(
-                'nav button[aria-expanded="true"]',
-              )
-              ?.focus();
-          else if (mobile) toggle.current?.focus();
-          if (menu === null) setMobile(false);
-          setMenu(null);
+        if (e.key !== "Escape") return;
+        if (dialog.current?.open) {
+          e.preventDefault();
+          dialog.current.close();
+          return;
         }
+        if (menu !== null)
+          bar.current
+            ?.querySelector<HTMLButtonElement>(
+              'nav button[aria-expanded="true"]',
+            )
+            ?.focus();
+        else if (mobile) toggle.current?.focus();
+        if (menu === null) setMobile(false);
+        setMenu(null);
       }}
     >
       <Brand />
@@ -113,6 +122,7 @@ export function Header() {
           onClick={() => {
             setMenu(null);
             dialog.current?.showModal();
+            setSearchOpen(true);
           }}
         >
           <Search size={17} />
@@ -122,7 +132,7 @@ export function Header() {
       <FreightLink className={styles.primary} href={demo} onNavigate={afterNavigation}>
         Request a demo
       </FreightLink>
-      <dialog aria-label="Find a page" ref={dialog} className={styles.search}>
+      <dialog aria-label="Find a page" ref={dialog} className={`${styles.search} ${f.search}`} onClose={() => setSearchOpen(false)}>
         <form method="dialog">
           <button aria-label="Close search">
             <X />
@@ -137,12 +147,14 @@ export function Header() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        {results.map((link) => (
-          <FreightLink key={link.href} href={link.href} onNavigate={afterNavigation}>
-            {link.label}
-          </FreightLink>
-        ))}
-        {!results.length && <p>No matching pages.</p>}
+        <div ref={searchResults} className={f.searchResults}>
+          {results.map((link) => (
+            <FreightLink key={link.href} href={link.href} onNavigate={afterNavigation}>
+              {link.label}
+            </FreightLink>
+          ))}
+          {!results.length && <p>No matching pages.</p>}
+        </div>
       </dialog>
     </header>
   );

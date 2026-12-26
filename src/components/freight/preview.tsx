@@ -1,10 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { usePanelMotion } from "./motion";
 import s from "./site.module.css";
-gsap.registerPlugin(useGSAP);
 const screens = ["dashboard", "map", "documents", "billing", "rean"];
 const labels = ["Dashboard", "Fleet map", "LR & POD", "Billing", "Rean AI"];
 const examples = [
@@ -23,6 +21,8 @@ const examples = [
 ];
 export function Questions() {
   const [selected, select] = useState(0);
+  const answer = useRef<HTMLDivElement>(null);
+  usePanelMotion(answer, selected);
   return (
     <div className={s.chat}>
       <div>
@@ -38,7 +38,7 @@ export function Questions() {
           </button>
         ))}
       </div>
-      <div aria-live="polite">
+      <div ref={answer} aria-live="polite">
         <small>Illustrative conversation</small>
         <h3>{examples[selected][0]}</h3>
         <p>{examples[selected][1]}</p>
@@ -78,7 +78,7 @@ const steps = [
 ];
 export function Preview({ tour = false }: { tour?: boolean }) {
   const [index, setIndex] = useState(0);
-  const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const names = tour ? steps.map((step) => step.name) : labels;
   const step = steps[index];
   useEffect(() => {
@@ -90,23 +90,9 @@ export function Preview({ tour = false }: { tour?: boolean }) {
       return () => cancelAnimationFrame(frame);
     }
   }, [tour]);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-panel]", {
-          opacity: 0,
-          duration: 0.38,
-          clearProps: "opacity",
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: root, dependencies: [index], revertOnUpdate: true },
-  );
+  usePanelMotion(panel, index);
   return (
     <div
-      ref={root}
       className={s.preview}
       id={tour ? undefined : "product-preview"}
     >
@@ -121,7 +107,7 @@ export function Preview({ tour = false }: { tour?: boolean }) {
           </button>
         ))}
       </div>
-      <div data-panel key={index} className={s.panel}>
+      <div ref={panel} data-panel key={index} className={s.panel}>
         {tour ? (
           <div className={s.walkthrough}>
             <div aria-live="polite">

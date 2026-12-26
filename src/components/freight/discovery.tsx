@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowRight,
   Building2,
@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { discoveryGroups, shipmentStages } from "./discovery-data";
 import { FreightLink } from "./link";
+import { usePanelMotion } from "./motion";
 import d from "./details.module.css";
 
 const groupIcons = [Building2, UsersRound, SlidersHorizontal, Network];
@@ -33,9 +34,11 @@ const stageIcons = [ClipboardList, FileText, ClipboardCheck, Truck, Package, Rou
 export function BusinessDiscovery() {
   const [selection, setSelection] = useState({ group: 0, option: 0 });
   const selectId = useId();
+  const result = useRef<HTMLElement>(null);
   const group = discoveryGroups[selection.group];
   const option = group.options[selection.option];
   const ResultIcon = groupIcons[selection.group];
+  usePanelMotion(result, `${selection.group}:${selection.option}`);
 
   return (
     <div className={d.explorer}>
@@ -57,7 +60,7 @@ export function BusinessDiscovery() {
             {group.options.map((item, index) => <option key={item.label} value={index}>{item.label}</option>)}
           </select>
         </div>
-        <article className={d.explorerResult} aria-live="polite">
+        <article ref={result} className={d.explorerResult} aria-live="polite">
           <span className={d.cardIcon} aria-hidden="true"><ResultIcon size={22} strokeWidth={1.7} /></span>
           <h3>{option.label}</h3>
           <p>{option.detail}</p>
@@ -73,12 +76,15 @@ export function BusinessDiscovery() {
 
 export function ShipmentJourney() {
   const [active, setActive] = useState(0);
+  const detail = useRef<HTMLElement>(null);
   const stage = shipmentStages[active];
   const StageIcon = stageIcons[active];
+  usePanelMotion(detail, active);
 
   return (
     <div className={d.journey}>
       <div className={d.journeyRail} role="group" aria-label="Choose a shipment stage">
+        <span className={d.railProgress} style={{ "--rail-progress": active / (shipmentStages.length - 1) } as CSSProperties} aria-hidden="true" />
         {shipmentStages.map(({ title }, index) => {
           const Icon = stageIcons[index];
           return (
@@ -89,7 +95,7 @@ export function ShipmentJourney() {
           );
         })}
       </div>
-      <article className={d.journeyDetail} aria-live="polite">
+      <article ref={detail} className={d.journeyDetail} aria-live="polite">
         <div className={d.journeyHeading}>
           <span className={d.cardIcon} aria-hidden="true"><StageIcon size={23} strokeWidth={1.7} /></span>
           <h3>{stage.title}</h3>

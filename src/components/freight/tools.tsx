@@ -1,9 +1,11 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { Mail } from "lucide-react";
+import { Calculator as CalculatorIcon, ClipboardCheck, Mail } from "lucide-react";
 import { getEnquiryType } from "./enquiry";
 import d from "./details.module.css";
+import { useFormMotion, usePanelMotion } from "./motion";
+import f from "./forms.module.css";
 import s from "./site.module.css";
 
 const money = new Intl.NumberFormat("en-IN", {
@@ -12,6 +14,8 @@ const money = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 export function Calculator({ roi = false }: { roi?: boolean }) {
+  const form = useRef<HTMLFormElement>(null);
+  const result = useRef<HTMLOutputElement>(null);
   const labels = roi
     ? [
         "Trips per month",
@@ -29,6 +33,8 @@ export function Calculator({ roi = false }: { roi?: boolean }) {
   const [values, setValues] = useState(
     roi ? [450, 12, 250, 0] : [850, 4, 92, 3700, 5850],
   );
+  useFormMotion(form);
+  usePanelMotion(result, values.join(","));
   const [a, b, c, d, e] = values;
   const hours = (a * b) / 60;
   const base = roi ? hours * c : (a / b) * c;
@@ -38,10 +44,10 @@ export function Calculator({ roi = false }: { roi?: boolean }) {
     setValues(labels.map((label) => Number(data.get(label))));
   }
   return (
-    <form className={s.tool} onSubmit={submit}>
+    <form ref={form} className={`${s.tool} ${f.sheet}`} onSubmit={submit}>
       <div>
         {labels.map((label, i) => (
-          <label key={label}>
+          <label key={label} data-form-field>
             {label}
             <input
               required
@@ -54,9 +60,10 @@ export function Calculator({ roi = false }: { roi?: boolean }) {
             />
           </label>
         ))}
-        <button className={s.primary}>Calculate estimate</button>
+        <button className={s.primary} data-form-field>Calculate estimate</button>
       </div>
-      <output aria-live="polite">
+      <output ref={result} className={f.response} aria-live="polite">
+        <span className={f.formIcon} aria-hidden="true"><CalculatorIcon size={21} strokeWidth={1.8} /></span>
         <small>
           {roi ? "Estimated monthly time value" : "Estimated trip cost"}
         </small>
@@ -87,11 +94,15 @@ export function Contact() {
 }
 
 function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: string | null }) {
+  const form = useRef<HTMLFormElement>(null);
+  const draftCopy = useRef<HTMLParagraphElement>(null);
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const [topic, setTopic] = useState(initialTopic);
   const review = useRef<HTMLHeadingElement>(null);
   const context = getEnquiryType(intent);
+  useFormMotion(form);
+  usePanelMotion(draftCopy, draft, Boolean(draft));
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setDraft(
@@ -104,13 +115,13 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
     requestAnimationFrame(() => review.current?.focus());
   }
   return (
-    <form className={`${s.tool} ${d.contact}`} onSubmit={submit} onChange={() => { setDraft(""); setStatus(""); }}>
+    <form ref={form} className={`${s.tool} ${d.contact} ${f.sheet}`} onSubmit={submit} onChange={() => { setDraft(""); setStatus(""); }}>
       <div className={d.contactFields}>
-        <label>Your name<input name="Your name" autoComplete="name" required maxLength={100} /></label>
-        <label>Work email<input name="Work email" type="email" autoComplete="email" required maxLength={150} /></label>
-        <label>Company<input name="Company" autoComplete="organization" required maxLength={100} /></label>
-        {!context && <label>Branches<input name="Branches" type="number" required min={1} /></label>}
-        <label>
+        <label data-form-field>Your name<input name="Your name" autoComplete="name" required maxLength={100} /></label>
+        <label data-form-field>Work email<input name="Work email" type="email" autoComplete="email" required maxLength={150} /></label>
+        <label data-form-field>Company<input name="Company" autoComplete="organization" required maxLength={100} /></label>
+        {!context && <label data-form-field>Branches<input name="Branches" type="number" required min={1} /></label>}
+        <label data-form-field>
           What would you like to discuss?
           <input
             required
@@ -120,17 +131,17 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
             onChange={(e) => setTopic(e.target.value)}
           />
         </label>
-        {context && <label>
+        {context && <label data-form-field>
           {context.field}
           <input name={context.field} required maxLength={220} placeholder={context.placeholder} />
         </label>}
-        <label>
+        <label data-form-field>
           {context?.prompt ?? "Tell us about your operation"}
           <textarea name="Message" rows={4} required maxLength={1200} />
         </label>
-        <button type="submit" className={s.primary}>Review my enquiry</button>
+        <button type="submit" className={s.primary} data-form-field>Review my enquiry</button>
       </div>
-      <div className={d.contactPreview}>
+      <div className={`${d.contactPreview} ${f.response}`}>
         <span className={d.cardIcon} aria-hidden="true"><Mail size={22} strokeWidth={1.7} /></span>
         <h3 ref={review} tabIndex={-1}>{draft ? "Your email draft" : context?.label ?? "Contact Reanzly"}</h3>
         <p>
@@ -139,7 +150,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
         </p>
         {draft && (
           <>
-            <p className={d.draftCopy}>{draft}</p>
+            <p ref={draftCopy} className={d.draftCopy}>{draft}</p>
             <a
               className={s.primary}
               href={
@@ -173,28 +184,35 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
   );
 }
 export function Memory() {
+  const form = useRef<HTMLFormElement>(null);
+  const result = useRef<HTMLOutputElement>(null);
   const [count, setCount] = useState(0);
+  useFormMotion(form);
+  usePanelMotion(result, count);
   return (
     <form
-      className={s.tool}
+      ref={form}
+      className={`${s.tool} ${f.sheet} ${f.memory}`}
       onChange={(e) =>
         setCount(e.currentTarget.querySelectorAll(":checked").length)
       }
     >
-      <div>
+      <div className={f.checklist}>
         {[
           "Dispatch · Can the next shift find the assigned driver and agreed rate?",
           "Transit · Can someone find the last update on a late truck?",
           "Delivery · Can accounts find the accepted proof?",
           "Billing · Can finance find the invoice and payment status?",
         ].map((q) => (
-          <label key={q}>
+          <label key={q} data-form-field>
             <input type="checkbox" /> {q}
           </label>
         ))}
       </div>
-      <output>
+      <output ref={result} className={f.response} aria-live="polite">
+        <span className={f.formIcon} aria-hidden="true"><ClipboardCheck size={21} strokeWidth={1.8} /></span>
         <strong>{count} / 4</strong> handoffs on record
+        <progress className={f.progress} max={4} value={count} aria-hidden="true" />
       </output>
     </form>
   );
