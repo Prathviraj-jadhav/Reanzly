@@ -485,45 +485,6 @@
 .block > .tabs {
   margin-top: 28px;
 }
-.discovery {
-  max-width: 960px;
-  margin: 24px auto 0;
-}
-.discovery .tabs {
-  justify-content: center;
-}
-.discovery .card {
-  margin: 14px auto 0;
-}
-.discoverySelect {
-  display: grid;
-  gap: 6px;
-  max-width: 450px;
-  margin: 16px auto 0;
-  text-align: left;
-  font-size: 14px;
-}
-.discoverySelect select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: white;
-  color: inherit;
-}
-.stageDetails {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 12px 22px;
-  margin-top: 14px;
-}
-.stageDetails dt {
-  font-weight: 600;
-}
-.stageDetails dd {
-  color: #515452;
-}
 .block details,
 .table {
   max-width: 870px;

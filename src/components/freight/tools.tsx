@@ -1,7 +1,9 @@
 "use client";
 import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import { Mail } from "lucide-react";
 import { getEnquiryType } from "./enquiry";
+import d from "./details.module.css";
 import s from "./site.module.css";
 
 const money = new Intl.NumberFormat("en-IN", {
@@ -102,8 +104,8 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
     requestAnimationFrame(() => review.current?.focus());
   }
   return (
-    <form className={s.tool} onSubmit={submit} onChange={() => { setDraft(""); setStatus(""); }}>
-      <div>
+    <form className={`${s.tool} ${d.contact}`} onSubmit={submit} onChange={() => { setDraft(""); setStatus(""); }}>
+      <div className={d.contactFields}>
         <label>Your name<input name="Your name" autoComplete="name" required maxLength={100} /></label>
         <label>Work email<input name="Work email" type="email" autoComplete="email" required maxLength={150} /></label>
         <label>Company<input name="Company" autoComplete="organization" required maxLength={100} /></label>
@@ -128,7 +130,8 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
         </label>
         <button type="submit" className={s.primary}>Review my enquiry</button>
       </div>
-      <div>
+      <div className={d.contactPreview}>
+        <span className={d.cardIcon} aria-hidden="true"><Mail size={22} strokeWidth={1.7} /></span>
         <h3 ref={review} tabIndex={-1}>{draft ? "Your email draft" : context?.label ?? "Contact Reanzly"}</h3>
         <p>
           Review the draft and send it using your email app to
@@ -136,7 +139,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
         </p>
         {draft && (
           <>
-            <p style={{ whiteSpace: "pre-wrap" }}>{draft}</p>
+            <p className={d.draftCopy}>{draft}</p>
             <a
               className={s.primary}
               href={
@@ -150,6 +153,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
             </a>
             <button
               type="button"
+              className={s.secondary}
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(draft);

@@ -16,6 +16,8 @@ import groups from "./navigation.json";
 import { homeBlocks } from "./public-content";
 import type { Block, LinkItem, PageData } from "./content-types";
 import { enquiry } from "./enquiry";
+import { detailIcon } from "./detail-icons";
+import d from "./details.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
@@ -118,10 +120,14 @@ function Hero() {
     </>
   );
 }
+const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
+
 function Content({ block: b }: { block: Block }) {
   const board = b.tag === "Planning" || b.tag === "Operations";
-  const cards = b.cards.map((c, i) =>
-    c.href && c.image ? (
+  const featured = b.id === "business-ecosystem";
+  const detailed = featured || directoryBlocks.has(b.id);
+  const cards = b.cards.map((c, i) => {
+    if (c.href && c.image) return (
       <FreightLink key={c.title} href={c.href} className={s.widget}>
         <p>
           <strong>{c.title}</strong> {c.text}
@@ -134,8 +140,11 @@ function Content({ block: b }: { block: Block }) {
           sizes="(max-width:720px) 90vw, 550px"
         />
       </FreightLink>
-    ) : (
-      <article key={c.id || c.title + i} id={c.id} className={s.card}>
+    );
+    const Icon = detailed ? detailIcon(c.links[0]?.href, c.title) : null;
+    return (
+      <article key={c.id || c.title + i} id={c.id} className={detailed ? `${s.card} ${d.detailCard}` : s.card}>
+        {Icon && <span className={d.cardIcon} aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>}
         {c.tag && <small>{c.tag}</small>}
         {c.title && <h3>{c.title}</h3>}
         {c.text && <p>{c.text}</p>}
@@ -150,15 +159,16 @@ function Content({ block: b }: { block: Block }) {
           </ul>
         )}
         {c.links.map((a) => (
-          <FreightLink key={a.href + a.label} href={a.href}>
+          <FreightLink key={a.href + a.label} href={a.href} className={detailed ? d.cardLink : undefined}>
             {a.label}
+            {detailed && <ArrowUpRight size={16} aria-hidden="true" />}
           </FreightLink>
         ))}
       </article>
-    ),
-  );
+    );
+  });
   return (
-    <section className={s.block} id={b.id || undefined} data-reveal>
+    <section className={detailed ? `${s.block} ${d.detailSection}` : s.block} id={b.id || undefined} data-reveal>
       {b.tag && <small>{b.tag}</small>}
       {b.title && <h2>{b.title}</h2>}
       {b.intro && <p>{b.intro}</p>}
@@ -185,7 +195,7 @@ function Content({ block: b }: { block: Block }) {
           <Filter tags={b.cards.map((c) => c.tag)}>{cards}</Filter>
         ) : (
           <div
-            className={b.id === "handoffs" ? s.widgets : s.grid}
+            className={b.id === "handoffs" ? s.widgets : detailed ? `${s.grid} ${featured ? d.featureGrid : d.directoryGrid}` : s.grid}
             data-board={board}
           >
             {cards}
@@ -248,7 +258,7 @@ export function FreightSite({ page }: { page?: PageData }) {
       <Motion>
         <main id="content">
           {page ? (
-            <section className={s.inner}>
+            <section className={`${s.inner} ${d.innerHero}`}>
               <small>{page.tag}</small>
               <h1 data-enter>{page.headline}</h1>
               <p>{page.intro}</p>
@@ -263,7 +273,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           {(page?.blocks ?? homeBlocks).map((b, i) => (
             <Content key={i} block={b} />
           ))}
-          <aside className={s.cta}>
+          <aside className={`${s.cta} ${d.closing}`}>
             <Image
               src="/freight/figma-lotus.png"
               width={60}
