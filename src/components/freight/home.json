@@ -2,8 +2,8 @@
   {
     "id": "handoffs",
     "tag": "",
-    "title": "One record behind every screen",
-    "intro": "Real screens from the Reanzly app, from the first booking to the paid invoice, so your team learns one system instead of six.",
+    "title": "One shipment. One record.",
+    "intro": "See how trips, proof of delivery and billing stay connected from the first booking to the paid invoice.",
     "tool": "",
     "cards": [
       {
@@ -59,8 +59,8 @@
   {
     "id": "",
     "tag": "Planning",
-    "title": "Plan the week before the trucks move.",
-    "intro": "See trips, service slots and billing runs in context before committing the next load.",
+    "title": "Give the week a plan.",
+    "intro": "See planned trips, workshop slots and billing runs before you promise the next pickup.",
     "tool": "",
     "cards": [
       {
@@ -104,8 +104,8 @@
   {
     "id": "",
     "tag": "Operations",
-    "title": "Run today from one control tower.",
-    "intro": "Review the trips, documents and exceptions that need a decision next.",
+    "title": "Know what needs attention today.",
+    "intro": "Review late trips, missing documents and open issues in one place.",
     "tool": "",
     "cards": [
       {
@@ -149,8 +149,8 @@
   {
     "id": "",
     "tag": "Freight calculator",
-    "title": "Ask the road.",
-    "intro": "Build an estimate from distance, fuel, tolls and other costs.",
+    "title": "Price the trip before you quote it.",
+    "intro": "Estimate what a trip will cost using distance, fuel, tolls and other expenses.",
     "tool": "freight",
     "cards": [],
     "questions": [],
@@ -165,7 +165,7 @@
   {
     "id": "",
     "tag": "Roles",
-    "title": "Seven roles, one record.",
+    "title": "Different roles. The same trip record.",
     "intro": "",
     "tool": "",
     "cards": [
@@ -266,7 +266,7 @@
   {
     "id": "",
     "tag": "Driver app",
-    "title": "Built for the cab, not the office.",
+    "title": "A driver app for life on the road.",
     "intro": "",
     "tool": "",
     "cards": [
@@ -314,8 +314,8 @@
   {
     "id": "",
     "tag": "Trip lifecycle",
-    "title": "From booking to paid invoice.",
-    "intro": "Follow one sample load through six stages.",
+    "title": "Follow a load from booking to payment.",
+    "intro": "See what gets handed off, and to whom, at each step of a sample shipment.",
     "tool": "",
     "cards": [
       {
@@ -398,7 +398,7 @@
   {
     "id": "",
     "tag": "Rean AI",
-    "title": "Ask about the work that needs your attention.",
+    "title": "Ask Rean about the work in front of you.",
     "intro": "",
     "tool": "",
     "cards": [
@@ -451,7 +451,7 @@
   {
     "id": "",
     "tag": "Platform",
-    "title": "Every module, one record.",
+    "title": "Give every team the same starting point.",
     "intro": "",
     "tool": "",
     "cards": [
@@ -535,7 +535,7 @@
   {
     "id": "",
     "tag": "Solutions",
-    "title": "Find the workflow that fits your business.",
+    "title": "Find the setup that fits your operation.",
     "intro": "",
     "tool": "",
     "cards": [
@@ -607,7 +607,7 @@
   {
     "id": "",
     "tag": "Plans",
-    "title": "Plans that grow with you.",
+    "title": "Find the right plan for your team.",
     "intro": "",
     "tool": "",
     "cards": [

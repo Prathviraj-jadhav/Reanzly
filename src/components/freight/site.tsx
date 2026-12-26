@@ -175,10 +175,10 @@ export function FreightSite({ page }: { page?: PageData }) {
     ? page.cta
     : {
         title: "Bring your messiest trip.",
-        text: "Show us where your team loses time, from the first booking to the last invoice.",
+        text: "Bring the booking you chased, the POD that went missing or the invoice still waiting to go out.",
         links: [
           { href: signup, label: "Start your free trial" },
-          { href: "#homepage-enquiry", label: "Request a demo" },
+          { href: "#homepage-enquiry", label: "Book a demo" },
         ],
       };
   return (

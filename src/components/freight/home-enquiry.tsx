@@ -51,8 +51,8 @@ export function HomeEnquiry() {
     <section className={styles.enquiry} id="homepage-enquiry" aria-labelledby="enquiry-title">
       <div className={styles.enquiryIntro}>
         <span className={styles.kicker}><ArrowDownRight size={16} aria-hidden="true" /> Start with one problem</span>
-        <h2 id="enquiry-title">Pick your paperwork.</h2>
-        <p>Tell us what’s eating your time. It’ll take less time than your last group-chat argument.</p>
+        <h2 id="enquiry-title">What keeps eating your day?</h2>
+        <p>Bring one stubborn problem to the demo. We’ll start with the work you actually need to fix.</p>
       </div>
       <div className={styles.enquiryPanel}>
         <form onSubmit={prepare} onChange={() => { setBrief(null); setStatus(""); }}>
