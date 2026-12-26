@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { DeferredSection } from "../ui/deferred-section";
 import { Preview, Questions } from "./preview";
+import { BusinessDiscovery, ShipmentJourney } from "./discovery";
 import s from "./site.module.css";
 const loading = () => (
   <div
@@ -27,6 +28,8 @@ export function Tool({ name }: { name: string }) {
   if (name === "ai") return <Questions />;
   if (name === "contact") return <Contact />;
   if (name === "memory") return <Memory />;
+  if (name === "discovery") return <BusinessDiscovery />;
+  if (name === "shipment-journey") return <ShipmentJourney />;
   return (
     <DeferredSection label="Cost estimator" minHeight="320px">
       <Calculator roi={name === "roi"} />

@@ -7,6 +7,10 @@
         "href": "/platform"
       },
       {
+        "label": "Feature directory",
+        "href": "/feature-directory"
+      },
+      {
         "label": "Product tour",
         "href": "/tour"
       },
@@ -56,7 +60,11 @@
         "href": "/solutions"
       },
       {
-        "label": "Fleet operators",
+        "label": "Fleet owners",
+        "href": "/fleet-owners"
+      },
+      {
+        "label": "Transport companies",
         "href": "/transporters"
       },
       {
@@ -145,6 +153,15 @@
         "label": "DPDP requests",
         "href": "/contact?topic=DPDP%20notice"
       }
+    ]
+  },
+  {
+    "title": "Services & growth",
+    "links": [
+      { "label": "Professional services", "href": "/services" },
+      { "label": "Marketplace", "href": "/marketplace" },
+      { "label": "Partner programme", "href": "/partners" },
+      { "label": "Connected supply chain", "href": "/ecosystem" }
     ]
   }
 ]

@@ -1,5 +1,7 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
+import { getEnquiryType } from "./enquiry";
 import s from "./site.module.css";
 
 const money = new Intl.NumberFormat("en-IN", {
@@ -78,11 +80,16 @@ export function Calculator({ roi = false }: { roi?: boolean }) {
 }
 
 export function Contact() {
+  const params = useSearchParams();
+  return <ContactDraft key={params.toString()} initialTopic={params.get("topic") ?? ""} intent={params.get("intent")} />;
+}
+
+function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: string | null }) {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
-  const [topic, setTopic] = useState(
-    () => new URLSearchParams(window.location.search).get("topic") ?? "",
-  );
+  const [topic, setTopic] = useState(initialTopic);
+  const review = useRef<HTMLHeadingElement>(null);
+  const context = getEnquiryType(intent);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setDraft(
@@ -92,38 +99,37 @@ export function Contact() {
       ).join("\n"),
     );
     setStatus("");
+    requestAnimationFrame(() => review.current?.focus());
   }
   return (
-    <form className={s.tool} onSubmit={submit} onChange={() => setDraft("")}>
+    <form className={s.tool} onSubmit={submit} onChange={() => { setDraft(""); setStatus(""); }}>
       <div>
-        {["Your name", "Work email", "Company", "Branches"].map((name, i) => (
-          <label key={name}>
-            {name}
-            <input
-              name={name}
-              required
-              min={1}
-              type={["text", "email", "text", "number"][i]}
-            />
-          </label>
-        ))}
+        <label>Your name<input name="Your name" autoComplete="name" required maxLength={100} /></label>
+        <label>Work email<input name="Work email" type="email" autoComplete="email" required maxLength={150} /></label>
+        <label>Company<input name="Company" autoComplete="organization" required maxLength={100} /></label>
+        {!context && <label>Branches<input name="Branches" type="number" required min={1} /></label>}
         <label>
           What would you like to discuss?
           <input
             required
             name="Topic"
+            maxLength={180}
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
           />
         </label>
+        {context && <label>
+          {context.field}
+          <input name={context.field} required maxLength={220} placeholder={context.placeholder} />
+        </label>}
         <label>
-          Tell us about your operation
-          <textarea name="Message" rows={4} required />
+          {context?.prompt ?? "Tell us about your operation"}
+          <textarea name="Message" rows={4} required maxLength={1200} />
         </label>
-        <button className={s.primary}>Draft my sales email</button>
+        <button type="submit" className={s.primary}>Review my enquiry</button>
       </div>
       <div>
-        <h3>{draft ? "Your email draft" : "Request a demo"}</h3>
+        <h3 ref={review} tabIndex={-1}>{draft ? "Your email draft" : context?.label ?? "Contact Reanzly"}</h3>
         <p>
           Review the draft and send it using your email app to
           hello@reanzly.com.

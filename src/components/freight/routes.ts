@@ -1,7 +1,9 @@
 const sections = {
-  platform: ["connect", "dispatch", "finance", "fleet", "insights", "integrations", "money", "move", "people", "proof", "stores", "tour"],
+  platform: ["connect", "dispatch", "finance", "fleet", "insights", "integrations", "money", "move", "people", "proof", "stores", "tour", "feature-directory", "crm", "team-chat", "customer-portal", "supplier-portal"],
   roles: ["driver-app"],
-  solutions: ["branches", "brokers", "manufacturers", "third-party-logistics", "transporters"],
+  solutions: ["branches", "brokers", "manufacturers", "third-party-logistics", "transporters", "suppliers", "fleet-owners", "warehouses", "service-providers", "retailers"],
+  services: ["staffing", "custom-software", "marketing", "sales", "consulting", "processes", "automation"],
+  partners: ["affiliates"],
   "field-notes": ["delivery-guide", "freight-calculator", "implementation", "margin-guide", "memory-check", "pilot"],
   company: ["channel-partners", "contact", "investors", "security"],
 };
@@ -16,6 +18,10 @@ export const freightPaths: Readonly<Record<string, string>> = Object.freeze({
   plans: "/plans",
   "rean-ai": "/rean-ai",
   "site-map": "/site-map",
+  services: "/services",
+  marketplace: "/marketplace",
+  partners: "/partners",
+  ecosystem: "/ecosystem",
   ...Object.fromEntries(
     Object.entries(sections).flatMap(([section, pages]) =>
       pages.map((slug) => [slug, `/${section}/${slug}`]),

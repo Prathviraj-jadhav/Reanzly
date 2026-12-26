@@ -6,7 +6,7 @@ import { FreightLink } from "./link";
 import groups from "./navigation.json";
 import styles from "./site.module.css";
 
-const demo = "/contact?topic=Product%20walkthrough";
+const demo = "/contact?intent=walkthrough&topic=Product%20walkthrough";
 export function Brand() {
   return (
     <FreightLink href="/" className={styles.brand}>
@@ -15,8 +15,8 @@ export function Brand() {
     </FreightLink>
   );
 }
-const menus = ["Platform", "Roles", "Field notes", "Company"];
-const counts = [8, 3, 4, 5];
+const menus = ["Platform", "Roles", "Field notes", "Company", "Services & growth"];
+const counts = [9, 4, 4, 5, 4];
 export function Header() {
   const [menu, setMenu] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
@@ -103,6 +103,7 @@ export function Header() {
       <nav aria-label="Primary" data-open={mobile}>
         {dropdown(0)}
         {dropdown(1)}
+        {dropdown(4)}
         <FreightLink href="/rean-ai" onNavigate={afterNavigation}>Rean AI</FreightLink>
         <FreightLink href="/plans" onNavigate={afterNavigation}>Plans</FreightLink>
         {dropdown(2)}

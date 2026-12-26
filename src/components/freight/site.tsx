@@ -13,44 +13,11 @@ import { Preview } from "./preview";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
-import home from "./home.json";
+import { homeBlocks } from "./public-content";
+import type { Block, LinkItem, PageData } from "./content-types";
+import { enquiry } from "./enquiry";
 import s from "./site.module.css";
-
-type LinkItem = { href: string; label: string };
-type Card = {
-  title: string;
-  text: string;
-  tag: string;
-  items: string[];
-  links: LinkItem[];
-  id?: string;
-  image?: string;
-  href?: string;
-};
-type Block = {
-  title: string;
-  intro: string;
-  tag: string;
-  id: string;
-  tool: string;
-  filterable?: boolean;
-  cards: Card[];
-  actions: LinkItem[];
-  questions: { question: string; answer: string; links: LinkItem[] }[];
-  table: string[][];
-};
-export type PageData = {
-  title: string;
-  description?: string;
-  headline: string;
-  tag: string;
-  intro: string;
-  image?: string;
-  links: LinkItem[];
-  blocks: Block[];
-  cta: { title: string; text: string; links: LinkItem[] };
-};
-const demo = "/contact?topic=Product%20walkthrough";
+const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
 function Actions({ links }: { links: LinkItem[] }) {
   return links.length ? (
@@ -87,7 +54,7 @@ function Hero() {
         <Actions
           links={[
             { href: signup, label: "Start 14-day free trial" },
-            { href: demo, label: "Request a demo" },
+            demo,
           ]}
         />
         <FreightLink className={s.trial} href="/plans">
@@ -269,7 +236,7 @@ export function FreightSite({ page }: { page?: PageData }) {
         text: "Bring one route, one trip record and the handoff you want to improve.",
         links: [
           { href: signup, label: "Start your free trial" },
-          { href: demo, label: "Request a demo" },
+          demo,
         ],
       };
   return (
@@ -293,7 +260,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           ) : (
             <Hero />
           )}
-          {(page?.blocks ?? home).map((b, i) => (
+          {(page?.blocks ?? homeBlocks).map((b, i) => (
             <Content key={i} block={b} />
           ))}
           <aside className={s.cta}>

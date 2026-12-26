@@ -624,10 +624,10 @@
   },
   "contact": {
     "title": "Contact | Reanzly",
-    "description": "Tell the Reanzly team about your operation and prepare a demo or sales enquiry.",
-    "headline": "Tell us how you run freight.",
-    "tag": "Request a demo",
-    "intro": "Share your fleet, branches and the work you want to improve. We can use one sample trip to guide the conversation.",
+    "description": "Contact Reanzly for a product walkthrough, service consultation, marketplace enquiry or partnership.",
+    "headline": "Tell us what you’re working on.",
+    "tag": "Contact Reanzly",
+    "intro": "Request a product walkthrough, discuss a service or tell us what you want to find or offer. You’ll be able to review your enquiry before sending it.",
     "links": [],
     "blocks": [
       {

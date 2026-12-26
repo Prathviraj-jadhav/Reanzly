@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import pages from "@/components/freight/pages.json";
+import { publicPage } from "@/components/freight/public-content";
 import { freightPaths, freightSlug } from "@/components/freight/routes";
 import { FreightSite } from "@/components/freight/site";
 
@@ -14,8 +14,10 @@ export function generateStaticParams() {
 
 async function getPage(params: Props["params"]) {
   const slug = freightSlug((await params).segments);
-  if (!slug || !Object.hasOwn(pages, slug)) notFound();
-  return { page: pages[slug as keyof typeof pages], path: freightPaths[slug] };
+  if (!slug) notFound();
+  const page = publicPage(slug);
+  if (!page) notFound();
+  return { page, path: freightPaths[slug] };
 }
 
 export async function generateMetadata({ params }: Props) {
