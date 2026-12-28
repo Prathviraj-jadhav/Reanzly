@@ -103,7 +103,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
   const sequence = innerPage && !b.scene && !detailed && !overview && !b.filterable && b.cards.length > 1 && !b.cards[0].photo;
   const sectionStyle = [s.block, journal.section, innerPage && inner.section, detailed && d.detailSection, b.scene && journal.story,
     featured && journal.offer, b.productScreen && journal.showcase, b.filterable && journal.notes,
-    b.tool === "screens" && journal.walkthrough, b.tool === "ai" && journal.ai,
+    b.tool === "ai" && journal.ai,
   ].filter(Boolean).join(" ");
   const cards = b.cards.map((c, i) => {
     const productImage = c.image?.startsWith("/freight/product/");

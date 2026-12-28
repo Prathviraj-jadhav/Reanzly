@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { DeferredSection } from "../ui/deferred-section";
-import { Preview, Questions } from "./preview";
+import { Questions } from "./preview";
 import { BusinessDiscovery, ShipmentJourney } from "./discovery";
 import s from "./site.module.css";
 const loading = () => (
@@ -13,6 +13,7 @@ const loading = () => (
     Loading…
   </div>
 );
+const TourWorkspace = dynamic(() => import("./tour-workspace"), { loading });
 const Calculator = dynamic(() => import("./tools").then((m) => m.Calculator), {
   loading,
 });
@@ -24,7 +25,7 @@ const Memory = dynamic(() => import("./tools").then((m) => m.Memory), {
   loading,
 });
 export function Tool({ name }: { name: string }) {
-  if (name === "screens") return <Preview tour />;
+  if (name === "screens") return <TourWorkspace />;
   if (name === "ai") return <Questions />;
   if (name === "contact") return <Contact />;
   if (name === "memory") return <Memory />;

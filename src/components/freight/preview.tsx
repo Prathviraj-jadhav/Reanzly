@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { ClipboardList, FileCheck2, LayoutDashboard, MapPin, ReceiptText, Sparkles, UsersRound } from "lucide-react";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -68,36 +67,6 @@ export function Questions() {
     </div>
   );
 }
-const steps = [
-  {
-    name: "Trips toolbar",
-    image: "register",
-    width: 775,
-    height: 96,
-    text: "Choose Plan Trip to assign a load, or Cost Planner to estimate a route.",
-  },
-  {
-    name: "Plan Trip",
-    image: "route",
-    width: 329,
-    height: 666,
-    text: "Assign a vehicle and confirm the pickup location. Check refrigeration and the previous odometer reading where needed.",
-  },
-  {
-    name: "Choose a lane",
-    image: "cost",
-    width: 516,
-    height: 273,
-    text: "Set the pickup and delivery locations. This example uses Mumbai and Pune.",
-  },
-  {
-    name: "Review the estimate",
-    image: "estimate",
-    width: 516,
-    height: 534,
-    text: "Review distance, tolls and driver allowance before saving. The demo masks commercial amounts.",
-  },
-];
 function PreviewSelection({ select }: { select: (index: number) => void }) {
   const screen = useSearchParams().get("preview");
   useEffect(() => {
@@ -107,7 +76,7 @@ function PreviewSelection({ select }: { select: (index: number) => void }) {
   return null;
 }
 
-function HomePreview() {
+export function Preview() {
   const [index, setIndex] = useState(0);
   const current = useRef(0);
   const frame = useRef<HTMLDivElement>(null);
@@ -147,49 +116,4 @@ function HomePreview() {
       </div>
     </div>
   );
-}
-
-function TourPreview() {
-  const [index, setIndex] = useState(0);
-  const panel = useRef<HTMLDivElement>(null);
-  const step = steps[index];
-  usePanelMotion(panel, index);
-
-  return (
-    <div className={s.preview}>
-      <div className={s.tabs} role="group" aria-label="Product screens">
-        {steps.map(({ name }, i) => (
-          <button type="button" key={name} aria-pressed={index === i} onClick={() => setIndex(i)}>{name}</button>
-        ))}
-      </div>
-      <div ref={panel} data-panel key={index} className={s.panel}>
-        <div className={s.walkthrough}>
-          <div aria-live="polite">
-            <small>Step {index + 1} of {steps.length}</small>
-            <h3>{step.name}</h3>
-            <p>{step.text}</p>
-          </div>
-          <Image
-            src={"/freight/app-" + step.image + ".jpg"}
-            width={step.width}
-            height={step.height}
-            alt={step.name + " in the Reanzly application"}
-            sizes="(max-width: 720px) 85vw, 540px"
-          />
-        </div>
-      </div>
-      <div className={s.actions}>
-        <button className={s.secondary} onClick={() => setIndex(index - 1)} disabled={index === 0}>
-          Previous
-        </button>
-        <button className={s.primary} onClick={() => setIndex((index + 1) % steps.length)}>
-          {index === steps.length - 1 ? "Start again" : "Next step"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-export function Preview({ tour = false }: { tour?: boolean }) {
-  return tour ? <TourPreview /> : <HomePreview />;
 }

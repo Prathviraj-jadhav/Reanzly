@@ -302,19 +302,6 @@
   background: var(--green);
   color: white;
 }
-.panel {
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 16px;
-  box-shadow: 0 25px 66px #00352522;
-  overflow: hidden;
-  margin-top: 32px;
-  min-height: 230px;
-}
-.panel img {
-  width: 100%;
-  height: auto;
-}
 .trust,
 .block,
 .inner,
@@ -760,10 +747,6 @@
     font-size: clamp(10px, 2.85vw, 13px);
     padding: 9px 6px;
   }
-  .panel {
-    margin-top: 16px;
-    min-height: 0;
-  }
   .trust,
   .block,
   .block[id="handoffs"] {
@@ -839,35 +822,7 @@
     transform: none !important;
   }
 }
-.walkthrough {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  align-items: center;
-  text-align: left;
-  gap: 28px;
-  padding: clamp(18px, 4vw, 48px);
-  min-height: 380px;
-}
-.walkthrough h3 {
-  margin: 10px 0;
-}
-.walkthrough img {
-  object-fit: contain;
-  max-height: 380px;
-  max-width: 100%;
-  width: auto;
-  margin: auto;
-}
 .actions button:disabled {
   opacity: 0.5;
   cursor: default;
-}
-@media (max-width: 720px) {
-  .walkthrough {
-    grid-template-columns: 1fr;
-    align-content: start;
-  }
-  .walkthrough img {
-    max-height: 310px;
-  }
 }
