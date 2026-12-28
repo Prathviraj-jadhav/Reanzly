@@ -6,12 +6,10 @@ import previousPages from "./pages.json";
 import { freightPaths } from "./routes";
 import { productScreens, type ProductScreen } from "./product-screens";
 
+const [workflows, ...homeSections] = previousHome;
 export const homeBlocks: Block[] = [
-  journeyBlock,
-  ...previousHome.flatMap((entry, index) => {
-    if (index === 0) return [entry, offerBlock, finderBlock];
-    return entry.tag === "Trip lifecycle" ? [] : [entry];
-  }),
+  workflows, journeyBlock, finderBlock, offerBlock,
+  ...homeSections.filter((section) => section.tag !== "Trip lifecycle"),
 ];
 
 const additions: Partial<Record<keyof typeof previousPages, Block[]>> = {

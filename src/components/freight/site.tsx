@@ -6,11 +6,11 @@ import {
   Database,
   LockKeyhole,
   Layers,
-  Waypoints,
 } from "lucide-react";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
-import { Preview, ReanAiTeaser } from "./preview";
+import { Preview } from "./preview";
+import { WorkflowLibrary } from "./workflow-library";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
@@ -43,25 +43,31 @@ function Actions({ links, animate = false }: { links: LinkItem[]; animate?: bool
 }
 function Hero() {
   return (
-    <section className={h.hero} data-reveal>
-      <div className={h.opening}>
-        <div className={h.heroCopy}>
-          <p data-enter className={h.eyebrow}>For logistics businesses in India</p>
-          <h1 data-enter>
-            Run your freight operations <em>from one place.</em>
-          </h1>
-          <p data-enter className={h.lede}>
-            Plan trips, manage vehicles, and handle delivery paperwork and billing.
-            Give dispatch, drivers and accounts the same trip record.
-          </p>
-          <Actions animate links={[{ href: signup, label: "Start free trial" }, demo]} />
-          <div className={h.heroLinks} data-enter>
-            <FreightLink href="/plans">Compare plans</FreightLink>
-            <a href="#shipment-journey"><Waypoints size={16} aria-hidden="true" />Follow a sample shipment</a>
-          </div>
-        </div>
-        <Preview />
-      </div>
+    <section className={`${s.hero} ${h.hero}`} data-reveal>
+      <div data-haze="ambient" aria-hidden="true" className={`${s.haze} ${h.haze}`} />
+      <span data-enter className={s.pill + " " + h.pill}>
+        For logistics businesses in India
+      </span>
+      <h1 data-enter>
+        Run your freight operations
+        <br />
+        from one place.
+      </h1>
+      <p data-enter>
+        Plan trips, manage vehicles, and handle delivery paperwork and billing.
+        Give dispatch, drivers and accounts the same trip record.
+      </p>
+      <Actions
+        animate
+        links={[
+          { href: signup, label: "Start free trial" },
+          demo,
+        ]}
+      />
+      <FreightLink className={s.trial + " " + h.trial} href="/plans">
+        Compare plans
+      </FreightLink>
+      <Preview />
     </section>
   );
 }
@@ -127,6 +133,8 @@ function Trust() {
 const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
 
 function Content({ block: b }: { block: Block }) {
+  if (b.id === "handoffs") return <WorkflowLibrary block={b} />;
+
   const board = b.tag === "Planning" || b.tag === "Operations";
   const featured = b.id === "business-ecosystem";
   const detailed = featured || directoryBlocks.has(b.id);
@@ -139,7 +147,6 @@ function Content({ block: b }: { block: Block }) {
           <ArrowUpRight size={19} aria-hidden="true" />
         </div>
         <div className={productStyles.featureArtwork}>
-          {c.href === "/?preview=rean#product-preview" ? <ReanAiTeaser /> : (
             <Image
               src={c.image}
               alt={c.title + " preview"}
@@ -147,7 +154,6 @@ function Content({ block: b }: { block: Block }) {
               height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
               sizes="(max-width:720px) 90vw, 550px"
             />
-          )}
         </div>
       </FreightLink>
     );
@@ -210,9 +216,8 @@ function Content({ block: b }: { block: Block }) {
           <Filter tags={b.cards.map((c) => c.tag)}>{cards}</Filter>
         ) : (
           <div
-            className={b.id === "handoffs" ? s.widgets : detailed ? `${s.grid} ${featured ? d.featureGrid : d.directoryGrid}` : s.grid}
+            className={detailed ? `${s.grid} ${featured ? d.featureGrid : d.directoryGrid}` : s.grid}
             data-board={board}
-            data-handoffs={b.id === "handoffs" || undefined}
           >
             {cards}
           </div>

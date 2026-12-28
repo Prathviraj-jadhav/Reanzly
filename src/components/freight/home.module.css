@@ -1,112 +1,52 @@
 main .hero {
-  padding: clamp(27px, 4.6vw, 70px) 0 clamp(37px, 5vw, 72px);
+  --hero-texture: url(/freight/figma-haze.webp);
+  padding: clamp(38px, 4.3vw, 62px) 24px clamp(52px, 6vw, 84px);
+  background-color: #f8faf7;
+  background-image:
+    radial-gradient(ellipse at 50% 26%, #f8faf7 15%, #f8faf7d9 49%, transparent 75%),
+    linear-gradient(180deg, #f9f9f9, #f9f9f94d 17%, #eff6ef33 68%, #f1f6f0 96%),
+    var(--hero-texture);
+  background-position: center, center, center bottom;
+  background-size: 100% 100%, 100% 100%, cover;
 }
 
-.opening {
-  width: min(1280px, calc(100% - 64px));
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(27px, 4.5vw, 63px);
-  align-items: center;
+main .hero .haze {
+  background: var(--hero-texture) center bottom / cover no-repeat;
+  mask-image: linear-gradient(to top, black, transparent 80%);
+  transform: none;
 }
 
-.heroCopy {
-  min-width: 0;
+main .hero .pill {
+  color: #315448;
+  border-color: #d6e3da;
+  border-radius: 6px;
+  background: #f5faf5;
 }
 
-.heroCopy .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: #245647;
-  font-size: 13px;
-  font-weight: 600;
+main .hero h1 {
+  margin-top: clamp(19px, 2.1vw, 28px);
+  color: #063225;
 }
 
-.eyebrow::before {
-  content: "";
-  flex: 0 0 20px;
-  border-top: 2px solid #468a6e;
+main .hero > p {
+  max-width: 590px;
+  margin-top: 17px;
+  background: transparent;
 }
 
-main .heroCopy h1 {
-  margin: 21px 0 0;
-  color: #092f23;
-  font-size: clamp(43px, 5.05vw, 74px);
-  font-weight: 400;
-  letter-spacing: -.051em;
-  line-height: .99;
-  text-wrap: balance;
+main .hero > div[data-enter] {
+  margin-top: 23px;
 }
 
-.heroCopy h1 em {
-  display: block;
-  margin-top: 4px;
-  color: #236d54;
-  font-weight: 400;
+main .hero .trial {
+  margin-top: 13px;
+  color: #495d51;
+  text-underline-offset: 3px;
 }
 
-.heroCopy .lede {
-  margin-top: 22px;
-  max-width: 39ch;
-  color: #465a4f;
-  font-size: clamp(16px, 1.25vw, 18px);
-  line-height: 1.58;
-  text-wrap: pretty;
-}
-
-.heroCopy > div[data-enter]:not(.heroLinks) {
-  justify-content: flex-start;
-  margin-top: 25px;
-}
-
-.heroLinks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
-  margin-top: 12px;
-}
-
-.heroLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  color: #275b47;
-  font-weight: 600;
-  font-size: 13px;
-  text-underline-offset: 4px;
-}
-
-.heroLinks a:hover {
-  text-decoration: underline;
-}
-
-.heroLinks a + a {
-  padding-inline-start: 18px;
-  border-inline-start: 1px solid #cfded3;
-}
-
-@media (max-width: 840px) {
-  .opening {
-    width: min(650px, calc(100% - 36px));
-    grid-template-columns: 1fr;
-    gap: 29px;
-  }
-
-  main .heroCopy h1 {
-    font-size: clamp(40px, 8.9vw, 68px);
-    margin-top: 16px;
-  }
-
-  .heroCopy .lede {
-    margin-top: 16px;
-  }
-
-  .heroCopy > div[data-enter]:not(.heroLinks) {
-    margin-top: 20px;
+@media (hover: hover) {
+  main .hero .trial:hover {
+    text-decoration: underline;
   }
 }
 
@@ -180,6 +120,15 @@ main .trust .card p {
 }
 
 @media (max-width: 720px) {
+  main .hero {
+    --hero-texture: url(/freight/figma-haze-mobile.webp);
+    padding: 28px 16px 44px;
+  }
+
+  main .hero h1 {
+    font-size: clamp(31px, 9.6vw, 45px);
+  }
+
   main .trust h2 {
     justify-content: center;
     text-align: left;
