@@ -19,14 +19,14 @@ const additions: Partial<Record<keyof typeof previousPages, Block[]>> = {
   company: [offerBlock],
   connect: [block("Work with customers and suppliers", "Each organization keeps its own responsibilities. Discuss which records should be visible to the other business.", { cards: [
     card("Customer portal", "Share shipment, delivery and invoice information with authorized accounts.", { label: "Explore the customer portal", href: "/customer-portal" }),
-    card("Supplier and service-provider workflows", "Scope how orders, job updates and documents reach the businesses doing the work.", { label: "Explore supplier workflows", href: "/supplier-portal" }),
-    card("Connected supply chain", "Follow the journey from requirement to settlement.", { label: "See the shipment journey", href: "/ecosystem#shipment-journey" }),
+    card("Supplier and service provider access", "Agree which orders, job updates and documents each partner needs to see.", { label: "Explore supplier workflows", href: "/supplier-portal" }),
+    card("Connected supply chain", "See what each team shares at each step of a shipment.", { label: "See the shipment journey", href: "/ecosystem#shipment-journey" }),
   ] })],
   "channel-partners": [block("Explore other ways to partner", "If your role is mainly introducing a business, ask about the affiliate programme.", { actions: [
     { label: "Explore affiliate partnerships", href: "/affiliates" },
     enquiry("partner", "Channel partner enquiry", "Discuss a channel partnership"),
   ] })],
-  "site-map": [block("Services, marketplace, partners and new software guides", "Browse the additional public pages.", { cards: Object.entries(businessPages).map(([slug, page]) => card(page.title.replace(/ \| Reanzly$/, ""), page.intro, { label: "View the page", href: freightPaths[slug] })) })],
+  "site-map": [block("Services, marketplace, partners and new software guides", "Browse services, partnerships and software guides.", { cards: Object.entries(businessPages).map(([slug, page]) => card(page.title.replace(/ \| Reanzly$/, ""), page.intro, { label: "View the page", href: freightPaths[slug] })) })],
 };
 
 const screensByPage: Partial<Record<string, ProductScreen>> = {

@@ -42,7 +42,7 @@ export function BusinessDiscovery() {
 
   return (
     <div className={d.explorer}>
-      <div className={d.explorerModes} role="group" aria-label="Explore workflows by">
+      <div className={d.explorerModes} role="group" aria-label="Find Reanzly by">
         {discoveryGroups.map(({ label }, index) => {
           const Icon = groupIcons[index];
           return (
@@ -65,7 +65,7 @@ export function BusinessDiscovery() {
           <h3>{option.label}</h3>
           <p>{option.detail}</p>
           <FreightLink href={option.href} className={d.cardLink}>
-            {option.action ?? "Explore this workflow"}
+            {option.action ?? "View this workflow"}
             <ArrowRight size={17} aria-hidden="true" />
           </FreightLink>
         </article>

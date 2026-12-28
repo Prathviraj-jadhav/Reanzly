@@ -5,7 +5,7 @@ export const productScreens = {
     src: "/freight/product/owner-dashboard.webp",
     detail: "Review active trips, revenue and the issues that need attention.",
     href: "/insights",
-    action: "Explore reporting",
+    action: "View reports and analytics",
   },
   fleet: {
     label: "Fleet map",
@@ -13,15 +13,15 @@ export const productScreens = {
     src: "/freight/product/fleet-map.webp",
     detail: "Check vehicle status and location when a tracking feed is available.",
     href: "/fleet",
-    action: "Explore fleet management",
+    action: "View fleet management",
   },
   documents: {
-    label: "LR & POD",
+    label: "Delivery documents",
     height: 900,
     src: "/freight/product/lorry-receipts.webp",
-    detail: "Find shipment documents by trip, consignee or receipt number.",
+    detail: "Find lorry receipts and proof of delivery by trip, consignee or receipt number.",
     href: "/proof",
-    action: "Explore delivery proof",
+    action: "View delivery documents",
   },
   billing: {
     label: "Billing",
@@ -29,7 +29,7 @@ export const productScreens = {
     src: "/freight/product/invoices.webp",
     detail: "See which invoices are drafted, sent or still waiting for payment.",
     href: "/finance",
-    action: "Explore billing",
+    action: "View billing and collections",
   },
   trips: {
     label: "Trips",
@@ -37,7 +37,7 @@ export const productScreens = {
     src: "/freight/product/trips.webp",
     detail: "See the assigned vehicle, driver and status alongside the trip record.",
     href: "/dispatch",
-    action: "Explore dispatch",
+    action: "View dispatch and trip management",
   },
   customer: {
     label: "Customer portal",
@@ -45,7 +45,7 @@ export const productScreens = {
     src: "/freight/product/customer-portal.webp",
     detail: "See the shipment, invoice and account information a customer can access.",
     href: "/customer-portal",
-    action: "Explore the customer portal",
+    action: "View the customer portal",
   },
 } as const;
 

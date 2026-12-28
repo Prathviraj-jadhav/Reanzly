@@ -122,7 +122,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
         <label data-form-field>Company<input name="Company" autoComplete="organization" required maxLength={100} /></label>
         {!context && <label data-form-field>Branches<input name="Branches" type="number" required min={1} /></label>}
         <label data-form-field>
-          What would you like to discuss?
+          Enquiry topic
           <input
             required
             name="Topic"
@@ -136,17 +136,16 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
           <input name={context.field} required maxLength={220} placeholder={context.placeholder} />
         </label>}
         <label data-form-field>
-          {context?.prompt ?? "Tell us about your operation"}
+          {context?.prompt ?? "Tell us what you need help with"}
           <textarea name="Message" rows={4} required maxLength={1200} />
         </label>
-        <button type="submit" className={s.primary} data-form-field>Review my enquiry</button>
+        <button type="submit" className={s.primary} data-form-field>Preview email draft</button>
       </div>
       <div className={`${d.contactPreview} ${f.response}`}>
         <span className={d.cardIcon} aria-hidden="true"><Mail size={22} strokeWidth={1.7} /></span>
         <h3 ref={review} tabIndex={-1}>{draft ? "Your email draft" : context?.label ?? "Contact Reanzly"}</h3>
         <p>
-          Review the draft and send it using your email app to
-          hello@reanzly.com.
+          Preview your email draft here. Then open your email app to send it to hello@reanzly.com.
         </p>
         {draft && (
           <>
@@ -160,7 +159,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
                 encodeURIComponent(draft)
               }
             >
-              Review in my email app
+              Open in email app
             </a>
             <button
               type="button"
@@ -170,7 +169,7 @@ function ContactDraft({ initialTopic, intent }: { initialTopic: string; intent: 
                   await navigator.clipboard.writeText(draft);
                   setStatus("Copied");
                 } catch {
-                  setStatus("Select the draft above to copy it.");
+                  setStatus("Select and copy the draft above.");
                 }
               }}
             >

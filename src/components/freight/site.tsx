@@ -45,31 +45,31 @@ function Hero() {
       <section className={`${s.hero} ${h.hero}`} data-reveal>
         <div data-haze="ambient" aria-hidden="true" className={`${s.haze} ${h.haze}`} />
         <span data-enter className={s.pill + " " + h.pill}>
-          Trip management for fleet operators, brokers and 3PL teams
+          For logistics businesses in India
         </span>
         <h1 data-enter>
-          The operating system
+          Run your freight operations
           <br />
-          for Indian freight.
+          from one place.
         </h1>
         <p data-enter>
-          Dispatch, fleet, documents, billing, people and Rean AI work from one
-          trip record, so nobody re-types a load or chases a signed receipt.
+          Plan trips, manage vehicles, and handle delivery paperwork and billing.
+          Give dispatch, drivers and accounts the same trip record.
         </p>
         <Actions
           animate
           links={[
-            { href: signup, label: "Start 14-day free trial" },
+            { href: signup, label: "Start free trial" },
             demo,
           ]}
         />
         <FreightLink className={s.trial + " " + h.trial} href="/plans">
-          14-day free trial · Explore plans when you’re ready
+          Compare plans
         </FreightLink>
         <Preview />
       </section>
       <section className={`${s.trust} ${h.trust}`} data-reveal>
-        <small>Replaces the patchwork</small>
+        <small>Bring your trip updates into one place</small>
         <div>
           {[
             "Phone calls",
@@ -82,33 +82,33 @@ function Hero() {
           ))}
         </div>
         <h2>
-          <ArrowRight aria-hidden="true" /> one trip record, booking to paid invoice
+          <ArrowRight aria-hidden="true" /> Share the right information with each team
         </h2>
         <div className={s.grid + " " + h.grid}>
           {(
             [
               [
                 ShieldCheck,
-                "DPDP + GDPR",
-                "Discuss your privacy requirements",
+                "Privacy requirements",
+                "Ask about privacy and data handling",
                 "/contact?topic=Privacy%20and%20compliance",
               ],
               [
                 Database,
                 "Indian data residency",
-                "Discuss your hosting requirements",
+                "Confirm hosting and backup locations",
                 "/contact?topic=Indian%20data%20residency",
               ],
               [
                 LockKeyhole,
-                "Row-level tenant isolation",
-                "Company records are kept separate",
+                "Company and branch access",
+                "Review who can see which records",
                 "/security",
               ],
               [
                 Layers,
                 "Audit trail",
-                "Who changed what, and when",
+                "See how changes are recorded",
                 "/security",
               ],
             ] as const
@@ -256,10 +256,10 @@ export function FreightSite({ page }: { page?: PageData }) {
   const cta = page?.cta.title
     ? page.cta
     : {
-        title: "Bring your messiest trip.",
-        text: "Bring one route, one trip record and the handoff you want to improve.",
+        title: "See how Reanzly fits your operation",
+        text: "Start a free trial to explore on your own, or request a walkthrough for your team.",
         links: [
-          { href: signup, label: "Start your free trial" },
+          { href: signup, label: "Start free trial" },
           demo,
         ],
       };
@@ -305,7 +305,7 @@ export function FreightSite({ page }: { page?: PageData }) {
         <div className={s.footerGrid}>
           <div className={s.identity}>
             <Brand />
-            <p>The operating system for Indian freight.</p>
+            <p>Freight management software for logistics businesses.</p>
             <a className={s.signIn} href="https://app.reanzly.com/login">
               Sign in to Reanzly <ArrowUpRight size={16} aria-hidden="true" />
             </a>

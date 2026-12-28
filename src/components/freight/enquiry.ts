@@ -2,8 +2,8 @@ import type { LinkItem } from "./content-types";
 
 export const enquiryTypes = {
   walkthrough: {
-    label: "Explore the software", field: "Which workflow would you like to see?",
-    placeholder: "Trips, warehouse, billing, people…", prompt: "Where does the work get stuck today?",
+    label: "Request a demo", field: "What would you like to see in the demo?",
+    placeholder: "For example, prepare an invoice from a completed trip", prompt: "How does your team handle this today?",
   },
   staffing: {
     label: "Discuss staffing", field: "Which roles and locations do you need to cover?",
@@ -18,7 +18,7 @@ export const enquiryTypes = {
     placeholder: "For example, finding regional distributors", prompt: "Tell us about your market or process and the result you want.",
   },
   marketplace: {
-    label: "Tell us what you want to find or offer", field: "What do you supply, or what are you looking for?",
+    label: "Marketplace enquiry", field: "What do you supply, or what are you looking for?",
     placeholder: "For example, warehouse space near Bhiwandi", prompt: "Tell us the service area, timing and any important requirements.",
   },
   partner: {

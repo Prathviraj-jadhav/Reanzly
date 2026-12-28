@@ -16,30 +16,30 @@ const [platform, roles, fieldNotes, company, services] = groups.map(({ links }) 
 export const megaMenus = {
   platform: {
     label: "Platform",
-    title: "One trip record across your business.",
-    description: "Plan the load, follow the fleet, and go from the signed receipt to a paid invoice.",
+    title: "Freight management software",
+    description: "Find the tools for dispatch, fleet management, delivery documents and billing.",
     action: { label: "Explore the platform", href: "/platform" },
     columns: [
       { label: "Run operations", links: platform.slice(3) },
       { label: "See how it works", links: platform.slice(0, 3) },
     ],
-    feature: { title: "Walk through the Reanzly workspace", href: "/tour", image: "/freight/product/owner-dashboard.webp", position: "top" },
+    feature: { title: "Take the product tour", href: "/tour", image: "/freight/product/owner-dashboard.webp", position: "top" },
   },
   roles: {
     label: "Roles",
-    title: "Everyone has a part in the trip.",
-    description: "Find the tools that fit your role, from dispatch at the desk to proof of delivery on the road.",
-    action: { label: "Find your workflow", href: "/solutions" },
+    title: "Find the tools for your role",
+    description: "See what owners, dispatchers, drivers and finance teams can do in Reanzly.",
+    action: { label: "Find your business type", href: "/solutions" },
     columns: [
       { label: "Get started", links: roles.slice(0, 3) },
       { label: "By business", links: roles.slice(3) },
     ],
-    feature: { title: "See the driver's workflow", href: "/driver-app", image: "/freight/dispatch-desk.webp", position: "center 52%" },
+    feature: { title: "View the driver app", href: "/driver-app", image: "/freight/dispatch-desk.webp", position: "center 52%" },
   },
   services: {
     label: "Services & growth",
-    title: "Build the business around the freight.",
-    description: "Get help with staffing, sales, marketing, and the processes your team runs every day.",
+    title: "Services and partnerships",
+    description: "Discuss a project with Reanzly, enquire about marketplace listings, or explore the partner programme.",
     action: { label: "Explore services", href: "/services" },
     columns: [
       { label: "For your business", links: services.slice(0, 2) },
@@ -49,25 +49,25 @@ export const megaMenus = {
   },
   fieldNotes: {
     label: "Field notes",
-    title: "Work it out before the truck moves.",
-    description: "Use practical guides and calculators to put numbers behind freight decisions and handoffs.",
+    title: "Freight guides and calculators",
+    description: "Estimate trip costs, check delivery paperwork or plan your first rollout.",
     action: { label: "Read the field notes", href: "/resources" },
     columns: [
       { label: "Guides & rollout", links: [fieldNotes[0], fieldNotes[3], fieldNotes[6]] },
       { label: "Tools & calculators", links: [fieldNotes[1], fieldNotes[2], fieldNotes[4]] },
     ],
-    feature: { title: "Estimate the cost of a freight run", href: "/freight-calculator", image: "/freight/freight-margin.webp" },
+    feature: { title: "Open the freight calculator", href: "/freight-calculator", image: "/freight/freight-margin.webp" },
   },
   company: {
     label: "Company",
-    title: "Meet the team behind Reanzly.",
-    description: "See what we’re building, how we handle your data, and how to reach us.",
+    title: "About Reanzly",
+    description: "Learn about the company, review security information or contact our team.",
     action: { label: "About Reanzly", href: "/company" },
     columns: [
       { label: "Get to know us", links: company.slice(0, 2) },
       { label: "Work with us", links: company.slice(2, 5) },
     ],
-    feature: { title: "Talk through your workflow with us", href: "/contact", image: "/freight/product/trips.webp", position: "top" },
+    feature: { title: "Contact Reanzly", href: "/contact", image: "/freight/product/trips.webp", position: "top" },
   },
 } satisfies Record<string, MegaMenu>;
 

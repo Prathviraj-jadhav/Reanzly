@@ -38,8 +38,8 @@ export function Questions() {
   return (
     <div className={s.chat}>
       <div>
-        <strong>✦ Rean AI · Interactive demo</strong>
-        <h3>Explore sample questions</h3>
+        <strong>✦ Rean AI demo</strong>
+        <h3>Try a sample question</h3>
         {examples.map(([q], i) => (
           <button
             key={q}
@@ -51,7 +51,7 @@ export function Questions() {
         ))}
       </div>
       <div ref={answer} aria-live="polite">
-        <small>Illustrative conversation</small>
+        <small>Sample answer</small>
         <h3>{examples[selected][0]}</h3>
         <p>{examples[selected][1]}</p>
       </div>
@@ -64,28 +64,28 @@ const steps = [
     image: "register",
     width: 775,
     height: 96,
-    text: "Start at the dispatch desk. Choose Plan Trip to build a load or Cost Planner to review a lane.",
+    text: "Choose Plan Trip to assign a load, or Cost Planner to estimate a route.",
   },
   {
     name: "Plan Trip",
     image: "route",
     width: 329,
     height: 666,
-    text: "Assign a vehicle, check refrigeration and the previous odometer reading, then confirm the pickup location.",
+    text: "Assign a vehicle and confirm the pickup location. Check refrigeration and the previous odometer reading where needed.",
   },
   {
     name: "Choose a lane",
     image: "cost",
     width: 516,
     height: 273,
-    text: "Set the origin and destination. This example follows a load from Mumbai to Pune.",
+    text: "Set the pickup and delivery locations. This example uses Mumbai and Pune.",
   },
   {
     name: "Review the estimate",
     image: "estimate",
     width: 516,
     height: 534,
-    text: "Check distance, movement, tolls and driver allowance before saving. Commercial amounts are masked in this example.",
+    text: "Review distance, tolls and driver allowance before saving. The demo masks commercial amounts.",
   },
 ];
 function PreviewSelection({ select }: { select: (index: number) => void }) {
