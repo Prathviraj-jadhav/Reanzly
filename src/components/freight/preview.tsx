@@ -31,6 +31,16 @@ const examples = [
     "RZ-1041 has signed proof and an agreed rate. Review the trip costs and prepare the invoice.",
   ],
 ];
+export function ReanAiTeaser() {
+  const [question, answer] = examples[1];
+  return (
+    <div className={p.aiTeaser} aria-hidden="true">
+      <span className={p.teaserQuestion}>{question}</span>
+      <span className={p.teaserAnswer}><Sparkles size={16} />{answer}</span>
+    </div>
+  );
+}
+
 export function Questions() {
   const [selected, select] = useState(0);
   const answer = useRef<HTMLDivElement>(null);
@@ -112,20 +122,22 @@ function HomePreview() {
   }, []);
 
   return (
-    <div className={s.preview + " " + p.homePreview} id="product-preview">
+    <div className={p.homePreview} id="product-preview">
+      <Image src="/freight/yard-at-dusk.webp" alt="" className={p.stagePhoto} fill sizes="(max-width: 840px) 95vw, 720px" />
+      <h2 className={p.stageTitle}>Explore the workspace</h2>
       <Suspense fallback={null}>
         <PreviewSelection select={select} />
       </Suspense>
       <div className={p.switcher} role="group" aria-label="Product screens">
         {productTabs.map(({ screen, icon: Icon }, i) => (
-          <button type="button" key={screen} aria-pressed={index === i} onClick={() => select(i)}>
+          <button type="button" key={screen} aria-pressed={index === i} aria-controls="workspace-preview-panel" onClick={() => select(i)}>
             <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
             {screen === "rean" ? "Rean AI" : productScreens[screen].label}
           </button>
         ))}
       </div>
       <div className={p.previewPanel}>
-        <div className={p.previewSizing} ref={frame}>
+        <div id="workspace-preview-panel" className={p.previewSizing} ref={frame}>
           <div data-panel key={tab.screen}>
             {tab.screen === "rean" ? (
               <ProductWindow><Questions /></ProductWindow>

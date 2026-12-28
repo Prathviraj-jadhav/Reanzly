@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
   Building2,
   ClipboardCheck,
@@ -107,6 +108,15 @@ export function ShipmentJourney() {
           <div><dt><TriangleAlert size={16} aria-hidden="true" />If something goes wrong</dt><dd>{stage.exception}</dd></div>
         </dl>
       </article>
+      <div className={d.journeyControls}>
+        <button type="button" disabled={active === 0} onClick={() => setActive(active - 1)}>
+          <ArrowLeft size={16} aria-hidden="true" /> Previous stage
+        </button>
+        <span>Stage {active + 1} of {shipmentStages.length}</span>
+        <button type="button" disabled={active === shipmentStages.length - 1} onClick={() => setActive(active + 1)}>
+          Next stage <ArrowRight size={16} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }

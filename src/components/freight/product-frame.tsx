@@ -27,7 +27,7 @@ export function ProductFrame({ screen, priority = false, showLink = false }: { s
     <figure className={[p.frame, showLink && p.showcase, layered && p.layered].filter(Boolean).join(" ")}>
       <WindowBar label={content.label} />
       <div className={p.artwork}>
-        <ProductArtwork screen={screen} sizes="(max-width: 720px) 92vw, (max-width: 1110px) 94vw, 1040px" priority={priority} />
+        <ProductArtwork screen={screen} sizes={showLink ? "(max-width: 840px) 90vw, (max-width: 1240px) 55vw, 656px" : "(max-width: 720px) 92vw, (max-width: 1110px) 94vw, 1040px"} priority={priority} />
         {layered && (
           <div className={p.callouts}>
             <div className={p.callout}>

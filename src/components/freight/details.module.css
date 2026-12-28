@@ -563,3 +563,59 @@ form.contact {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.journeyControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.journeyControls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid #cedfd3;
+  border-radius: 5px;
+  color: #154d39;
+  background: #f6faf5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.journeyControls button:enabled:hover {
+  background: #e6f2e7;
+}
+
+.journeyControls button:disabled {
+  color: #657970;
+  background: #fafbf9;
+  cursor: default;
+}
+
+.journeyControls span {
+  color: #4d675b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 440px) {
+  .journeyControls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .journeyControls button {
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .journeyControls span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+}

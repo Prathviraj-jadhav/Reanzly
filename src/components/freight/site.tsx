@@ -6,10 +6,11 @@ import {
   Database,
   LockKeyhole,
   Layers,
+  Waypoints,
 } from "lucide-react";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
-import { Preview } from "./preview";
+import { Preview, ReanAiTeaser } from "./preview";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
@@ -21,6 +22,7 @@ import { ProductFrame } from "./product-frame";
 import productStyles from "./product.module.css";
 import d from "./details.module.css";
 import h from "./home.module.css";
+import e from "./editorial.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
@@ -41,34 +43,32 @@ function Actions({ links, animate = false }: { links: LinkItem[]; animate?: bool
 }
 function Hero() {
   return (
-    <>
-      <section className={`${s.hero} ${h.hero}`} data-reveal>
-        <div data-haze="ambient" aria-hidden="true" className={`${s.haze} ${h.haze}`} />
-        <span data-enter className={s.pill + " " + h.pill}>
-          For logistics businesses in India
-        </span>
-        <h1 data-enter>
-          Run your freight operations
-          <br />
-          from one place.
-        </h1>
-        <p data-enter>
-          Plan trips, manage vehicles, and handle delivery paperwork and billing.
-          Give dispatch, drivers and accounts the same trip record.
-        </p>
-        <Actions
-          animate
-          links={[
-            { href: signup, label: "Start free trial" },
-            demo,
-          ]}
-        />
-        <FreightLink className={s.trial + " " + h.trial} href="/plans">
-          Compare plans
-        </FreightLink>
+    <section className={h.hero} data-reveal>
+      <div className={h.opening}>
+        <div className={h.heroCopy}>
+          <p data-enter className={h.eyebrow}>For logistics businesses in India</p>
+          <h1 data-enter>
+            Run your freight operations <em>from one place.</em>
+          </h1>
+          <p data-enter className={h.lede}>
+            Plan trips, manage vehicles, and handle delivery paperwork and billing.
+            Give dispatch, drivers and accounts the same trip record.
+          </p>
+          <Actions animate links={[{ href: signup, label: "Start free trial" }, demo]} />
+          <div className={h.heroLinks} data-enter>
+            <FreightLink href="/plans">Compare plans</FreightLink>
+            <a href="#shipment-journey"><Waypoints size={16} aria-hidden="true" />Follow a sample shipment</a>
+          </div>
+        </div>
         <Preview />
-      </section>
-      <section className={`${s.trust} ${h.trust}`} data-reveal>
+      </div>
+    </section>
+  );
+}
+
+function Trust() {
+  return (
+    <section className={`${s.trust} ${h.trust}`} data-reveal>
         <small>Bring your trip updates into one place</small>
         <div>
           {[
@@ -121,8 +121,7 @@ function Hero() {
             </FreightLink>
           ))}
         </div>
-      </section>
-    </>
+    </section>
   );
 }
 const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
@@ -140,13 +139,15 @@ function Content({ block: b }: { block: Block }) {
           <ArrowUpRight size={19} aria-hidden="true" />
         </div>
         <div className={productStyles.featureArtwork}>
-          <Image
-            src={c.image}
-            alt={c.title + " preview"}
-            width={productImage ? 1440 : 1568}
-            height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
-            sizes="(max-width:720px) 90vw, 550px"
-          />
+          {c.href === "/?preview=rean#product-preview" ? <ReanAiTeaser /> : (
+            <Image
+              src={c.image}
+              alt={c.title + " preview"}
+              width={productImage ? 1440 : 1568}
+              height={productImage ? (c.image.endsWith("/owner-dashboard.webp") ? 733 : 900) : 735}
+              sizes="(max-width:720px) 90vw, 550px"
+            />
+          )}
         </div>
       </FreightLink>
     );
@@ -211,6 +212,7 @@ function Content({ block: b }: { block: Block }) {
           <div
             className={b.id === "handoffs" ? s.widgets : detailed ? `${s.grid} ${featured ? d.featureGrid : d.directoryGrid}` : s.grid}
             data-board={board}
+            data-handoffs={b.id === "handoffs" || undefined}
           >
             {cards}
           </div>
@@ -264,16 +266,16 @@ export function FreightSite({ page }: { page?: PageData }) {
         ],
       };
   return (
-    <div className={s.site}>
+    <div className={`${s.site} ${e.site}`}>
       <a className={s.skip} href="#content">
         Skip to content
       </a>
       <Header />
       <Motion>
-        <main id="content">
+        <main id="content" data-home={page ? undefined : true}>
           {page ? (
-            <section className={`${s.inner} ${d.innerHero}`} data-reveal>
-              <div data-haze aria-hidden="true" className={s.haze} />
+            <section className={`${s.inner} ${d.innerHero} ${e.innerHero}`} data-reveal>
+              <div data-haze="ambient" aria-hidden="true" className={s.haze} />
               <small data-enter>{page.tag}</small>
               <h1 data-enter>{page.headline}</h1>
               <p data-enter>{page.intro}</p>
@@ -286,9 +288,10 @@ export function FreightSite({ page }: { page?: PageData }) {
             <Hero />
           )}
           {(page?.blocks ?? homeBlocks).map((b, i) => (
-            <Content key={i} block={b} />
+            <Content key={b.id || i} block={b} />
           ))}
-          <aside className={`${s.cta} ${d.closing}`} data-reveal>
+          {!page && <Trust />}
+          <aside className={`${s.cta} ${d.closing} ${e.closing}`} data-reveal>
             <Image
               src="/freight/figma-lotus.png"
               width={60}
@@ -301,7 +304,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           </aside>
         </main>
       </Motion>
-      <footer className={s.footer}>
+      <footer className={`${s.footer} ${e.footer}`}>
         <div className={s.footerGrid}>
           <div className={s.identity}>
             <Brand />
