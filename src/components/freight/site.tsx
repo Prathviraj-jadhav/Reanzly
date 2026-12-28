@@ -4,7 +4,9 @@ import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
 import { Preview } from "./preview";
 import { WorkflowLibrary } from "./workflow-library";
-import { HomeTrust, homeDetailSections } from "./home-details";
+import { HomeTrust, PlanGrid, homeDetailSections } from "./home-details";
+import { FreightPhoto, type FreightScene } from "./freight-photo";
+import { TripTour } from "./trip-tour";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
@@ -19,6 +21,7 @@ import h from "./home.module.css";
 import lower from "./home-lower.module.css";
 import e from "./editorial.module.css";
 import s from "./site.module.css";
+import journal from "./journal.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
 const signup = "https://app.reanzly.com/signup";
 function Actions({ links, animate = false }: { links: LinkItem[]; animate?: boolean }) {
@@ -69,12 +72,30 @@ function Hero() {
 
 const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
 
+const guidePhotos: Partial<Record<string, FreightScene>> = {
+  "/delivery-guide": "delivery",
+  "/pilot": "driver",
+  "/implementation": "receiving",
+  "/freight-calculator": "highway",
+  "/calculator": "dispatch",
+};
+const guideArt: Partial<Record<string, string>> = {
+  "/margin-guide": "/freight/freight-margin.webp",
+  "/memory-check": "/freight/memory-proof.jpeg",
+};
+
 function Content({ block: b }: { block: Block }) {
   if (b.id === "handoffs") return <WorkflowLibrary block={b} />;
+  if (b.cards[0]?.id === "stage-0") return <TripTour cards={b.cards} />;
 
   const board = b.tag === "Planning" || b.tag === "Operations";
   const featured = b.id === "business-ecosystem";
   const detailed = featured || directoryBlocks.has(b.id);
+  const overview = b.id === "modules" || b.tag === "Who uses Reanzly" || b.tag === "Business workflows";
+  const sectionStyle = [s.block, journal.section, detailed && d.detailSection, b.scene && journal.story,
+    featured && journal.offer, b.productScreen && journal.showcase, b.filterable && journal.notes,
+    b.tool === "screens" && journal.walkthrough, b.tool === "ai" && journal.ai,
+  ].filter(Boolean).join(" ");
   const cards = b.cards.map((c, i) => {
     const productImage = c.image?.startsWith("/freight/product/");
     if (c.href && c.image) return (
@@ -94,9 +115,22 @@ function Content({ block: b }: { block: Block }) {
         </div>
       </FreightLink>
     );
-    const Icon = detailed ? detailIcon(c.links[0]?.href, c.title) : null;
+    const Icon = detailed || overview ? detailIcon(c.links[0]?.href, c.title) : null;
+    const photo = b.filterable ? guidePhotos[c.links[0]?.href] : c.photo;
+    const illustration = b.filterable && guideArt[c.links[0]?.href];
     return (
-      <article key={c.id || c.title + i} id={c.id} className={detailed ? `${s.card} ${d.detailCard}` : s.card} data-motion-item={detailed || undefined}>
+      <article key={c.id || c.title + i} id={c.id} className={`${s.card} ${journal.entry} ${detailed ? d.detailCard : ""}`} data-motion-item={detailed || undefined}>
+        {photo && <div className={journal.thumbnail}><FreightPhoto scene={photo} sizes="(max-width: 720px) 94vw, (max-width: 1200px) 47vw, 590px" /></div>}
+        {illustration && <div className={journal.thumbnail}><Image src={illustration} fill sizes="(max-width: 720px) 94vw, 390px" alt="" /></div>}
+        {featured && i === 0 && (
+          <div className={journal.offerVisual}>
+            <Image src="/freight/product/trips.webp" alt="" width={1440} height={900} sizes="(max-width: 720px) 90vw, 350px" />
+          </div>
+        )}
+        {featured && i === 1 && (
+          <div className={journal.offerVisual}><FreightPhoto scene="dispatch" sizes="(max-width: 720px) 90vw, 300px" /></div>
+        )}
+        {b.scene && b.cards.length > 1 && <span className={journal.ordinal} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
         {Icon && <span className={d.cardIcon} aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>}
         {c.tag && <small>{c.tag}</small>}
         {c.title && <h3>{c.title}</h3>}
@@ -112,16 +146,16 @@ function Content({ block: b }: { block: Block }) {
           </ul>
         )}
         {c.links.map((a) => (
-          <FreightLink key={a.href + a.label} href={a.href} className={detailed ? d.cardLink : undefined}>
+          <FreightLink key={a.href + a.label} href={a.href} className={d.cardLink}>
             {a.label}
-            {detailed && <ArrowUpRight size={16} aria-hidden="true" />}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </FreightLink>
         ))}
       </article>
     );
   });
   return (
-    <section className={detailed ? `${s.block} ${d.detailSection}` : s.block} id={b.id || undefined} data-reveal>
+    <section className={sectionStyle} id={b.id || undefined} data-reveal>
       {b.tag && <small>{b.tag}</small>}
       {b.title && <h2>{b.title}</h2>}
       {b.intro && <p>{b.intro}</p>}
@@ -139,33 +173,34 @@ function Content({ block: b }: { block: Block }) {
           Illustrative sample · Mumbai hub
         </div>
       )}
-      {b.cards[0]?.id === "stage-0" && (
-        <div className={s.tabs}>
-          {b.cards.map((c) => (
-            <a key={c.id} href={"#" + c.id}>
-              {c.title}
-            </a>
-          ))}
-        </div>
-      )}
       {cards.length > 0 &&
-        (b.filterable ? (
+        (b.tag === "Plans" ? (
+          <div className={journal.comparison}><PlanGrid block={b} /></div>
+        ) : b.filterable ? (
           <Filter tags={b.cards.map((c) => c.tag)}>{cards}</Filter>
+        ) : b.scene ? (
+          <div className={journal.spread}>
+            <div className={journal.photo}>
+              <FreightPhoto scene={b.scene} sizes="(max-width: 800px) 94vw, (max-width: 1250px) 44vw, 540px" />
+            </div>
+            <div className={journal.rows}>{cards}</div>
+          </div>
         ) : (
           <div
-            className={detailed ? `${s.grid} ${featured ? d.featureGrid : d.directoryGrid}` : s.grid}
+            className={`${s.grid} ${featured ? d.featureGrid : journal.catalog} ${detailed && !featured ? d.directoryGrid : ""}`}
+            data-pair={b.cards[1]?.photo && !b.cards[2]?.photo ? true : undefined}
             data-board={board}
           >
             {cards}
           </div>
         ))}
       {b.table.length > 0 && (
-        <div className={s.table}>
-          <table>
+        <div className={`${s.table} ${journal.table}`}>
+          <table aria-label={b.title}>
             <thead>
               <tr>
                 {b.table[0].map((v) => (
-                  <th key={v}>{v}</th>
+                  <th key={v} scope="col">{v}</th>
                 ))}
               </tr>
             </thead>
@@ -173,7 +208,7 @@ function Content({ block: b }: { block: Block }) {
               {b.table.slice(1).map((row) => (
                 <tr key={row[0]}>
                   {row.map((v, i) => (
-                    <td key={i}>{v}</td>
+                    <td key={i} data-label={b.table[0][i]}>{v}</td>
                   ))}
                 </tr>
               ))}

@@ -156,7 +156,7 @@
   width: min(1060px, 100%);
   margin: 28px auto 0;
   border: 1px solid #dce8df;
-  border-radius: 20px;
+  border-radius: 10px;
   background: #fff;
   box-shadow: 0 16px 40px #103b2810;
   text-align: left;
@@ -168,7 +168,7 @@
   padding: 8px;
   gap: 4px;
   border-bottom: 1px solid #e0eae2;
-  border-radius: 19px 19px 0 0;
+  border-radius: 9px 9px 0 0;
   background: #f5f9f5;
 }
 
@@ -180,7 +180,7 @@
   gap: 8px;
   padding: 8px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 5px;
   color: #315045;
   font-size: 13px;
   font-weight: 550;
@@ -197,14 +197,16 @@
 }
 
 .explorerModes button[aria-pressed="true"] {
-  border-color: #bdd9c5;
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
   box-shadow: 0 2px 6px #174c3510;
 }
 
 .explorerLayout {
   display: grid;
   grid-template-columns: minmax(235px, .86fr) minmax(0, 1.65fr);
-  align-items: start;
+  align-items: center;
   gap: 20px;
   padding: clamp(16px, 3vw, 30px);
 }
@@ -213,10 +215,7 @@
   display: grid;
   gap: 8px;
   min-width: 0;
-  padding: 16px;
-  border: 1px solid #e0eae2;
-  border-radius: 12px;
-  background: #f7faf7;
+  color: #234335;
   font-size: 14px;
   font-weight: 550;
 }
@@ -246,8 +245,8 @@
   align-content: start;
   min-height: 198px;
   padding: clamp(18px, 3vw, 30px);
-  border-radius: 13px;
-  background: linear-gradient(125deg, #fff 48%, #edf7ed);
+  border-radius: 7px;
+  background: linear-gradient(125deg, #f5faf2 48%, #e1efdd);
 }
 
 .explorerResult h3 {
@@ -339,33 +338,58 @@
 }
 
 .journeyDetail {
-  margin-top: 17px;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.6fr);
+  margin-top: 20px;
   border: 1px solid #dce8df;
-  border-radius: 14px;
+  border-radius: 7px;
   background: white;
+  overflow: clip;
 }
 
 .journeyHeading {
+  position: relative;
+  background: #194130;
+  min-height: 285px;
+}
+
+.photoCaption {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 18px;
-  border-bottom: 1px solid #dce8df;
-  border-radius: 13px 13px 0 0;
-  background: #f3f9f3;
+  padding: 60px 20px 20px;
+  background: linear-gradient(transparent, #05271bb8 50%, #041f16eb);
+  color: #fff;
+}
+
+.photoCaption .cardIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 5px;
+}
+
+.photoCaption h3 {
+  font: 400 clamp(28px, 2.7vw, 38px)/1 Newsreader, Georgia, serif;
+  letter-spacing: -.028em;
 }
 
 .journeyFacts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .journeyFacts > div {
-  padding: 16px 18px 20px;
+  padding: clamp(16px, 2vw, 27px);
 }
 
-.journeyFacts > div + div {
+.journeyFacts > div:nth-child(even) {
   border-left: 1px solid #e2ebe4;
+}
+
+.journeyFacts > div:nth-child(n + 3) {
+  border-top: 1px solid #e2ebe4;
 }
 
 .journeyFacts dt {
@@ -382,14 +406,13 @@
 }
 
 .journeyFacts dd {
-  margin-top: 7px;
+  margin-top: 10px;
   color: #475750;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .journeyFacts > div:last-child {
   background: #fbf8ed;
-  border-radius: 0 0 13px 0;
 }
 
 .journeyFacts > div:last-child dt {
@@ -501,17 +524,8 @@ form.contact {
     border: 1px solid #e1ebe2;
   }
 
-  .journeyFacts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .journeyFacts > div:nth-child(3) {
-    border-left: 0;
-  }
-
-  .journeyFacts > div:nth-child(n + 3) {
-    border-top: 1px solid #e2ebe4;
-  }
+  .journeyDetail { grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); }
+  .photoCaption { padding-inline: 13px; }
 }
 
 @media (max-width: 720px) {
@@ -553,15 +567,20 @@ form.contact {
     height: 31px;
   }
 
-  .journeyFacts > div {
-    padding: 12px;
-  }
+  .journeyDetail { grid-template-columns: minmax(0, 1fr); }
+  .journeyHeading { min-height: clamp(165px, 49vw, 240px); }
+  .journeyFacts > div { padding: 13px; }
+  .journeyFacts dd { font-size: 14px; }
 }
 
 @media (max-width: 460px) {
   .detailSection .featureGrid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .journeyFacts { grid-template-columns: minmax(0, 1fr); }
+  .journeyFacts > div:nth-child(even) { border-left: none; }
+  .journeyFacts > div + div { border-top: 1px solid #e2ebe4; }
+  .journeyFacts dd { margin-top: 4px; }
 }
 
 .journeyControls {
@@ -588,6 +607,11 @@ form.contact {
 
 .journeyControls button:enabled:hover {
   background: #e6f2e7;
+}
+
+.journeyControls button:last-child:enabled {
+  background: var(--green);
+  color: white;
 }
 
 .journeyControls button:disabled {

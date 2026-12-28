@@ -13,6 +13,32 @@ const money = new Intl.NumberFormat("en-IN", {
   currency: "INR",
   maximumFractionDigits: 0,
 });
+function TripCosts({ fuel, tolls, other }: { fuel: number; tolls: number; other: number }) {
+  const costs = [
+    { name: "Fuel", value: fuel, color: "var(--fuel-color, #207758)" },
+    { name: "Tolls", value: tolls, color: "var(--toll-color, #af7616)" },
+    { name: "Other costs", value: other, color: "var(--other-color, #4a7196)" },
+  ];
+  return (
+    <div className={f.costs}>
+      <div className={f.costBar} aria-hidden="true">
+        {costs.map(({ name, value, color }) => (
+          <span key={name} style={{ flexGrow: value, backgroundColor: color }} />
+        ))}
+      </div>
+      <p>
+        {costs.map(({ name, value, color }, i) => (
+          <span className={f.costLine} key={name}>
+            {i > 0 && <span className="sr-only"> · </span>}
+            <span className={f.swatch} style={{ backgroundColor: color }} aria-hidden="true" />
+            {name} <b>{money.format(value)}</b>
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
 export function Calculator({ roi = false }: { roi?: boolean }) {
   const form = useRef<HTMLFormElement>(null);
   const result = useRef<HTMLOutputElement>(null);
@@ -74,10 +100,7 @@ export function Calculator({ roi = false }: { roi?: boolean }) {
             {d > 0 && " · ROI " + (((base - d) / d) * 100).toFixed(1) + "%"}
           </p>
         ) : (
-          <p>
-            Fuel {money.format(base)} · Tolls {money.format(d)} · Other costs{" "}
-            {money.format(e)}
-          </p>
+          <TripCosts fuel={base} tolls={d} other={e} />
         )}
         <p>
           Illustrative estimate based on your inputs.{" "}

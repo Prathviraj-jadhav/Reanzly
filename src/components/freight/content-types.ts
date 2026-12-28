@@ -1,4 +1,5 @@
 import type { ProductScreen } from "./product-screens";
+import type { FreightScene } from "./freight-photo";
 
 export type LinkItem = { href: string; label: string };
 
@@ -10,6 +11,7 @@ type Card = {
   links: LinkItem[];
   id?: string;
   image?: string;
+  photo?: FreightScene;
   href?: string;
 };
 
@@ -20,6 +22,7 @@ export type Block = {
   id: string;
   tool: string;
   productScreen?: ProductScreen;
+  scene?: FreightScene;
   filterable?: boolean;
   cards: Card[];
   actions: LinkItem[];

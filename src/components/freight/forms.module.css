@@ -102,6 +102,39 @@
 .progress::-webkit-progress-value { background: var(--green); border-radius: 12px; }
 .progress::-moz-progress-bar { background: var(--green); border-radius: 12px; }
 
+.costs {
+  margin-top: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.costBar {
+  display: flex;
+  height: 10px;
+  background: #86a99740;
+  border-radius: 3px;
+  overflow: clip;
+}
+.costLine {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 14px;
+  padding-block: 5px;
+}
+.costLine b {
+  margin-left: auto;
+  font-weight: 550;
+  text-align: right;
+}
+.swatch {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .costBar span { transition: flex-grow 260ms ease-out; }
+}
+
 .search.search {
   border-color: #cfe3d7;
   background: linear-gradient(140deg, #f6fbf6, #fff 55%);

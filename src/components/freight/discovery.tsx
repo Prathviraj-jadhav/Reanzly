@@ -25,12 +25,26 @@ import {
   UsersRound,
 } from "lucide-react";
 import { discoveryGroups, shipmentStages } from "./discovery-data";
+import { FreightPhoto, type FreightScene } from "./freight-photo";
 import { FreightLink } from "./link";
 import { usePanelMotion } from "./motion";
 import d from "./details.module.css";
 
 const groupIcons = [Building2, UsersRound, SlidersHorizontal, Network];
 const stageIcons = [ClipboardList, FileText, ClipboardCheck, Truck, Package, Route, PackageCheck, FileCheck2, ReceiptText, CreditCard, Handshake];
+const stageScenes: Record<(typeof shipmentStages)[number]["title"], FreightScene> = {
+  Requirement: "receiving",
+  Quotation: "dispatch",
+  Booking: "dispatch",
+  Assignment: "driver",
+  Pickup: "receiving",
+  Transit: "highway",
+  Delivery: "delivery",
+  "Proof of delivery": "delivery",
+  Invoice: "dispatch",
+  Payment: "delivery",
+  Settlement: "driver",
+};
 
 export function BusinessDiscovery() {
   const [selection, setSelection] = useState({ group: 0, option: 0 });
@@ -98,8 +112,11 @@ export function ShipmentJourney() {
       </div>
       <article ref={detail} className={d.journeyDetail} aria-live="polite">
         <div className={d.journeyHeading}>
-          <span className={d.cardIcon} aria-hidden="true"><StageIcon size={23} strokeWidth={1.7} /></span>
-          <h3>{stage.title}</h3>
+          <FreightPhoto scene={stageScenes[stage.title]} sizes="(max-width: 720px) 90vw, (max-width: 1200px) 35vw, 440px" />
+          <div className={d.photoCaption}>
+            <span className={d.cardIcon} aria-hidden="true"><StageIcon size={23} strokeWidth={1.7} /></span>
+            <h3>{stage.title}</h3>
+          </div>
         </div>
         <dl className={d.journeyFacts}>
           <div><dt><UserRound size={16} aria-hidden="true" />Who handles it</dt><dd>{stage.lead}</dd></div>

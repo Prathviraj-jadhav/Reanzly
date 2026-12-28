@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { Block, LinkItem } from "./content-types";
 import { detailIcon } from "./detail-icons";
+import { FreightPhoto } from "./freight-photo";
 import { PlanningBoard, RoleWorkspace } from "./home-examples";
 import { Tool } from "./interactive";
 import { FreightLink } from "./link";
@@ -106,6 +107,9 @@ function Estimator({ block }: SectionProps) {
       <div className={p.estimatorCopy}>
         <Intro block={block} id="estimator-title" />
         <TextLinks links={block.actions} />
+        <div className={p.lanePhoto}>
+          <FreightPhoto scene="highway" sizes="(max-width: 880px) 94vw, 395px" />
+        </div>
       </div>
       <div className={p.estimatorTool}><Tool name={block.tool} /></div>
     </section>
@@ -230,6 +234,23 @@ function Solutions({ block }: SectionProps) {
   );
 }
 
+export function PlanGrid({ block }: SectionProps) {
+  return (
+    <div className={p.planGrid}>
+      {block.cards.map((card) => (
+        <article key={card.title} className={p.planCard} data-featured={card.title === "Growth" || undefined}>
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+          <ul>
+            {card.items.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}
+          </ul>
+          <TextLinks links={card.links} />
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function Plans({ block }: SectionProps) {
   return (
     <section className={p.plans} id="pricing-plans" aria-labelledby="pricing-title" data-reveal>
@@ -238,18 +259,7 @@ function Plans({ block }: SectionProps) {
           <Intro block={block} id="pricing-title" />
           <TextLinks links={block.actions} />
         </div>
-        <div className={p.planGrid}>
-          {block.cards.map((card) => (
-            <article key={card.title} className={p.planCard} data-featured={card.title === "Growth" || undefined}>
-              <h3>{card.title}</h3>
-              <p>{card.text}</p>
-              <ul>
-                {card.items.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}
-              </ul>
-              <TextLinks links={card.links} />
-            </article>
-          ))}
-        </div>
+        <PlanGrid block={block} />
       </div>
     </section>
   );

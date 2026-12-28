@@ -402,7 +402,15 @@
 }
 
 .estimatorCopy {
-  padding-top: clamp(0px, 3vw, 40px);
+  align-self: center;
+}
+
+.lanePhoto {
+  position: relative;
+  overflow: clip;
+  margin-top: 18px;
+  height: clamp(145px, 14vw, 195px);
+  border-radius: 7px;
 }
 
 .estimatorTool form {
@@ -411,7 +419,10 @@
   border-radius: 9px;
 }
 
-.estimatorTool form output {
+.estimator .estimatorTool form output {
+  --fuel-color: #97dfbc;
+  --toll-color: #f2cc83;
+  --other-color: #b2cde7;
   align-self: stretch;
   padding: clamp(13px, 2.1vw, 23px);
   color: #eef9ef;
@@ -428,7 +439,7 @@
   margin-bottom: 10px;
 }
 
-.estimatorTool form output::before {
+.estimator .estimatorTool form output::before {
   opacity: .18;
 }
 
@@ -1096,6 +1107,8 @@ aside.premiumClosing div > a:focus-visible,
 }
 
 @media (max-width: 880px) {
+  .lanePhoto { height: clamp(160px, 40vw, 265px); }
+
   .planning,
   .estimator,
   .driver,

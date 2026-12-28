@@ -5,6 +5,7 @@ import previousHome from "./home.json";
 import previousPages from "./pages.json";
 import { freightPaths } from "./routes";
 import { productScreens, type ProductScreen } from "./product-screens";
+import type { FreightScene } from "./freight-photo";
 
 const [workflows, ...homeSections] = previousHome;
 export const homeBlocks: Block[] = [
@@ -38,6 +39,36 @@ const screensByPage: Partial<Record<string, ProductScreen>> = {
   "customer-portal": "customer",
 };
 
+// Photography belongs to a workflow, never to the page header.
+const workflowScenes: Partial<Record<string, FreightScene>> = {
+  branches: "dispatch", brokers: "delivery", manufacturers: "receiving",
+  suppliers: "receiving", "fleet-owners": "highway", warehouses: "receiving",
+  retailers: "receiving", "service-providers": "driver", transporters: "highway",
+  "third-party-logistics": "receiving", "channel-partners": "dispatch",
+  company: "highway", investors: "receiving", ecosystem: "highway",
+  dispatch: "dispatch", finance: "delivery", proof: "delivery", stores: "receiving",
+  people: "dispatch", insights: "highway", crm: "dispatch", "team-chat": "dispatch",
+  "customer-portal": "delivery", "supplier-portal": "receiving", "driver-app": "driver",
+  "delivery-guide": "delivery", "margin-guide": "highway", pilot: "driver",
+  staffing: "receiving", "custom-software": "dispatch", marketing: "highway",
+  sales: "dispatch", consulting: "dispatch", processes: "receiving", automation: "delivery",
+};
+
+const directoryScenes: Partial<Record<string, FreightScene[]>> = {
+  services: ["receiving", "dispatch", "highway"],
+  marketplace: ["highway", "receiving", "delivery"],
+  partners: ["dispatch", "highway"],
+  platform: ["dispatch", "highway"],
+  roles: ["highway", "dispatch", "driver"],
+  solutions: ["highway", "receiving"],
+  move: ["highway", "delivery"],
+  money: ["delivery", "dispatch"],
+  fleet: ["highway", "driver", "receiving"],
+  connect: ["delivery", "dispatch"],
+  implementation: ["dispatch", "receiving", "delivery"],
+  integrations: ["highway", "driver"],
+};
+
 export function publicPage(slug: string): PageData | undefined {
   const key = slug as keyof typeof previousPages;
   const page = Object.hasOwn(businessPages, slug) ? businessPages[slug] : Object.hasOwn(previousPages, key) ? previousPages[key] : undefined;
@@ -45,6 +76,13 @@ export function publicPage(slug: string): PageData | undefined {
   const related = additions[key];
   const screen = screensByPage[slug];
   const blocks = [...page.blocks, ...(related ?? [])];
+  const scene = workflowScenes[slug];
+  if (scene) blocks[0] = { ...blocks[0], scene };
+  const photos = directoryScenes[slug];
+  if (photos) {
+    const first = blocks[0];
+    blocks[0] = { ...first, cards: first.cards.map((card, i) => ({ ...card, photo: photos[i] })) };
+  }
   if (screen) {
     blocks.splice(1, 0, block(`${productScreens[screen].label} preview`, "", { id: "workspace-screen", productScreen: screen }));
   }
