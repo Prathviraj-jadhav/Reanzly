@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -133,12 +132,7 @@ function Driver({ block }: SectionProps) {
   return (
     <section className={p.driver} id="driver-workflow" aria-labelledby="driver-title" data-reveal>
       <div className={p.driverPhoto}>
-        <Image
-          src="/freight/driver-at-pickup.webp"
-          alt="A freight driver checking his phone beside his truck before pickup."
-          fill
-          sizes="(max-width: 880px) 95vw, 690px"
-        />
+        <FreightPhoto scene="driver" treatment="poster" sizes="(max-width: 880px) 95vw, 690px" />
       </div>
       <div className={p.driverCopy}>
         <Intro block={block} id="driver-title" />
@@ -212,7 +206,7 @@ function Solutions({ block }: SectionProps) {
   return (
     <section className={p.solutions} id="business-solutions" aria-labelledby="solutions-title" data-reveal>
       <div className={p.solutionsCover}>
-        <Image src="/freight/freight-arch.webp" alt="" fill sizes="(max-width: 880px) 92vw, 560px" />
+        <FreightPhoto scene="receiving" sizes="(max-width: 880px) 92vw, 560px" />
         <Intro block={block} id="solutions-title" />
       </div>
       <ul className={p.solutionLinks}>

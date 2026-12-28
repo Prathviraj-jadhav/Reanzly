@@ -68,17 +68,8 @@
   isolation: isolate;
   color: #effff2;
   background:
-    radial-gradient(ellipse at 64% 40%, #29624d8c, transparent 65%),
-    linear-gradient(138deg, #0d4335, #092c27);
-}
-
-.visual::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(#b7efc439 1px, transparent 1px) center / 16px 16px;
-  mask-image: linear-gradient(transparent, black 24%, black 78%, transparent);
+    linear-gradient(transparent 25%, #03332c8a 66%, #012820f2),
+    var(--freight-lights);
 }
 
 .stamp, .foot {

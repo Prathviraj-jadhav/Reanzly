@@ -541,12 +541,7 @@
   min-height: 390px;
   height: 100%;
   isolation: isolate;
-  background: #b9b29e;
-}
-
-.driverPhoto img {
-  object-fit: cover;
-  object-position: 36% center;
+  background: #0b3e30;
 }
 
 .driverPhoto::after {
@@ -608,8 +603,8 @@
 .assistant {
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 87% 14%, #245f4a 0, transparent 60%),
-    #10362a;
+    linear-gradient(100deg, #021d19 3%, #01261bef 30%, transparent 72%),
+    var(--freight-lights);
   color: #e9f5ec;
 }
 
@@ -780,24 +775,20 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   min-height: 280px;
   padding: clamp(20px, 3.3vw, 43px);
   background: #224131;
 }
 
-.solutionsCover img {
-  object-fit: cover;
-  object-position: center 55%;
-  z-index: -2;
-}
+.solutionsCover > [data-scene] { z-index: -2; }
 
 .solutionsCover::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #0a221bcf 14%, #0b291f62 58%, transparent);
+  background: linear-gradient(180deg, #001e19f0, #052d24ba 47%, transparent 76%);
 }
 
 .solutionsCover .intro :is(small, h2) {
@@ -1070,28 +1061,6 @@
   font-size: 12px;
 }
 
-aside.premiumClosing[class] {
-  border-color: #2b5b47;
-  background:
-    linear-gradient(101deg, #13382cec 26%, #13382cbf 57%, #0f3a2866),
-    url(/freight/yard-at-dusk.webp) center 56% / cover no-repeat;
-}
-
-aside.premiumClosing :is(h2, p) {
-  color: #f0faf1;
-}
-
-aside.premiumClosing div > a:first-child {
-  color: #123c2a;
-  border-color: #d2ebd5;
-  background: #e3f1e1;
-}
-
-aside.premiumClosing div > a:first-child:hover {
-  background: #cae8cf;
-}
-
-aside.premiumClosing div > a:focus-visible,
 .assistant a:focus-visible {
   outline-color: #b0dfbc;
 }
@@ -1132,7 +1101,7 @@ aside.premiumClosing div > a:focus-visible,
   }
 
   .solutionsCover {
-    min-height: 215px;
+    min-height: 248px;
   }
 }
 

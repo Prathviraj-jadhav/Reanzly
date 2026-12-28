@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { gsap } from "gsap";
 import { ArrowRight, ArrowUpRight, Check, ChevronsLeftRight, ClipboardList, FileCheck2, ReceiptText, ScanLine, Truck } from "lucide-react";
 import type { Block } from "./content-types";
+import { FreightPhoto } from "./freight-photo";
 import { FreightLink } from "./link";
 import { productScreens } from "./product-screens";
 import p from "./paperwork.module.css";
@@ -12,19 +13,19 @@ import p from "./paperwork.module.css";
 const documents = [
   {
     label: "Booking", name: "Booking slip", stage: 0, icon: ClipboardList,
-    scene: "dispatch-coordinator", screen: "trips", team: "Dispatch", status: "Assigned",
+    scene: "dispatch", screen: "trips", team: "Dispatch", status: "Assigned",
     fields: [["Load", "12 tonnes"], ["Vehicle", "MH 04 AB 2841"], ["Driver", "Ravi Patil"]],
     check: "Confirm the vehicle and driver before pickup.",
   },
   {
     label: "Delivery", name: "Delivery receipt", stage: 2, icon: FileCheck2,
-    scene: "signed-delivery", screen: "documents", team: "Receiving", status: "Signed",
+    scene: "delivery", screen: "documents", team: "Receiving", status: "Signed",
     fields: [["Received", "12 tonnes"], ["Arrival", "1:40 pm"], ["Signature", "Present"]],
     check: "Match the signed quantity to the booked load.",
   },
   {
     label: "Invoice", name: "Freight invoice", stage: 4, icon: ReceiptText,
-    scene: "warehouse-receiving", screen: "billing", team: "Accounts", status: "Prepared",
+    scene: "receiving", screen: "billing", team: "Accounts", status: "Prepared",
     fields: [["Invoice", "INV-1042"], ["Amount", "₹24,000"], ["Terms", "30 days"]],
     check: "Check the agreed rate and payment terms.",
   },
@@ -35,7 +36,7 @@ type Sample = typeof documents[number];
 function Paper({ sample }: { sample: Sample }) {
   return (
     <div className={p.paperSide} aria-hidden="true">
-      <Image src={`/freight/${sample.scene}.webp`} alt="" fill sizes="(max-width: 1250px) 96vw, 1200px" />
+      <FreightPhoto scene={sample.scene} sizes="(max-width: 1250px) 96vw, 1200px" />
       <div className={p.paper}>
         <div className={p.paperMeta}><Truck size={20} /> Freight copy <span>RZ-1042</span></div>
         <div className={p.paperHeading}>{sample.name}</div>

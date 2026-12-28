@@ -1,0 +1,73 @@
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #073b2f;
+  --crop: 50% 50%;
+  --tone: 0deg;
+  --column: 2;
+  --row: 4;
+}
+.photo[data-scene=dispatch] {
+  --crop: 61% 40%;
+  --tone: 29deg;
+  --column: 2;
+  --row: 3;
+}
+.photo[data-scene=highway] { --crop: 57% 53%; --tone: 16deg; --column: 5; --row: 2; }
+.photo[data-scene=receiving] { --crop: 50% 79%; --column: 1; --row: 3; }
+.photo[data-scene=delivery] { --crop: 56% 65%; --column: 4; --row: 1; }
+.photo[data-scene=driver] { --crop: 43% 34%; --column: 4; --row: 3; }
+.photo[data-scene] > img {
+  object-fit: cover;
+  object-position: var(--crop);
+  filter: hue-rotate(var(--tone));
+}
+.grid, .lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  background: linear-gradient(121deg, #093e353d, transparent 42%, #4ff1bb22);
+}
+.lines { color: #e8fff7a1; }
+.photo[data-treatment=quiet] .lines { opacity: .42; }
+.glass {
+  grid-area: 1 / 1;
+  background: #bdfadc29;
+  backdrop-filter: blur(12px);
+}
+.photo[data-scene=driver] .glass,
+.photo[data-scene=receiving] .glass { grid-column: 5; }
+.tile {
+  display: grid;
+  place-items: center;
+  grid-column: var(--column);
+  grid-row: var(--row);
+  background: #98f4cf;
+  color: #004638;
+  font-size: clamp(11px, 3.65cqw, 24px);
+  letter-spacing: -.05em;
+  line-height: 1;
+  font-weight: 500;
+}
+.photo[data-treatment=cover] .grid { mask-image: linear-gradient(#000 71%, transparent 100%); }
+.photo[data-treatment=cover] .tile { grid-column: 5; grid-row: 2; }
+@media (min-width: 731px) and (max-width: 900px) {
+  .photo[data-treatment=cover] .tile { grid-column: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo img { transition: transform .85s ease; }
+  .photo:hover img { transform: scale(1.025); }
+}
+@container (width < 300px) {
+  .tile { font-size: 11px; letter-spacing: -.06em; }
+}

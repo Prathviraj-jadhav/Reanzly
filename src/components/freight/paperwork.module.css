@@ -86,14 +86,13 @@
 }
 .paperSide {
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
-  background: #c3b8a0;
+  background: #06352e;
 }
-.paperSide > img { object-fit: cover; object-position: center 55%; }
 .paperSide::after {
   position: absolute;
   content: "";
   inset: 0;
-  background: linear-gradient(105deg,#28180560,transparent 70%);
+  background: linear-gradient(105deg,#002e2360,transparent 70%);
 }
 .paper, .record {
   position: relative;

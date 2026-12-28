@@ -3,6 +3,14 @@
   --field: #eaf2e8;
   --paper: #f7f8f4;
   --line: #dce5db;
+  --freight-glow: radial-gradient(ellipse 96% 86% at 92% 66%, #fffce9, #baf9df 21%, #56dbaa 42%, #06644f 70%, #011813);
+  --freight-lights:
+    radial-gradient(ellipse 7% 99% at 88% 114%, #effff5 8%, #89f6cd9e 46%, transparent 100%),
+    radial-gradient(ellipse 2.5% 68% at 76% 104%, #adf8d98a, transparent),
+    radial-gradient(ellipse 4% 84% at 55% 120%, #effff5de, transparent),
+    radial-gradient(ellipse 10% 111% at 24% 127%, #d8ffef 10%, #6ff3b956 57%, transparent),
+    radial-gradient(ellipse 5% 89% at 11% 106%, #7eecba99, transparent),
+    linear-gradient(180deg, #011612 5%, #003d32 47%, #028866 75%, #88e8bc);
 }
 
 .site > header {
@@ -130,19 +138,73 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(36px, 6.7vw, 92px) clamp(18px, 5vw, 61px);
-  border-radius: 13px;
-  border: 1px solid #c8ddcf;
-  background:
-    linear-gradient(95deg, #ebf4e9 14%, #eef4e9e6 58%, #edf3e4b8),
-    url(/freight/yard-at-dusk.webp) center 65% / cover no-repeat;
+  padding: clamp(30px, 4vw, 54px) clamp(22px, 4.5vw, 60px);
+  border-radius: 9px;
+  text-align: left;
+  color: #f4fff9;
+  background: #031b18;
+  border: none;
 }
 
+.site .closing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url(/freight/loading-hour.webp) 52% 67% / cover no-repeat;
+  filter: hue-rotate(26deg);
+  mask-image: linear-gradient(90deg, transparent 17%, #000 54%);
+}
+
+.site .closing > img {
+  margin: 0;
+  width: 45px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
 .site .closing h2 {
-  margin-inline: auto;
-  max-width: 17ch;
-  font-size: clamp(36px, 5.1vw, 68px);
+  margin: 22px 0 0;
+  color: inherit;
+  max-width: 47%;
+  font-size: clamp(35px, 4.15vw, 56px);
+  line-height: 1.05;
   letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.site .closing > p {
+  color: #d6ece1;
+  margin: 18px 0 0;
+  max-width: 43%;
+  font-size: clamp(16px, 1.4vw, 18px);
+}
+.site .closing > div {
+  justify-content: flex-start;
+  max-width: 48%;
+}
+.site .closing a[class] {
+  border-radius: 5px;
+  border-color: #b6e2ce85;
+  background: #052e27a1;
+  color: white;
+}
+.site .closing a:first-child {
+  color: #052e27;
+  border-color: #a0f6ce;
+  background: #a0f6ce;
+}
+.site .closing a:hover { background: #e7fff4; color: #04382d; }
+.site .closing a:focus-visible { outline-color: #dffff0; }
+@media (max-width: 800px) {
+  .site .closing {
+    padding-bottom: clamp(190px, 46vw, 335px);
+  }
+  .site .closing::before {
+    top: auto;
+    height: clamp(210px, 49vw, 360px);
+    background-position: 83% bottom;
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+  .site .closing h2, .site .closing > p, .site .closing > div { max-width: 100%; }
 }
 
 .site .footer {

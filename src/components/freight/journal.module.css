@@ -228,10 +228,13 @@
 .ai > div:first-of-type button { border-radius: 5px; }
 .ai > div:first-of-type button[aria-pressed="true"] { background: var(--green); color: white; }
 .ai > div:first-of-type > div:last-child {
-  background: #e9f4e9 url(/freight/figma-haze.webp) center/cover;
+  background: linear-gradient(165deg, #001a16 12%, #032d25db 58%, transparent 92%), var(--freight-lights);
+  color: #effff4;
   border-radius: 6px;
   padding: clamp(18px, 3vw, 36px);
+  padding-bottom: clamp(90px, 10vw, 125px);
 }
+.ai > div:first-of-type > div:last-child :is(small, h3, p) { color: inherit; }
 
 @media (min-width: 981px) {
   .catalog:has(> :nth-child(4):last-child) .entry,

@@ -1,4 +1,6 @@
-import { ArrowRight, Compass, Package, Truck, UserRound } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Compass, ImageIcon, Map, Package, Truck, UserRound } from "lucide-react";
+import { FreightPhoto } from "./freight-photo";
 import { assignment, type Lane, type Plan } from "./tour-dispatch";
 import t from "./tour-workspace.module.css";
 
@@ -34,13 +36,26 @@ function LaneMap({ lane }: { lane: Lane }) {
 
 export function TripSummary({ lane, plan }: { lane: Lane; plan: Plan }) {
   const { plate, driver } = assignment(lane, plan);
+  const [showRoute, setShowRoute] = useState(false);
+  const scene = lane.status === "In transit" ? "highway" : lane.status === "Loading" ? "receiving" : "delivery";
   return (
     <aside className={t.summary} aria-label="Selected trip" aria-live="polite" aria-atomic="true">
       <div className={t.mapHeader}>
-        <span><Compass size={16} />{lane.id}</span>
-        <span>Route sketch · {lane.distance} km</span>
+        <span>
+          <Compass size={16} />{lane.id}
+          <span className={showRoute ? undefined : "sr-only"}>· {lane.distance} km</span>
+        </span>
+        <button type="button" onClick={() => setShowRoute(!showRoute)}>
+          {showRoute ? <><ImageIcon size={15} /> Trip photo</> : <><Map size={15} /> Route sketch</>}
+        </button>
       </div>
-      <LaneMap key={lane.id} lane={lane} />
+      {showRoute ? (
+        <LaneMap key={lane.id} lane={lane} />
+      ) : (
+        <div className={t.cover}>
+          <FreightPhoto scene={scene} treatment="cover" label={`${lane.distance} km`} sizes="(max-width: 900px) 100vw, 490px" />
+        </div>
+      )}
       <div className={t.manifest}>
         <div>{lane.from} <ArrowRight size={20} aria-label="to" /> {lane.to}</div>
         <dl>

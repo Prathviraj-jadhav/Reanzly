@@ -42,7 +42,7 @@ export function TripTour({ cards }: Pick<Block, "cards">) {
               </div>
               {scene ? (
                 <div className={t.photo}>
-                  <FreightPhoto scene={scene} sizes="(max-width: 700px) 94vw, 385px" />
+                  <FreightPhoto scene={scene} treatment="poster" sizes="(max-width: 700px) 94vw, 385px" />
                 </div>
               ) : (
                 <div className={t.finance}>

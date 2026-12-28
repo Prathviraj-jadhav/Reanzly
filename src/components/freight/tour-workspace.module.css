@@ -151,11 +151,44 @@
   mask-image: linear-gradient(transparent, #000 23%, #000 52%, transparent 86%);
 }
 .mapHeader { color: #d0e6d7; justify-content: space-between; font-size: 11px; }
-.mapHeader span:first-child { color: #b2f5ca; }
-.map {
+.mapHeader > span { color: #dcffeb; }
+.workspace .mapHeader button {
+  font: 500 13px/1.2 var(--font-geist-sans), sans-serif;
+  background: #042d24ad;
+  color: white;
+  min-height: 40px;
+  padding: 7px 11px;
+  border-color: #deffec7a;
+  backdrop-filter: blur(10px);
+}
+.workspace .mapHeader button:enabled:hover { background: #0d503e; }
+/* Reserve the same footprint as the map while the photograph fills the summary. */
+.cover { aspect-ratio: 520 / 266; }
+.cover > div {
+  z-index: -1;
+  inset: 0 0 22%;
+  mask-image: linear-gradient(black 64%, transparent);
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #052e27;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#00261fe0, transparent 21%, transparent 51%, #052e27 79%);
+}
+.map, .cover {
   width: calc(100% + 32px);
   margin: 12px -16px;
   align-self: center;
+}
+.map {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 8% 92%, transparent);
 }
@@ -250,7 +283,13 @@
   .summary { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 12px 30px; }
   .mapHeader { grid-column: 1/-1; }
   .manifest dl { padding-top: 12px; margin-top: 10px; }
-  .map { margin-block: 0; }
+  .map, .cover { margin-block: 0; }
+  .cover > div {
+    right: 44%;
+    bottom: 0;
+    mask-image: linear-gradient(to right, black 64%, transparent);
+  }
+  .cover::after { background: linear-gradient(#00261fe0, transparent 32%); }
   .columns, .list button { grid-template-columns: 1.2fr 1fr 110px 16px; }
   .plate, .columns span:nth-child(2) { display: block; }
 }
@@ -260,7 +299,9 @@
   .columns, .list button { grid-template-columns: 1fr 110px 16px; }
   .plate, .columns span:nth-child(2) { display: none; }
   .summary { display: flex; padding: 20px; align-items: stretch; gap: 12px; }
-  .map { max-width: 430px; }
+  .map, .cover { max-width: 430px; }
+  .cover > div { right: 0; bottom: 25%; mask-image: linear-gradient(black 62%, transparent); }
+  .cover::after { background: linear-gradient(#00261fe0, transparent 21%, transparent 48%, #052e27 75%); }
   .manifest dl { margin-top: 13px; gap: 10px; }
   .footer > span { display: none; }
   .eyebrow span::before { content: "Demo · "; }
@@ -295,7 +336,8 @@
 }
 @media (max-width: 370px) {
   .desk, .summary, .footer { padding: 14px 12px; }
-  .map { width: 100%; margin-inline: 0; }
+  .mapHeader span { gap: 4px; letter-spacing: 0; }
+  .map, .cover { width: 100%; margin-inline: 0; }
   .eyebrow { font-size: 10px; gap: 5px; letter-spacing: .025em; }
   .eyebrow span { flex-shrink: 0; }
   .steps button { font-size: 12px; gap: 4px; }

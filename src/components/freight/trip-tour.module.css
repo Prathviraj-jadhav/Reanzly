@@ -119,10 +119,12 @@
   display: grid;
   align-items: center;
   padding: clamp(18px, 2.6vw, 36px);
-  background: #e0ecde url(/freight/figma-haze.webp) center / cover;
+  background: var(--freight-glow);
 }
-.stage:nth-child(5) .finance { background: #f1eddf; }
-.stage:nth-child(6) .finance { background: #103f33; }
+.stage:nth-child(5) .finance { background: var(--freight-lights); }
+.stage:nth-child(6) .finance {
+  background: radial-gradient(ellipse at 6% 112%, #d6fee9 4%, #48cb98 33%, #04594a 60%, #011b18 90%);
+}
 .receipt {
   padding: clamp(16px, 2vw, 26px);
   background: white;

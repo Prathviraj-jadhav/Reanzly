@@ -23,7 +23,6 @@ import { ScreenLens } from "./screen-lens";
 import productStyles from "./product.module.css";
 import d from "./details.module.css";
 import h from "./home.module.css";
-import lower from "./home-lower.module.css";
 import e from "./editorial.module.css";
 import s from "./site.module.css";
 import journal from "./journal.module.css";
@@ -201,7 +200,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
         ) : b.scene ? (
           <div className={journal.spread}>
             <div className={journal.photo}>
-              <FreightPhoto scene={b.scene} sizes="(max-width: 800px) 94vw, (max-width: 1250px) 44vw, 540px" />
+              <FreightPhoto scene={b.scene} treatment="poster" sizes="(max-width: 800px) 94vw, (max-width: 1250px) 44vw, 540px" />
             </div>
             <div className={journal.rows}>{cards}</div>
           </div>
@@ -291,7 +290,7 @@ export function FreightSite({ page }: { page?: PageData }) {
             return Section ? <Section key={b.id || i} block={b} /> : <Content key={b.id || i} block={b} innerPage={Boolean(page)} />;
           })}
           {!page && <HomeTrust />}
-          <aside className={`${s.cta} ${d.closing} ${e.closing}${page ? "" : " " + lower.premiumClosing}`} data-reveal>
+          <aside className={`${s.cta} ${d.closing} ${e.closing}`} data-reveal>
             <Image
               src="/freight/figma-lotus.png"
               width={60}
