@@ -3,6 +3,9 @@ import { ArrowUpRight } from "lucide-react";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
 import { Preview } from "./preview";
+import { FieldExample } from "./field-example";
+import { Directory, ServiceScope, PlanFocus } from "./inner-controls";
+import inner from "./inner-controls.module.css";
 import { WorkflowLibrary } from "./workflow-library";
 import { Paperwork } from "./paperwork";
 import { HomeTrust, PlanGrid, homeDetailSections } from "./home-details";
@@ -16,6 +19,7 @@ import type { Block, LinkItem, PageData } from "./content-types";
 import { enquiry } from "./enquiry";
 import { detailIcon } from "./detail-icons";
 import { ProductFrame } from "./product-frame";
+import { ScreenLens } from "./screen-lens";
 import productStyles from "./product.module.css";
 import d from "./details.module.css";
 import h from "./home.module.css";
@@ -85,7 +89,8 @@ const guideArt: Partial<Record<string, string>> = {
   "/memory-check": "/freight/memory-proof.jpeg",
 };
 
-function Content({ block: b }: { block: Block }) {
+function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) {
+  if (b.example) return <FieldExample kind={b.example} />;
   if (b.id === "handoffs") return <WorkflowLibrary block={b} />;
   if (b.id === "trip-paperwork") return <Paperwork block={b} />;
   if (b.cards[0]?.id === "stage-0") return <TripTour cards={b.cards} />;
@@ -94,7 +99,9 @@ function Content({ block: b }: { block: Block }) {
   const featured = b.id === "business-ecosystem";
   const detailed = featured || directoryBlocks.has(b.id);
   const overview = b.id === "modules" || b.tag === "Who uses Reanzly" || b.tag === "Business workflows";
-  const sectionStyle = [s.block, journal.section, detailed && d.detailSection, b.scene && journal.story,
+  const searchable = innerPage && b.cards.length >= 6 && (directoryBlocks.has(b.id) || b.id === "modules" || b.tag === "Who uses Reanzly" || b.tag === "Public pages" || b.id === "extra-pages");
+  const sequence = innerPage && !b.scene && !detailed && !overview && !b.filterable && b.cards.length > 1 && !b.cards[0].photo;
+  const sectionStyle = [s.block, journal.section, innerPage && inner.section, detailed && d.detailSection, b.scene && journal.story,
     featured && journal.offer, b.productScreen && journal.showcase, b.filterable && journal.notes,
     b.tool === "screens" && journal.walkthrough, b.tool === "ai" && journal.ai,
   ].filter(Boolean).join(" ");
@@ -133,6 +140,7 @@ function Content({ block: b }: { block: Block }) {
           <div className={journal.offerVisual}><FreightPhoto scene="dispatch" sizes="(max-width: 720px) 90vw, 300px" /></div>
         )}
         {b.scene && b.cards.length > 1 && <span className={journal.ordinal} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+        {sequence && !c.tag && <span className={inner.number} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
         {Icon && <span className={d.cardIcon} aria-hidden="true"><Icon size={22} strokeWidth={1.7} /></span>}
         {c.tag && <small>{c.tag}</small>}
         {c.title && <h3>{c.title}</h3>}
@@ -140,7 +148,7 @@ function Content({ block: b }: { block: Block }) {
         {c.image && (
           <Image src={c.image} width={700} height={330} alt="Billing screen" />
         )}
-        {c.items.length > 0 && (
+        {b.scopeLink ? <ServiceScope items={c.items} href={b.scopeLink} /> : c.items.length > 0 && (
           <ul>
             {c.items.map((item) => (
               <li key={item}>{item}</li>
@@ -164,7 +172,9 @@ function Content({ block: b }: { block: Block }) {
       {b.tool && <Tool name={b.tool} />}
       {b.productScreen && (
         <div className={productStyles.detailPreview}>
-          <ProductFrame screen={b.productScreen} />
+          <ScreenLens key={b.productScreen} screen={b.productScreen}>
+            <ProductFrame screen={b.productScreen} />
+          </ScreenLens>
         </div>
       )}
       {board && (
@@ -180,6 +190,14 @@ function Content({ block: b }: { block: Block }) {
           <div className={journal.comparison}><PlanGrid block={b} /></div>
         ) : b.filterable ? (
           <Filter tags={b.cards.map((c) => c.tag)}>{cards}</Filter>
+        ) : searchable ? (
+          <Directory
+            name={b.id || b.tag}
+            gridClass={[s.grid, journal.catalog, detailed && d.directoryGrid].filter(Boolean).join(" ")}
+            searchText={b.cards.map(c => [c.title, c.text, ...c.items, ...c.links.map(link => link.label)].join(" "))}
+          >
+            {cards}
+          </Directory>
         ) : b.scene ? (
           <div className={journal.spread}>
             <div className={journal.photo}>
@@ -197,6 +215,7 @@ function Content({ block: b }: { block: Block }) {
           </div>
         ))}
       {b.table.length > 0 && (
+        <PlanFocus columns={b.id === "compare" ? b.table[0].slice(1) : undefined}>
         <div className={`${s.table} ${journal.table}`}>
           <table aria-label={b.title}>
             <thead>
@@ -217,6 +236,7 @@ function Content({ block: b }: { block: Block }) {
             </tbody>
           </table>
         </div>
+        </PlanFocus>
       )}
       {b.questions.map((q) => (
         <details key={q.question}>
@@ -268,7 +288,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           )}
           {(page?.blocks ?? homeBlocks).map((b, i) => {
             const Section = page ? undefined : homeDetailSections[b.tag];
-            return Section ? <Section key={b.id || i} block={b} /> : <Content key={b.id || i} block={b} />;
+            return Section ? <Section key={b.id || i} block={b} /> : <Content key={b.id || i} block={b} innerPage={Boolean(page)} />;
           })}
           {!page && <HomeTrust />}
           <aside className={`${s.cta} ${d.closing} ${e.closing}${page ? "" : " " + lower.premiumClosing}`} data-reveal>

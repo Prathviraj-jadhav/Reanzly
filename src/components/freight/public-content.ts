@@ -1,5 +1,6 @@
 import { audienceBlock, businessPages, finderBlock, journeyBlock, offerBlock, productBlock } from "./business-content";
 import { block, card, type Block, type PageData } from "./content-types";
+import { exampleByPage, examples } from "./example-data";
 import { enquiry } from "./enquiry";
 import previousHome from "./home.json";
 import previousPages from "./pages.json";
@@ -28,7 +29,7 @@ const additions: Partial<Record<keyof typeof previousPages, Block[]>> = {
     { label: "Explore affiliate partnerships", href: "/affiliates" },
     enquiry("partner", "Channel partner enquiry", "Discuss a channel partnership"),
   ] })],
-  "site-map": [block("Services, marketplace, partners and new software guides", "Browse services, partnerships and software guides.", { cards: Object.entries(businessPages).map(([slug, page]) => card(page.title.replace(/ \| Reanzly$/, ""), page.intro, { label: "View the page", href: freightPaths[slug] })) })],
+  "site-map": [block("Services, marketplace, partners and new software guides", "Browse services, partnerships and software guides.", { id: "extra-pages", cards: Object.entries(businessPages).map(([slug, page]) => card(page.title.replace(/ \| Reanzly$/, ""), page.intro, { label: "View the page", href: freightPaths[slug] })) })],
 };
 
 const screensByPage: Partial<Record<string, ProductScreen>> = {
@@ -87,6 +88,12 @@ export function publicPage(slug: string): PageData | undefined {
   if (screen) {
     blocks.splice(1, 0, block(`${productScreens[screen].label} preview`, "", { id: "workspace-screen", productScreen: screen }));
   }
-  if (slug === "proof") blocks.splice(1, 0, paperwork);
+  if (slug === "proof" || slug === "delivery-guide") blocks.splice(1, 0, paperwork);
+  const example = exampleByPage[slug];
+  if (example) {
+    const { title, intro } = examples[example];
+    const after = blocks[1]?.tag === "Sample record" ? 2 : 1;
+    blocks.splice(after, 0, block(title, intro, { id: "working-example", example }));
+  }
   return { ...page, blocks };
 }

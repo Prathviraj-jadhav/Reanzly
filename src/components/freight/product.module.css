@@ -436,3 +436,44 @@ a.featureTile:nth-child(3) .featureArtwork::after {
   flex: none;
   color: #246d50;
 }
+
+.lens > [role=group] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.lens button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid #d2dfce;
+  background: #fffffb;
+  color: #214a37;
+  font-weight: 550;
+  font-size: 14px;
+  border-radius: 5px;
+}
+.lens button:hover { border-color: var(--green); }
+.lens button[aria-pressed=true] { color: white; background: var(--green); }
+.lens > span {
+  display: block;
+  text-align: center;
+  color: #385742;
+  font-size: 14px;
+  margin: 13px auto 22px;
+}
+.lens .artwork { overflow: hidden; }
+.lens .artwork img { transform-origin: 0 0; transform: var(--lens); }
+@media (max-width: 740px) {
+  .lens .artwork img { transform: var(--lens-mobile); }
+  .lens > [role=group] { display: grid; grid-template-columns: 1fr 1fr; }
+  .lens > span { min-height: 3em; }
+  .lens button { padding-inline: 5px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lens .artwork img { transition: transform .48s cubic-bezier(.25,.8,.24,1); }
+}

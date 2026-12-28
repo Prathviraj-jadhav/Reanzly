@@ -1,3 +1,4 @@
+import type { Example } from "./example-data";
 import type { ProductScreen } from "./product-screens";
 import type { FreightScene } from "./freight-photo";
 
@@ -22,6 +23,8 @@ export type Block = {
   id: string;
   tool: string;
   productScreen?: ProductScreen;
+  example?: Example;
+  scopeLink?: string;
   scene?: FreightScene;
   filterable?: boolean;
   cards: Card[];

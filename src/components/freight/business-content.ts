@@ -97,7 +97,7 @@ function landing(name: string, headline: string, intro: string, tag: string, act
 function servicePage(guide: Guide): PageData {
   return landing(guide.name, guide.headline, guide.problem, "Professional services",
     enquiry(guide.intent, guide.name, guide.action), link("All services", "/services"), [
-      block("What the service covers", guide.audiences, { cards: [card("Services we can scope", "Bring one process you want to improve and show us how the team handles it today.", undefined, guide.scope)] }),
+      block("What the service covers", guide.audiences, { scopeLink: enquiry(guide.intent, guide.name).href, cards: [card("Services we can scope", "Bring one process you want to improve and show us how the team handles it today.", undefined, guide.scope)] }),
       block("How a project starts", "We agree on scope, delivery, responsibilities and costs with you before starting.", { cards: [
         card("Understand the work", "Review the current process, constraints and the people who will use the result."),
         card("Agree on a plan", "Define the scope, who owns each part and how you will review progress."),
