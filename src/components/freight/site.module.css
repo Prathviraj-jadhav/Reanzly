@@ -151,10 +151,6 @@
 .header .mobile {
   display: none;
 }
-.dropdown {
-  position: relative;
-}
-.dropdown > div,
 .search {
   padding: 12px;
   border: 1px solid var(--line);
@@ -162,19 +158,11 @@
   background: white;
   box-shadow: 0 16px 40px #02342818;
 }
-.dropdown > div {
-  position: absolute;
-  top: calc(100% + 14px);
-  left: -12px;
-  width: 225px;
-}
-.dropdown a,
 .search a {
   display: block;
   padding: 8px;
   border-radius: 8px;
 }
-.dropdown a:hover,
 .search a:hover {
   background: #eaf8f2;
 }
@@ -687,11 +675,6 @@
     max-height: 70dvh;
     overflow-y: auto;
     box-shadow: 0 12px 24px #0002;
-  }
-  .dropdown > div {
-    position: static;
-    width: 100%;
-    box-shadow: none;
   }
   .header .brand {
     margin-right: auto;

@@ -1,0 +1,218 @@
+.trigger {
+  position: relative;
+  isolation: isolate;
+}
+
+.trigger::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7px -8px;
+  border-radius: 6px;
+}
+
+.trigger[aria-expanded="true"] {
+  color: var(--green);
+}
+
+.trigger[aria-expanded="true"]::before {
+  background: #edf5ef;
+}
+
+.trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.scrim {
+  display: none;
+}
+
+.panel {
+  border: 1px solid #d9e5dc;
+  background: #fbfdfa;
+  border-radius: 9px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelGrid {
+  display: grid;
+  gap: 25px;
+}
+
+.intro > .introTitle {
+  color: #103d30;
+  font: 400 clamp(26px, 2.9vw, 39px)/1.07 Newsreader, Georgia, serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.intro {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.intro > a,
+.feature > span {
+  font-weight: 600;
+  color: var(--green);
+}
+
+.intro > a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 5px;
+  min-height: 38px;
+}
+
+.linkGroup > p {
+  color: #50665c;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.linkGroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linkGroup a {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  width: fit-content;
+  margin-left: -8px;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.linkGroup a:hover {
+  background: #eaf5ed;
+}
+
+.feature {
+  align-self: start;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #dae7de;
+  border-radius: 7px;
+  background: #eef6ee;
+}
+
+.feature:hover {
+  background: #e5f2e7;
+}
+
+.feature > svg {
+  color: var(--green);
+  align-self: center;
+}
+
+.featureImage {
+  position: relative;
+  grid-column: 1 / -1;
+  overflow: hidden;
+  aspect-ratio: 1.62;
+  border: 1px solid #dbe6dd;
+  border-radius: 4px;
+  background: #dfede2;
+}
+
+.featureImage img {
+  object-fit: cover;
+}
+
+@media (min-width: 1141px) {
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: #082d234a;
+  }
+
+  .panel {
+    position: absolute;
+    inset: calc(100% + 8px) -1px auto;
+    width: auto;
+    max-height: calc(100vh - 112px);
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+    box-shadow: 0 24px 60px #0a312834;
+  }
+
+  .panelGrid {
+    padding: 32px clamp(25px, 3.3vw, 48px) 34px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 0.95fr) minmax(0, 1.35fr);
+    gap: clamp(16px, 2.55vw, 37px);
+  }
+}
+
+@media (max-width: 1140px) {
+  .trigger[aria-expanded] {
+    min-height: 42px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .trigger::before {
+    inset: 0 -7px;
+  }
+
+  .panel {
+    margin-block: 5px 3px;
+  }
+
+  .panelGrid {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+
+  .intro,
+  .feature {
+    display: none;
+  }
+
+  .linkGroup a {
+    min-height: 42px;
+  }
+}
+
+@media (360px <= width <= 1140px) {
+  .panelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trigger svg {
+    transition: transform 180ms ease;
+  }
+
+  .panel:not([hidden]) {
+    animation: panel-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .scrim {
+    animation: scrim-in 200ms ease both;
+  }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
