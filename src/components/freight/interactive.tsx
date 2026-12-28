@@ -26,7 +26,7 @@ const Memory = dynamic(() => import("./tools").then((m) => m.Memory), {
 });
 export function Tool({ name }: { name: string }) {
   if (name === "screens") return <TourWorkspace />;
-  if (name === "ai") return <Questions />;
+  if (name === "ai") return <Questions illustrated />;
   if (name === "contact") return <Contact />;
   if (name === "memory") return <Memory />;
   if (name === "discovery") return <BusinessDiscovery />;

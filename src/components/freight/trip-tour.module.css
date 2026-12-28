@@ -116,16 +116,14 @@
 
 .photo { position: relative; background: #e8efe7; }
 .finance {
+  position: relative;
   display: grid;
   align-items: center;
-  padding: clamp(18px, 2.6vw, 36px);
-  background: var(--freight-glow);
-}
-.stage:nth-child(5) .finance { background: var(--freight-lights); }
-.stage:nth-child(6) .finance {
-  background: radial-gradient(ellipse at 6% 112%, #d6fee9 4%, #48cb98 33%, #04594a 60%, #011b18 90%);
+  padding: clamp(59px, 5.5vw, 78px) clamp(18px, 2.6vw, 36px) clamp(20px, 2vw, 26px);
+  background: #033426;
 }
 .receipt {
+  position: relative;
   padding: clamp(16px, 2vw, 26px);
   background: white;
   border-radius: 5px;
@@ -149,9 +147,9 @@
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .index a { padding: 8px; gap: 7px; font-size: 13px; line-height: 1.3; }
   .stage { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 12px; }
-  .photo { grid-row: 1; height: clamp(160px, 49vw, 250px); }
+  .photo { grid-row: 1; height: clamp(200px, 68vw, 325px); }
   .copy { padding: 21px 18px; }
   .copy small { font-size: 10px; }
   .data { margin-top: 16px; }
-  .finance { padding: 19px; }
+  .finance { padding: 56px 19px 19px; }
 }

@@ -37,10 +37,10 @@ const customerPortal = {
 
 const workflowScenes: Partial<Record<string, FreightScene>> = {
   "/dispatch": "dispatch",
-  "/fleet": "highway",
-  "/proof": "delivery",
-  "/finance": "receiving",
-  "/customer-portal": "driver",
+  "/fleet": "blueprint",
+  "/proof": "scanner",
+  "/finance": "delivery",
+  "/customer-portal": "parcel",
 };
 
 function RollingLabel({ label }: { label: string }) {

@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { usePanelMotion, useShowcaseMotion } from "./motion";
 import { ProductFrame, ProductWindow } from "./product-frame";
+import { FreightBands } from "./freight-bands";
 import { productScreens } from "./product-screens";
 import p from "./product.module.css";
 import s from "./site.module.css";
@@ -40,7 +41,7 @@ export function ReanAiTeaser() {
   );
 }
 
-export function Questions() {
+export function Questions({ illustrated = false }: { illustrated?: boolean }) {
   const [selected, select] = useState(0);
   const answer = useRef<HTMLDivElement>(null);
   usePanelMotion(answer, selected);
@@ -63,6 +64,7 @@ export function Questions() {
         <small>Sample answer</small>
         <h3>{examples[selected][0]}</h3>
         <p>{examples[selected][1]}</p>
+        {illustrated && <FreightBands pattern="wave" />}
       </div>
     </div>
   );

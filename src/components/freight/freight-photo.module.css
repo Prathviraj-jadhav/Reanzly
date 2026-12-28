@@ -1,73 +1,103 @@
 .photo {
   position: absolute;
   inset: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   overflow: clip;
   isolation: isolate;
-  container-type: inline-size;
-  background: #073b2f;
-  --crop: 50% 50%;
-  --tone: 0deg;
-  --column: 2;
-  --row: 4;
+  background: #041e18;
 }
-.photo[data-scene=dispatch] {
-  --crop: 61% 40%;
-  --tone: 29deg;
-  --column: 2;
-  --row: 3;
+
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
 }
-.photo[data-scene=highway] { --crop: 57% 53%; --tone: 16deg; --column: 5; --row: 2; }
-.photo[data-scene=receiving] { --crop: 50% 79%; --column: 1; --row: 3; }
-.photo[data-scene=delivery] { --crop: 56% 65%; --column: 4; --row: 1; }
-.photo[data-scene=driver] { --crop: 43% 34%; --column: 4; --row: 3; }
-.photo[data-scene] > img {
+.photo .frame img {
   object-fit: cover;
-  object-position: var(--crop);
-  filter: hue-rotate(var(--tone));
+  object-position: var(--crop, center);
 }
-.grid, .lines {
+
+.photo[data-scene="highway"] { --crop: 57% 53%; }
+.photo[data-scene="receiving"] { --crop: 50% 79%; }
+.photo[data-scene="delivery"] { --crop: 56% 65%; }
+.photo[data-scene="driver"] { --crop: 51% 46%; }
+.photo[data-scene="office"] { --crop: 79% 45%; }
+.photo[data-scene="scanner"] { --crop: 36% 67%; }
+.photo[data-scene="yard"] { --crop: 41% 51%; }
+.photo[data-scene="yard"][data-treatment="quiet"] .frame {
+  max-height: 89cqw;
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.photo[data-scene="blueprint"] { --crop: 17% 50%; }
+.photo[data-scene="crane"] { --crop: 50% 56%; }
+.photo[data-scene="truck"] { --crop: 63% 50%; background: #020805; }
+
+.photo[data-treatment="poster"] {
+  padding: clamp(5px, 1vw, 9px) clamp(5px, 1vw, 9px) 0;
+  background: #fdfefb;
+  color: #041f17;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(9px, 2.8cqw, 16px) 1.3cqw;
+  font: 500 clamp(17px, 4.6cqw, 26px)/1 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.05em;
+}
+.caption::before {
+  content: "";
+  width: clamp(23px, 6.2cqw, 36px);
+  aspect-ratio: 1.34;
+  background: #033e31;
+  mask: url(/freight/figma-lotus.png) center / contain no-repeat;
+}
+
+.photo[data-scene="blueprint"] .frame::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  background:
+    linear-gradient(#dcffed1c 1px, transparent 1px) center / 100% 12cqw,
+    linear-gradient(90deg, #dcffed1c 1px, transparent 1px) center / 12cqw 100%,
+    linear-gradient(transparent 60%, #73dbae36 85%, #d1ffef61);
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  background: linear-gradient(121deg, #093e353d, transparent 42%, #4ff1bb22);
+.photo[data-scene="truck"] .frame img {
+  object-fit: contain;
+  object-position: center 54%;
 }
-.lines { color: #e8fff7a1; }
-.photo[data-treatment=quiet] .lines { opacity: .42; }
-.glass {
-  grid-area: 1 / 1;
-  background: #bdfadc29;
-  backdrop-filter: blur(12px);
+.distance {
+  position: absolute;
+  inset: 0;
+  color: #cdffdc;
 }
-.photo[data-scene=driver] .glass,
-.photo[data-scene=receiving] .glass { grid-column: 5; }
-.tile {
-  display: grid;
-  place-items: center;
-  grid-column: var(--column);
-  grid-row: var(--row);
-  background: #98f4cf;
-  color: #004638;
-  font-size: clamp(11px, 3.65cqw, 24px);
-  letter-spacing: -.05em;
-  line-height: 1;
+.distance svg { position: absolute; width: 100%; height: 100%; }
+.distance span {
+  position: absolute;
+  top: 26.25%;
+  left: 7%;
+  transform: translateY(-50%);
+  padding: 5px 9px;
+  background: #011911cf;
+  border: 1px solid #dbffec61;
+  border-radius: 3px;
+  color: #edfff3;
+  font-size: clamp(14px, 4cqw, 23px);
+  line-height: 1.1;
   font-weight: 500;
+  letter-spacing: -.04em;
 }
-.photo[data-treatment=cover] .grid { mask-image: linear-gradient(#000 71%, transparent 100%); }
-.photo[data-treatment=cover] .tile { grid-column: 5; grid-row: 2; }
-@media (min-width: 731px) and (max-width: 900px) {
-  .photo[data-treatment=cover] .tile { grid-column: 1; }
+.photo[data-scene="truck"] .distance span {
+  padding: 0;
+  border: none;
+  background: none;
+  text-shadow: 0 1px 5px #000;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .photo img { transition: transform .85s ease; }
-  .photo:hover img { transform: scale(1.025); }
-}
-@container (width < 300px) {
-  .tile { font-size: 11px; letter-spacing: -.06em; }
+  .photo:not([data-treatment="cover"]) img { transition: transform .85s ease; }
+  .photo:not([data-treatment="cover"]):hover img { transform: scale(1.025); }
 }

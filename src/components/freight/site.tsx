@@ -77,10 +77,10 @@ function Hero() {
 const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
 
 const guidePhotos: Partial<Record<string, FreightScene>> = {
-  "/delivery-guide": "delivery",
+  "/delivery-guide": "scanner",
   "/pilot": "driver",
   "/implementation": "receiving",
-  "/freight-calculator": "highway",
+  "/freight-calculator": "blueprint",
   "/calculator": "dispatch",
 };
 const guideArt: Partial<Record<string, string>> = {
@@ -128,7 +128,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
     const illustration = b.filterable && guideArt[c.links[0]?.href];
     return (
       <article key={c.id || c.title + i} id={c.id} className={`${s.card} ${journal.entry} ${detailed ? d.detailCard : ""}`} data-motion-item={detailed || undefined}>
-        {photo && <div className={journal.thumbnail}><FreightPhoto scene={photo} sizes="(max-width: 720px) 94vw, (max-width: 1200px) 47vw, 590px" /></div>}
+        {photo && <div className={journal.thumbnail}><FreightPhoto scene={photo} sizes="(max-width: 980px) 94vw, (max-width: 1200px) 47vw, 590px" /></div>}
         {illustration && <div className={journal.thumbnail}><Image src={illustration} fill sizes="(max-width: 720px) 94vw, 390px" alt="" /></div>}
         {featured && i === 0 && (
           <div className={journal.offerVisual}>
@@ -200,7 +200,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
         ) : b.scene ? (
           <div className={journal.spread}>
             <div className={journal.photo}>
-              <FreightPhoto scene={b.scene} treatment="poster" sizes="(max-width: 800px) 94vw, (max-width: 1250px) 44vw, 540px" />
+              <FreightPhoto scene={b.scene} eager treatment="poster" sizes="(max-width: 800px) 94vw, (max-width: 1250px) 44vw, 540px" />
             </div>
             <div className={journal.rows}>{cards}</div>
           </div>

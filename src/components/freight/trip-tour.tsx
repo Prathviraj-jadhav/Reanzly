@@ -1,12 +1,14 @@
 import { Calculator, CircleCheckBig, ClipboardList, FileSignature, MapPin, ReceiptText } from "lucide-react";
 import type { Block } from "./content-types";
+import { FreightBands } from "./freight-bands";
 import { FreightPhoto } from "./freight-photo";
 import { TourIndex } from "./tour-index";
 import t from "./trip-tour.module.css";
 
+const patterns = ["slats", "arch", "steps"] as const;
 const visuals = [
   { icon: ClipboardList, scene: "dispatch" },
-  { icon: MapPin, scene: "highway" },
+  { icon: MapPin, scene: "yard" },
   { icon: FileSignature, scene: "delivery" },
   { icon: Calculator, scene: null },
   { icon: ReceiptText, scene: null },
@@ -42,10 +44,11 @@ export function TripTour({ cards }: Pick<Block, "cards">) {
               </div>
               {scene ? (
                 <div className={t.photo}>
-                  <FreightPhoto scene={scene} treatment="poster" sizes="(max-width: 700px) 94vw, 385px" />
+                  <FreightPhoto scene={scene} eager={index === 0} treatment="poster" label={index === 1 ? "Transit" : undefined} sizes="(max-width: 700px) 94vw, 385px" />
                 </div>
               ) : (
                 <div className={t.finance}>
+                  <FreightBands pattern={patterns[index - 3] ?? "slats"} />
                   <div className={t.receipt}>
                     <div className={t.mark} aria-hidden="true">
                       <Icon size={23} strokeWidth={1.6} />

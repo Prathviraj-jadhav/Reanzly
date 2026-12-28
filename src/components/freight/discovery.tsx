@@ -33,16 +33,16 @@ import d from "./details.module.css";
 const groupIcons = [Building2, UsersRound, SlidersHorizontal, Network];
 const stageIcons = [ClipboardList, FileText, ClipboardCheck, Truck, Package, Route, PackageCheck, FileCheck2, ReceiptText, CreditCard, Handshake];
 const stageScenes: Record<(typeof shipmentStages)[number]["title"], FreightScene> = {
-  Requirement: "receiving",
-  Quotation: "dispatch",
-  Booking: "dispatch",
+  Requirement: "yard",
+  Quotation: "office",
+  Booking: "parcel",
   Assignment: "driver",
-  Pickup: "receiving",
+  Pickup: "scanner",
   Transit: "highway",
-  Delivery: "delivery",
+  Delivery: "receiving",
   "Proof of delivery": "delivery",
   Invoice: "dispatch",
-  Payment: "delivery",
+  Payment: "office",
   Settlement: "driver",
 };
 

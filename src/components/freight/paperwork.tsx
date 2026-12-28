@@ -13,19 +13,19 @@ import p from "./paperwork.module.css";
 const documents = [
   {
     label: "Booking", name: "Booking slip", stage: 0, icon: ClipboardList,
-    scene: "dispatch", screen: "trips", team: "Dispatch", status: "Assigned",
+    scene: "parcel", screen: "trips", team: "Dispatch", status: "Assigned",
     fields: [["Load", "12 tonnes"], ["Vehicle", "MH 04 AB 2841"], ["Driver", "Ravi Patil"]],
     check: "Confirm the vehicle and driver before pickup.",
   },
   {
     label: "Delivery", name: "Delivery receipt", stage: 2, icon: FileCheck2,
-    scene: "delivery", screen: "documents", team: "Receiving", status: "Signed",
+    scene: "scanner", screen: "documents", team: "Receiving", status: "Signed",
     fields: [["Received", "12 tonnes"], ["Arrival", "1:40 pm"], ["Signature", "Present"]],
     check: "Match the signed quantity to the booked load.",
   },
   {
     label: "Invoice", name: "Freight invoice", stage: 4, icon: ReceiptText,
-    scene: "receiving", screen: "billing", team: "Accounts", status: "Prepared",
+    scene: "office", screen: "billing", team: "Accounts", status: "Prepared",
     fields: [["Invoice", "INV-1042"], ["Amount", "₹24,000"], ["Terms", "30 days"]],
     check: "Check the agreed rate and payment terms.",
   },

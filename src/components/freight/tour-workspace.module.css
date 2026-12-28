@@ -174,14 +174,14 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #052e27;
+  background: #031410;
 }
 .cover::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(#00261fe0, transparent 21%, transparent 51%, #052e27 79%);
+  background: linear-gradient(#000e0acc, transparent 21%, transparent 54%, #031410 79%);
 }
 .map, .cover {
   width: calc(100% + 32px);
@@ -301,7 +301,7 @@
   .summary { display: flex; padding: 20px; align-items: stretch; gap: 12px; }
   .map, .cover { max-width: 430px; }
   .cover > div { right: 0; bottom: 25%; mask-image: linear-gradient(black 62%, transparent); }
-  .cover::after { background: linear-gradient(#00261fe0, transparent 21%, transparent 48%, #052e27 75%); }
+  .cover::after { background: linear-gradient(#000e0ae0, transparent 21%, transparent 49%, #031410 75%); }
   .manifest dl { margin-top: 13px; gap: 10px; }
   .footer > span { display: none; }
   .eyebrow span::before { content: "Demo · "; }

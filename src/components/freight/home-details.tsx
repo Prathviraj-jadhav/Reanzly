@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { Block, LinkItem } from "./content-types";
 import { detailIcon } from "./detail-icons";
+import { FreightBands } from "./freight-bands";
 import { FreightPhoto } from "./freight-photo";
 import { PlanningBoard, RoleWorkspace } from "./home-examples";
 import { Tool } from "./interactive";
@@ -107,7 +108,7 @@ function Estimator({ block }: SectionProps) {
         <Intro block={block} id="estimator-title" />
         <TextLinks links={block.actions} />
         <div className={p.lanePhoto}>
-          <FreightPhoto scene="highway" sizes="(max-width: 880px) 94vw, 395px" />
+          <FreightPhoto scene="blueprint" sizes="(max-width: 880px) 94vw, 395px" />
         </div>
       </div>
       <div className={p.estimatorTool}><Tool name={block.tool} /></div>
@@ -132,7 +133,7 @@ function Driver({ block }: SectionProps) {
   return (
     <section className={p.driver} id="driver-workflow" aria-labelledby="driver-title" data-reveal>
       <div className={p.driverPhoto}>
-        <FreightPhoto scene="driver" treatment="poster" sizes="(max-width: 880px) 95vw, 690px" />
+        <FreightPhoto scene="driver" sizes="(max-width: 880px) 95vw, 690px" />
       </div>
       <div className={p.driverCopy}>
         <Intro block={block} id="driver-title" />
@@ -159,6 +160,7 @@ function Driver({ block }: SectionProps) {
 function Assistant({ block }: SectionProps) {
   return (
     <section className={p.assistant} id="rean-workspace" aria-labelledby="rean-workspace-title" data-reveal>
+      <FreightBands pattern="steps" />
       <div className={p.shell + " " + p.assistantShell}>
         <div>
           <Intro block={block} id="rean-workspace-title" />
@@ -206,7 +208,7 @@ function Solutions({ block }: SectionProps) {
   return (
     <section className={p.solutions} id="business-solutions" aria-labelledby="solutions-title" data-reveal>
       <div className={p.solutionsCover}>
-        <FreightPhoto scene="receiving" sizes="(max-width: 880px) 92vw, 560px" />
+        <FreightPhoto scene="office" sizes="(max-width: 880px) 92vw, 560px" />
         <Intro block={block} id="solutions-title" />
       </div>
       <ul className={p.solutionLinks}>

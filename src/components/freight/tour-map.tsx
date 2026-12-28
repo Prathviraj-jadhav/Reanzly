@@ -37,7 +37,7 @@ function LaneMap({ lane }: { lane: Lane }) {
 export function TripSummary({ lane, plan }: { lane: Lane; plan: Plan }) {
   const { plate, driver } = assignment(lane, plan);
   const [showRoute, setShowRoute] = useState(false);
-  const scene = lane.status === "In transit" ? "highway" : lane.status === "Loading" ? "receiving" : "delivery";
+  const scene = lane.status === "In transit" ? "truck" : lane.status === "Loading" ? "parcel" : "delivery";
   return (
     <aside className={t.summary} aria-label="Selected trip" aria-live="polite" aria-atomic="true">
       <div className={t.mapHeader}>

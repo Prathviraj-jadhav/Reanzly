@@ -1,0 +1,33 @@
+.bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: clip;
+  pointer-events: none;
+  background: #001510;
+  --jade: linear-gradient(#f1fff6, #70ebbc 26%, #009d6d 51%, #004433 79%, #001711);
+}
+.bands span { flex: 1; }
+.bands[data-pattern="steps"] span {
+  background: linear-gradient(#001710 1%, #045441 32%, #00aa78 50%, #a5fddd 74%, #00251d 74%, #03694e);
+  background-size: 100% 208%;
+  background-position: center calc(var(--level) * 10%);
+}
+.bands[data-pattern="arch"] span {
+  position: absolute;
+  inset: calc(var(--level) * 4%) calc(var(--level) * 9%) 0;
+  background: linear-gradient(#ecfff6, #0cc189 7%, #00553a 17%, #001a12 70%);
+}
+.bands[data-pattern="slats"] span {
+  background: var(--jade);
+  background-size: 100% 160%;
+  background-position: center calc(100% - var(--level) * 25%);
+}
+.bands[data-pattern="wave"] {
+  align-items: center;
+  background: transparent;
+}
+.bands[data-pattern="wave"] span {
+  height: calc(var(--level) * 10%);
+  background: linear-gradient(#dcfff1, #038c63 31%, #002d22 50%, #08a177 72%, #dcfff1);
+}
