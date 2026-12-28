@@ -1,16 +1,10 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ShieldCheck,
-  Database,
-  LockKeyhole,
-  Layers,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
 import { Preview } from "./preview";
 import { WorkflowLibrary } from "./workflow-library";
+import { HomeTrust, homeDetailSections } from "./home-details";
 import { Motion } from "./motion";
 import { Tool, Filter } from "./interactive";
 import groups from "./navigation.json";
@@ -22,6 +16,7 @@ import { ProductFrame } from "./product-frame";
 import productStyles from "./product.module.css";
 import d from "./details.module.css";
 import h from "./home.module.css";
+import lower from "./home-lower.module.css";
 import e from "./editorial.module.css";
 import s from "./site.module.css";
 const demo = enquiry("walkthrough", "Product walkthrough", "Request a demo");
@@ -72,64 +67,6 @@ function Hero() {
   );
 }
 
-function Trust() {
-  return (
-    <section className={`${s.trust} ${h.trust}`} data-reveal>
-        <small>Bring your trip updates into one place</small>
-        <div>
-          {[
-            "Phone calls",
-            "WhatsApp groups",
-            "Tally exports",
-            "Spreadsheets",
-            "Unchecked freight bills",
-          ].map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-        <h2>
-          <ArrowRight aria-hidden="true" /> Share the right information with each team
-        </h2>
-        <div className={s.grid + " " + h.grid}>
-          {(
-            [
-              [
-                ShieldCheck,
-                "Privacy requirements",
-                "Ask about privacy and data handling",
-                "/contact?topic=Privacy%20and%20compliance",
-              ],
-              [
-                Database,
-                "Indian data residency",
-                "Confirm hosting and backup locations",
-                "/contact?topic=Indian%20data%20residency",
-              ],
-              [
-                LockKeyhole,
-                "Company and branch access",
-                "Review who can see which records",
-                "/security",
-              ],
-              [
-                Layers,
-                "Audit trail",
-                "See how changes are recorded",
-                "/security",
-              ],
-            ] as const
-          ).map(([Icon, title, copy, url]) => (
-            <FreightLink key={title} className={s.card + " " + h.card} href={url} data-motion-item>
-              <Icon />
-              <strong>{title}</strong>
-              <p>{copy}</p>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </FreightLink>
-          ))}
-        </div>
-    </section>
-  );
-}
 const directoryBlocks = new Set(["business-types", "product-areas", "services-directory", "marketplace-categories", "partner-paths"]);
 
 function Content({ block: b }: { block: Block }) {
@@ -292,11 +229,12 @@ export function FreightSite({ page }: { page?: PageData }) {
           ) : (
             <Hero />
           )}
-          {(page?.blocks ?? homeBlocks).map((b, i) => (
-            <Content key={b.id || i} block={b} />
-          ))}
-          {!page && <Trust />}
-          <aside className={`${s.cta} ${d.closing} ${e.closing}`} data-reveal>
+          {(page?.blocks ?? homeBlocks).map((b, i) => {
+            const Section = page ? undefined : homeDetailSections[b.tag];
+            return Section ? <Section key={b.id || i} block={b} /> : <Content key={b.id || i} block={b} />;
+          })}
+          {!page && <HomeTrust />}
+          <aside className={`${s.cta} ${d.closing} ${e.closing}${page ? "" : " " + lower.premiumClosing}`} data-reveal>
             <Image
               src="/freight/figma-lotus.png"
               width={60}
