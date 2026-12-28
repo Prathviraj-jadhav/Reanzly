@@ -8,8 +8,9 @@ import { productScreens, type ProductScreen } from "./product-screens";
 import type { FreightScene } from "./freight-photo";
 
 const [workflows, ...homeSections] = previousHome;
+const paperwork = block("From paperwork to trip record", "Drag the line to compare a sample document with the details your team checks in Reanzly.", { id: "trip-paperwork" });
 export const homeBlocks: Block[] = [
-  workflows, journeyBlock, finderBlock, offerBlock,
+  workflows, paperwork, journeyBlock, finderBlock, offerBlock,
   ...homeSections.filter((section) => section.tag !== "Trip lifecycle"),
 ];
 
@@ -86,5 +87,6 @@ export function publicPage(slug: string): PageData | undefined {
   if (screen) {
     blocks.splice(1, 0, block(`${productScreens[screen].label} preview`, "", { id: "workspace-screen", productScreen: screen }));
   }
+  if (slug === "proof") blocks.splice(1, 0, paperwork);
   return { ...page, blocks };
 }

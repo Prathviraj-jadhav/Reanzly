@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, FileCheck2, Grid2X2, Truck, UsersRound } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Block } from "./content-types";
+import { FreightPhoto, type FreightScene } from "./freight-photo";
 import { FreightLink } from "./link";
 import { usePanelMotion } from "./motion";
 import { ReanAiTeaser } from "./preview";
@@ -34,6 +35,23 @@ const customerPortal = {
   image: productScreens.customer.src,
 };
 
+const workflowScenes: Partial<Record<string, FreightScene>> = {
+  "/dispatch": "dispatch",
+  "/fleet": "highway",
+  "/proof": "delivery",
+  "/finance": "receiving",
+  "/customer-portal": "driver",
+};
+
+function RollingLabel({ label }: { label: string }) {
+  return (
+    <span className={styles.roll}>
+      <span>{label}</span>
+      <span aria-hidden="true">{label}</span>
+    </span>
+  );
+}
+
 export function WorkflowLibrary({ block }: { block: Block }) {
   const [filter, select] = useState<Filter>("transport");
   const panel = useRef<HTMLDivElement>(null);
@@ -50,7 +68,7 @@ export function WorkflowLibrary({ block }: { block: Block }) {
             <p>{block.intro}</p>
           </div>
           <a href="#find-your-fit" className={styles.recommendation}>
-            Find the right workflow <ArrowRight size={17} aria-hidden="true" />
+            <RollingLabel label="Find the right workflow" /> <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
         <div className={styles.filters} role="group" aria-label="Filter workflows">
@@ -65,9 +83,15 @@ export function WorkflowLibrary({ block }: { block: Block }) {
           {cards.map(({ title, text, href, image }) => {
             if (!href || !image) return null;
             const rean = href === "/?preview=rean#product-preview";
+            const scene = workflowScenes[href];
             return (
               <FreightLink key={href} href={href} className={styles.card} data-category={filterByRoute[href]}>
                 <div className={styles.cardArt}>
+                  {scene && (
+                    <div className={styles.backdrop} aria-hidden="true">
+                      <FreightPhoto scene={scene} sizes="(max-width: 599px) 94vw, (max-width: 1250px) 48vw, 590px" />
+                    </div>
+                  )}
                   {rean ? <ReanAiTeaser /> : (
                     <div className={styles.productShot}>
                       <Image
@@ -84,14 +108,16 @@ export function WorkflowLibrary({ block }: { block: Block }) {
                     <h3>{title}</h3>
                     <p>{text}</p>
                   </div>
-                  <span><ArrowUpRight size={18} aria-hidden="true" /></span>
+                  <span className={styles.open} aria-hidden="true">
+                    <span>Explore</span><ArrowUpRight size={18} />
+                  </span>
                 </div>
               </FreightLink>
             );
           })}
         </div>
         <FreightLink href="/feature-directory" className={styles.allModules}>
-          View all software modules <ArrowRight size={17} aria-hidden="true" />
+          <RollingLabel label="View all software modules" /> <ArrowRight size={17} aria-hidden="true" />
         </FreightLink>
       </div>
     </section>

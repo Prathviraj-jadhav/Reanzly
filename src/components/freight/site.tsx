@@ -4,6 +4,7 @@ import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
 import { Preview } from "./preview";
 import { WorkflowLibrary } from "./workflow-library";
+import { Paperwork } from "./paperwork";
 import { HomeTrust, PlanGrid, homeDetailSections } from "./home-details";
 import { FreightPhoto, type FreightScene } from "./freight-photo";
 import { TripTour } from "./trip-tour";
@@ -86,6 +87,7 @@ const guideArt: Partial<Record<string, string>> = {
 
 function Content({ block: b }: { block: Block }) {
   if (b.id === "handoffs") return <WorkflowLibrary block={b} />;
+  if (b.id === "trip-paperwork") return <Paperwork block={b} />;
   if (b.cards[0]?.id === "stage-0") return <TripTour cards={b.cards} />;
 
   const board = b.tag === "Planning" || b.tag === "Operations";

@@ -57,9 +57,16 @@
   margin-top: 19px;
 }
 
-.recommendation:hover,
-.allModules:hover {
-  text-decoration: underline;
+.roll {
+  display: block;
+  overflow: clip;
+  height: 1.5em;
+  line-height: 1.5;
+}
+
+.roll > span {
+  display: block;
+  height: 100%;
 }
 
 .filters {
@@ -125,59 +132,75 @@
 }
 
 .cardArt {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-items: end;
-  aspect-ratio: 2.4;
+  aspect-ratio: 1.75;
   overflow: hidden;
   border-radius: 7px 7px 0 0;
   border-bottom: 1px solid #e1ebe1;
-  padding: 14px 17px 0;
+  padding: 16% 7% 0;
   background:
     radial-gradient(ellipse at 26% 110%, #eff9ec, transparent 75%),
     linear-gradient(118deg, #cfe6dc, #e2ece0);
 }
 
-.card:nth-child(even) .cardArt {
-  background: linear-gradient(145deg, #d9eee2, #edf4e9);
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0 42% 0 0;
 }
 
-.card[data-category="documents"] .cardArt {
-  background: linear-gradient(130deg, #f0edde, #e8f1e3);
+.backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, transparent 44%, #103d30 100%),
+    linear-gradient(180deg, transparent 55%, #0d332b87);
 }
 
 .card[data-category="customers"] .cardArt {
   background: linear-gradient(135deg, #dce9e9, #eaf2e7);
 }
 
+.card .cardArt:has(.backdrop) {
+  background: #103d30;
+  padding: 0;
+}
+
 .productShot {
-  position: relative;
-  height: 100%;
+  position: absolute;
+  inset: 14% -18% 0 43%;
   min-height: 110px;
   overflow: hidden;
   border: 1px solid #a1beaf73;
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
   background: #fcfdfa;
-  box-shadow: 0 10px 24px #153c2c34;
+  box-shadow: 0 0 0 5px #ffffff40, 0 12px 30px #08261738;
 }
 
 .productShot img {
   object-fit: cover;
-  object-position: center top;
+  object-position: left top;
 }
 
-.cardArt > div:not(.productShot) {
+.cardArt > div:not(.productShot, .backdrop) {
   border-radius: 6px 6px 0 0;
   border: 1px solid #a1beaf73;
   border-bottom: 0;
 }
 
 .cardCopy {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 15px;
   padding: clamp(14px, 2.4vw, 24px);
+  padding-right: 65px;
 }
 
 .cardCopy h3 {
@@ -194,21 +217,53 @@
   text-wrap: pretty;
 }
 
-.cardCopy > span {
-  display: grid;
-  flex: 0 0 35px;
-  height: 35px;
-  place-items: center;
+.cardCopy .open {
+  position: absolute;
+  right: clamp(14px, 2vw, 21px);
+  top: clamp(14px, 2.4vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 38px;
+  width: 38px;
   border: 1px solid #d9e8de;
   border-radius: 5px;
   color: #12553d;
   background: #f0f8ef;
 }
 
+.open > span {
+  width: 0;
+  overflow: clip;
+  font-size: 13px;
+  font-weight: 550;
+  opacity: 0;
+}
+
+@media (min-width: 990px) {
+  .results:not([data-all]) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 24px; }
+  .results:not([data-all]) .cardArt { aspect-ratio: auto; height: clamp(295px, 28vw, 365px); }
+  .results:not([data-all]) .cardCopy { padding-right: 127px; }
+  .results:not([data-all]) .card:is(:hover,:focus-visible) .open {
+    width: 97px;
+    background: var(--green);
+    color: white;
+  }
+  .results:not([data-all]) .card:is(:hover,:focus-visible) .open span { opacity: 1; width: 54px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .card { transition: border-color 165ms ease, box-shadow 165ms ease; }
-  .cardCopy svg { transition: transform 165ms ease; }
-  .card:hover .cardCopy svg { transform: translate(2px, -2px); }
+  .cardCopy svg, .recommendation svg, .allModules svg { transition: transform 280ms ease; }
+  .card:is(:hover,:focus-visible) .cardCopy svg { transform: rotate(45deg); }
+  .open, .open > span { transition: width .32s ease, background-color .25s ease, opacity .25s ease; }
+  .roll > span { transition: transform .4s cubic-bezier(.25,.1,.25,1); }
+  a:is(:hover,:focus-visible) .roll > span { transform: translateY(-100%); }
+  :is(.recommendation,.allModules):is(:hover,:focus-visible) svg { transform: rotate(-45deg); }
+  .productShot, .backdrop { transition: transform .55s cubic-bezier(.2,.75,.3,1); }
+  .card:is(:hover,:focus-visible) .productShot { transform: translateX(-10%) scale(1.05); transform-origin: bottom; }
+  .card:is(:hover,:focus-visible) .backdrop { transform: scale(1.04); }
 }
 
 @media (min-width: 990px) {
@@ -245,7 +300,5 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .cardArt {
-    aspect-ratio: 2.15;
-  }
+  .cardArt { aspect-ratio: 1.65; }
 }
