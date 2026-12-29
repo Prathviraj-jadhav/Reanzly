@@ -8,11 +8,11 @@ const scenes = {
   dispatch: ["operations-desk", "A dispatcher in profile, wearing a headset at a monitor.", "Dispatch"],
   driver: ["driver-briefing", "A driver talking to the dispatch team at the cab window.", "Driver"],
   office: ["dispatch-office", "Two colleagues reviewing a shipment in the warehouse office.", "Operations"],
-  yard: ["yard-handoff", "Two workers beside a green Reanzly trailer at the depot.", "Freight"],
+  yard: ["yard-handoff", "Two workers beside a blue Reanzly trailer at the depot.", "Freight"],
   scanner: ["scan-proof", "A gloved hand scanning the barcode on a parcel.", "Receiving"],
   parcel: ["parcel-seal", "A carton being sealed with Reanzly packing tape.", "Packing"],
-  crane: ["container-lift", "A green freight container with the Reanzly lotus being lifted.", "Cargo"],
-  truck: ["freight-studio", "A green container truck lit against a dark background.", "Fleet"],
+  crane: ["container-lift", "A blue freight container with the Reanzly lotus being lifted.", "Cargo"],
+  truck: ["freight-studio", "A blue container truck lit against a dark background.", "Fleet"],
   blueprint: ["freight-cad", "A wireframe drawing of a freight truck.", "Planning"],
 } as const;
 

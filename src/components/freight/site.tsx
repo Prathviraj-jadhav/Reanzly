@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { BlueTones } from "./blue-tones";
 import { Header, Brand } from "./navigation";
 import { FreightLink } from "./link";
 import { Preview } from "./preview";
@@ -268,6 +269,7 @@ export function FreightSite({ page }: { page?: PageData }) {
       <a className={s.skip} href="#content">
         Skip to content
       </a>
+      <BlueTones />
       <Header />
       <Motion>
         <main id="content" data-home={page ? undefined : true}>
@@ -292,7 +294,7 @@ export function FreightSite({ page }: { page?: PageData }) {
           {!page && <HomeTrust />}
           <aside className={`${s.cta} ${d.closing} ${e.closing}`} data-reveal>
             <Image
-              src="/freight/figma-lotus.png"
+              src="/freight/lotus-blue.svg"
               width={60}
               height={44}
               alt=""

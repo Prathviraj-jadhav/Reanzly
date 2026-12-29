@@ -1,31 +1,47 @@
 main .hero {
-  --hero-texture: url(/freight/figma-haze.webp);
   padding: clamp(38px, 4.3vw, 62px) 24px clamp(52px, 6vw, 84px);
-  background-color: #f8faf7;
-  background-image:
-    radial-gradient(ellipse at 50% 26%, #f8faf7 15%, #f8faf7d9 49%, transparent 75%),
-    linear-gradient(180deg, #f9f9f9, #f9f9f94d 17%, #eff6ef33 68%, #f1f6f0 96%),
-    var(--hero-texture);
-  background-position: center, center, center bottom;
-  background-size: 100% 100%, 100% 100%, cover;
+  background:
+    radial-gradient(ellipse 44% 50% at 50% 21%, #031327 13%, #021022a8 54%, transparent),
+    radial-gradient(ellipse 94% 26% at 52% 66%, #e5f8ff 12%, #92cdfd 38%, #266ed8 65%, transparent),
+    linear-gradient(180deg, var(--paper), #041329 20%, #09295d 39%, #276dd5 55%, #9ad5ff 66%, #2162b1 77%, #051a37 93%, var(--paper));
 }
 
 main .hero .haze {
-  background: var(--hero-texture) center bottom / cover no-repeat;
-  mask-image: linear-gradient(to top, black, transparent 80%);
+  background: radial-gradient(ellipse at 50% 75%, #a4dfff, transparent 58%);
   transform: none;
 }
 
+main .hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: url(/freight/starlight.svg) center top / 390px 390px;
+  mask-image: linear-gradient(transparent, black 24%, black 66%, transparent);
+  pointer-events: none;
+}
+
 main .hero .pill {
-  color: #315448;
-  border-color: #d6e3da;
+  color: var(--copy);
+  border-color: var(--line);
   border-radius: 6px;
-  background: #f5faf5;
+  background: var(--panel);
 }
 
 main .hero h1 {
   margin-top: clamp(19px, 2.1vw, 28px);
-  color: #063225;
+  color: var(--ink);
+}
+
+@supports (background-clip: text) {
+  main .hero h1 {
+    background: linear-gradient(175deg, #fff 32%, #bedffd 90%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  main .hero h1 { color: CanvasText; }
 }
 
 main .hero > p {
@@ -40,7 +56,7 @@ main .hero > div[data-enter] {
 
 main .hero .trial {
   margin-top: 13px;
-  color: #495d51;
+  color: var(--ice);
   text-underline-offset: 3px;
 }
 
@@ -52,8 +68,8 @@ main .hero .trial {
 
 main .trust {
   padding: clamp(42px, 5.3vw, 74px) 0;
-  border-top: 1px solid #e0eae1;
-  background: linear-gradient(180deg, #f1f6f0, #f9fbf8);
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel), var(--surface));
 }
 
 main .trust > div:first-of-type {
@@ -64,16 +80,16 @@ main .trust > div:first-of-type {
 
 main .trust > div:first-of-type span {
   padding: 5px 10px;
-  border: 1px solid #dbe6dc;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #f9fcf9;
-  color: #4b6256;
+  background: var(--surface);
+  color: var(--muted);
   font-size: 13px;
 }
 
 main .trust h2 {
   gap: 9px;
-  color: #073f31;
+  color: var(--ink);
   font-family: Newsreader, Georgia, serif;
   font-size: clamp(28px, 4vw, 45px);
   font-weight: 400;
@@ -94,16 +110,16 @@ main .trust .card {
   gap: 7px;
   padding: 20px;
   border-radius: 9px;
-  border-color: #dce8df;
+  border-color: var(--line);
 }
 
 main .trust .card :is(svg, strong) {
-  color: #073f31;
+  color: var(--ink);
 }
 
 main .trust .card:nth-child(n) svg {
-  background: #e8f3ea;
-  color: #14604b;
+  background: var(--raised);
+  color: var(--accent);
 }
 
 main .trust .card > svg:last-child {
@@ -121,7 +137,6 @@ main .trust .card p {
 
 @media (max-width: 720px) {
   main .hero {
-    --hero-texture: url(/freight/figma-haze-mobile.webp);
     padding: 28px 16px 44px;
   }
 

@@ -6,7 +6,7 @@ import x from "./examples.module.css";
 
 const rate = 24000;
 const initial = [9600, 1800, 6200];
-const colors = ["#9af1bf", "#f3d39e", "#91bcd7"];
+const colors = ["var(--fuel-color)", "var(--toll-color)", "var(--other-color)"];
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const rupees = (value: number) => money.format(value);
 
@@ -23,9 +23,9 @@ export function Contribution() {
         <div className={x.stamp}><span>Freight · {rupees(rate)}</span> Mumbai to Pune</div>
         <div className={x.chart}>
           <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
-            <circle cx="120" cy="120" r="117" stroke="#a5ccb5" opacity=".5" strokeDasharray="1 6" />
+            <circle cx="120" cy="120" r="117" stroke="#9dd6ff" opacity=".5" strokeDasharray="1 6" />
             {segments.map((value, i) => (
-              <circle key={i} cx="120" cy="120" r="102" pathLength="100" stroke={colors[i] ?? "#438675"}
+              <circle key={i} cx="120" cy="120" r="102" pathLength="100" stroke={colors[i] ?? "#267bd6"}
                 strokeWidth="18" transform="rotate(-90 120 120)"
                 strokeDasharray={Math.max(0, value * scale - .42) + " 100"}
                 strokeDashoffset={-segments.slice(0, i).reduce((a,b) => a + b, 0) * scale} />
@@ -69,13 +69,13 @@ function Pallets({ count, side }: { count: number; side: "dock" | "truck" }) {
         const filled = i < count;
         return (
           <g key={i} transform={`translate(${114 + (column - row) * 29} ${33 + (column + row) * 16})`}>
-            <path d="M0 0 26 14 0 28 -26 14Z" stroke="#aed1bd" strokeDasharray="3 3" opacity=".5" fill="#183e35" />
+            <path d="M0 0 26 14 0 28 -26 14Z" stroke="#9dd6ff" strokeDasharray="3 3" opacity=".5" fill="#082447" />
             {filled && <g className={x.parcel}>
-              <path d="M-26 -15 0 -29 26 -15 0 -1Z" fill={side === "dock" ? "#ffe2ad" : "#aff5c6"} />
-              <path d="M-26 -15 0 -1V28L-26 14Z" fill={side === "dock" ? "#deb475" : "#70d5a0"} />
-              <path d="M26 -15 0 -1V28L26 14Z" fill={side === "dock" ? "#a47948" : "#38916b"} />
-              <path d="M-16 -20 10 -6V3L16 0V-10L-10 -24Z" fill="#fcffeb" opacity=".7" />
-              <path d="M-21 1 -11 6V13L-21 8Z" fill="#fffdf2" />
+              <path d="M-26 -15 0 -29 26 -15 0 -1Z" fill={side === "dock" ? "#edfaff" : "#9ed3ff"} />
+              <path d="M-26 -15 0 -1V28L-26 14Z" fill={side === "dock" ? "#9dd6ff" : "#418eee"} />
+              <path d="M26 -15 0 -1V28L26 14Z" fill={side === "dock" ? "#267bd6" : "#164687"} />
+              <path d="M-16 -20 10 -6V3L16 0V-10L-10 -24Z" fill="#f7fcff" opacity=".7" />
+              <path d="M-21 1 -11 6V13L-21 8Z" fill="#f7fcff" />
             </g>}
           </g>
         );

@@ -15,9 +15,9 @@ const money = new Intl.NumberFormat("en-IN", {
 });
 function TripCosts({ fuel, tolls, other }: { fuel: number; tolls: number; other: number }) {
   const costs = [
-    { name: "Fuel", value: fuel, color: "var(--fuel-color, #207758)" },
-    { name: "Tolls", value: tolls, color: "var(--toll-color, #af7616)" },
-    { name: "Other costs", value: other, color: "var(--other-color, #4a7196)" },
+    { name: "Fuel", value: fuel, color: "var(--fuel-color)" },
+    { name: "Tolls", value: tolls, color: "var(--toll-color)" },
+    { name: "Other costs", value: other, color: "var(--other-color)" },
   ];
   return (
     <div className={f.costs}>

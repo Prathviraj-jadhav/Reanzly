@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
     title: page.title,
     description: page.description,
     alternates: { canonical: "https://www.reanzly.com" + path },
-    icons: { icon: "/freight/lotus.png" },
+    icons: { icon: "/freight/lotus-blue.svg" },
   };
 }
 

@@ -1,6 +1,6 @@
 .section {
-  border-block: 1px solid #e0e8dc;
-  background: #fff;
+  border-block: 1px solid var(--line);
+  background: var(--surface);
   padding: clamp(46px, 6.7vw, 90px) 0;
   scroll-margin-top: 24px;
 }
@@ -39,7 +39,7 @@
   align-items: center;
   gap: 9px;
   min-height: 42px;
-  color: #15523c;
+  color: var(--accent);
   font-size: 14px;
   font-weight: 650;
   text-underline-offset: 4px;
@@ -48,9 +48,9 @@
 .recommendation {
   flex-shrink: 0;
   padding: 6px 11px;
-  border: 1px solid #d5e7d8;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #f3faf1;
+  background: var(--panel);
 }
 
 .allModules {
@@ -77,9 +77,9 @@
   max-width: 100%;
   margin: 0 0 17px;
   padding: 5px;
-  border: 1px solid #dde8df;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #f3f7f1;
+  background: var(--panel);
 }
 
 .filters button {
@@ -89,7 +89,7 @@
   padding: 6px 11px;
   min-height: 42px;
   border-radius: 4px;
-  color: #294c3e;
+  color: var(--copy);
   font-size: 13px;
   font-weight: 620;
   text-align: left;
@@ -100,12 +100,12 @@
 }
 
 .filters button:is(:hover, [aria-pressed="true"]) {
-  background: #dfede1;
+  background: var(--raised);
 }
 
 .filters button[aria-pressed="true"] {
-  color: #fff;
-  background: #104b39;
+  color: var(--ink);
+  background: var(--action-hover);
 }
 
 .results {
@@ -119,16 +119,16 @@
   flex-direction: column;
   min-width: 0;
   isolation: isolate;
-  color: #143e30;
-  border: 1px solid #d8e4d9;
+  color: var(--copy);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fcfdfa;
-  box-shadow: 0 8px 24px #143e3009;
+  background: var(--surface);
+  box-shadow: 0 8px 24px #00071509;
 }
 
 .card:hover {
-  border-color: #8ab69d;
-  box-shadow: 0 11px 28px #143e301a;
+  border-color: var(--outline);
+  box-shadow: 0 11px 28px #0007151a;
 }
 
 .cardArt {
@@ -139,11 +139,11 @@
   aspect-ratio: 1.75;
   overflow: hidden;
   border-radius: 7px 7px 0 0;
-  border-bottom: 1px solid #e1ebe1;
+  border-bottom: 1px solid var(--line);
   padding: 16% 7% 0;
   background:
-    radial-gradient(ellipse at 26% 110%, #eff9ec, transparent 75%),
-    linear-gradient(118deg, #cfe6dc, #e2ece0);
+    radial-gradient(ellipse at 26% 110%, var(--panel), transparent 75%),
+    linear-gradient(118deg, var(--selected), var(--raised));
 }
 
 .backdrop {
@@ -157,16 +157,16 @@
   inset: 0;
   content: "";
   background:
-    linear-gradient(90deg, transparent 44%, #103d30 100%),
-    linear-gradient(180deg, transparent 55%, #0d332b87);
+    linear-gradient(90deg, transparent 44%, #082447 100%),
+    linear-gradient(180deg, transparent 55%, #08244787);
 }
 
 .card[data-category="customers"] .cardArt {
-  background: linear-gradient(135deg, #dce9e9, #eaf2e7);
+  background: linear-gradient(135deg, var(--raised), var(--raised));
 }
 
 .card .cardArt:has(.backdrop) {
-  background: #103d30;
+  background: var(--panel);
   padding: 0;
 }
 
@@ -175,11 +175,11 @@
   inset: 14% -18% 0 43%;
   min-height: 110px;
   overflow: hidden;
-  border: 1px solid #a1beaf73;
+  border: 1px solid #9ccfff73;
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
-  background: #fcfdfa;
-  box-shadow: 0 0 0 5px #ffffff40, 0 12px 30px #08261738;
+  background: var(--surface);
+  box-shadow: 0 0 0 5px #f7fcff40, 0 12px 30px #00071538;
 }
 
 .productShot img {
@@ -189,7 +189,7 @@
 
 .cardArt > div:not(.productShot, .backdrop) {
   border-radius: 6px 6px 0 0;
-  border: 1px solid #a1beaf73;
+  border: 1px solid #9ccfff73;
   border-bottom: 0;
 }
 
@@ -204,7 +204,7 @@
 }
 
 .cardCopy h3 {
-  color: #173f32;
+  color: var(--copy);
   font-size: clamp(19px, 2.25vw, 27px);
   line-height: 1.15;
 }
@@ -227,10 +227,10 @@
   flex: none;
   height: 38px;
   width: 38px;
-  border: 1px solid #d9e8de;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  color: #12553d;
-  background: #f0f8ef;
+  color: var(--accent);
+  background: var(--panel);
 }
 
 .open > span {
@@ -247,8 +247,8 @@
   .results:not([data-all]) .cardCopy { padding-right: 127px; }
   .results:not([data-all]) .card:is(:hover,:focus-visible) .open {
     width: 97px;
-    background: var(--green);
-    color: white;
+    background: var(--action);
+    color: var(--ink);
   }
   .results:not([data-all]) .card:is(:hover,:focus-visible) .open span { opacity: 1; width: 54px; }
 }

@@ -4,22 +4,22 @@
   display: flex;
   overflow: clip;
   pointer-events: none;
-  background: #001510;
-  --jade: linear-gradient(#f1fff6, #70ebbc 26%, #009d6d 51%, #004433 79%, #001711);
+  background: #011328;
+  --spectrum: linear-gradient(#f7fcff, #cbeaff 26%, #267bd6 51%, #082447 79%, #011328);
 }
 .bands span { flex: 1; }
 .bands[data-pattern="steps"] span {
-  background: linear-gradient(#001710 1%, #045441 32%, #00aa78 50%, #a5fddd 74%, #00251d 74%, #03694e);
+  background: linear-gradient(#011328 1%, #0d3866 32%, #267bd6 50%, #edfaff 74%, #011328 74%, #124b8b);
   background-size: 100% 208%;
   background-position: center calc(var(--level) * 10%);
 }
 .bands[data-pattern="arch"] span {
   position: absolute;
   inset: calc(var(--level) * 4%) calc(var(--level) * 9%) 0;
-  background: linear-gradient(#ecfff6, #0cc189 7%, #00553a 17%, #001a12 70%);
+  background: linear-gradient(#f7fcff, #4998eb 7%, #0d3866 17%, #011328 70%);
 }
 .bands[data-pattern="slats"] span {
-  background: var(--jade);
+  background: var(--spectrum);
   background-size: 100% 160%;
   background-position: center calc(100% - var(--level) * 25%);
 }
@@ -29,5 +29,5 @@
 }
 .bands[data-pattern="wave"] span {
   height: calc(var(--level) * 10%);
-  background: linear-gradient(#dcfff1, #038c63 31%, #002d22 50%, #08a177 72%, #dcfff1);
+  background: linear-gradient(#f7fcff, #1561af 31%, #082447 50%, #267bd6 72%, #f7fcff);
 }

@@ -58,7 +58,7 @@ function Planning({ block }: SectionProps) {
 }
 
 const operationIcons = [Truck, Timer, ClipboardCheck, CalendarCheck2];
-const operationTones = ["green", "amber", "sand", "mint"] as const;
+const operationTones = ["sky", "steel", "ice", "cobalt"] as const;
 
 function Operations({ block }: SectionProps) {
   return (

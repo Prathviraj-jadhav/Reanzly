@@ -4,12 +4,32 @@
   font-display: swap;
 }
 .site {
-  --green: #04503e;
-  --line: #dedfdf;
-  --paper: #f9f9f9;
-  color-scheme: light;
+  /* Freight UI. Use one blue scale for surfaces, typography and interaction. */
+  --paper: #020e1b;
+  --field: #05182b;
+  --surface: #081e34;
+  --panel: #0d2945;
+  --raised: #123657;
+  --selected: #174778;
+  --line: #25435f;
+  --outline: #4f779f;
+  --ink: #f0f8ff;
+  --copy: #cee1f4;
+  --muted: #a4bdd7;
+  --accent: #91d4ff;
+  --ice: #daf4ff;
+  --action: #1559b6;
+  --action-hover: #1d67ce;
+  --focus: #73c9ff;
+  --fuel-color: #4796ff;
+  --toll-color: #bfeaff;
+  --other-color: #678ab6;
+  --horizon:
+    radial-gradient(ellipse 42% 70% at 98% 120%, #e2f7ff 3%, #8fceff 32%, #2268ca 58%, #06347980 82%, transparent),
+    radial-gradient(ellipse at 90% 90%, #0c4e9e, transparent 57%), var(--field);
+  color-scheme: dark;
   background: var(--paper);
-  color: #151817;
+  color: var(--ink);
   min-height: 100vh;
   font:
     400 16px/1.5 var(--font-geist-sans),
@@ -17,11 +37,20 @@
   padding-top: 28px;
   overflow-wrap: anywhere;
 }
+.site ::selection { background: var(--ice); color: var(--paper); }
+.site :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+
+/* Dark product captures and photography retain their original contrast.
+   Light UI captures use the reversed scale for the dark product preview. */
+.site img:not([src*="lotus-blue"]) { filter: url("#freight-blue"); }
+.site img:is([src*="owner-dashboard"], [src*="invoices.webp"], [src*="trips.webp"], [src*="customer-portal"]) {
+  filter: url("#freight-screen");
+}
 .site :is(button, summary) {
   cursor: pointer;
 }
 .site :is(a, button, summary):focus-visible {
-  outline: 3px solid #119c76;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .site a {
@@ -39,24 +68,24 @@
   .site a:not(.primary, .secondary, .card, .widget):hover,
   .header nav button:hover,
   .block summary:hover {
-    color: #007454;
+    color: var(--accent);
   }
   .site a:is(.card, .widget):hover {
     box-shadow:
-      0 0 0 2px #12826066,
-      0 6px 20px #0045360d;
+      0 0 0 2px var(--outline),
+      0 6px 20px #0007150d;
   }
   .tabs a:hover,
   .chat button:not([aria-pressed="true"]):hover {
-    background-color: #eaf7f0;
+    background-color: var(--raised);
   }
 }
 .header nav button[aria-expanded="true"],
 .block details[open] summary {
-  color: var(--green);
+  color: var(--accent);
 }
 .site p {
-  color: #515452;
+  color: var(--muted);
 }
 .site :is(h1, h2) {
   font:
@@ -64,7 +93,7 @@
     Georgia,
     serif;
   letter-spacing: -0.02em;
-  color: #022c22;
+  color: var(--ink);
   margin: 28px auto 0;
   max-width: 960px;
   text-wrap: balance;
@@ -86,13 +115,13 @@
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #59625f;
+  color: var(--accent);
 }
 .skip {
   position: absolute;
   top: -100px;
   left: 12px;
-  background: white;
+  background: var(--surface);
   padding: 12px;
   z-index: 10;
 }
@@ -129,7 +158,7 @@
   border-radius: 16px;
   border: 1px solid var(--line);
   padding: 12px 16px 12px 24px;
-  background: white;
+  background: var(--surface);
   gap: 20px;
   font-size: 14px;
 }
@@ -155,8 +184,8 @@
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: white;
-  box-shadow: 0 16px 40px #02342818;
+  background: var(--surface);
+  box-shadow: 0 16px 40px #00071518;
 }
 .search a {
   display: block;
@@ -164,7 +193,7 @@
   border-radius: 8px;
 }
 .search a:hover {
-  background: #eaf8f2;
+  background: var(--raised);
 }
 .search {
   margin: auto;
@@ -173,7 +202,7 @@
   max-height: 76dvh;
 }
 .search::backdrop {
-  background: #07261f88;
+  background: #01132888;
 }
 .search form {
   float: right;
@@ -196,19 +225,21 @@
   text-decoration: none;
 }
 .site .primary {
-  background: var(--green);
-  color: white;
+  background: linear-gradient(168deg, #edfaff, #91ccff) #bfe3ff;
+  border-color: #d0efff;
+  color: #021935;
+  box-shadow: 0 3px 24px #3e97fb26;
 }
 .site .secondary {
-  border-color: #ccc;
-  background: #ffffffed;
-  color: #181818;
+  border-color: var(--outline);
+  background: #081f37ed;
+  color: var(--ink);
 }
 .site .primary:hover {
-  background: #023529;
+  background: #effaff;
 }
 .site .secondary:hover {
-  background: #e2f8ee;
+  background: var(--raised);
 }
 .header .primary {
   min-height: 38px;
@@ -219,7 +250,7 @@
 .inner,
 .cta {
   text-align: center;
-  background: url(/freight/figma-haze.webp) center top/cover no-repeat;
+  background: var(--field);
 }
 .hero {
   padding: 56px 20px 44px;
@@ -250,8 +281,8 @@
   font-size: 11px;
   line-height: 1.3;
   font-weight: 500;
-  color: #464946;
-  background: #f2f2f2;
+  color: var(--copy);
+  background: var(--panel);
   border-radius: 30px;
   border: 1px solid var(--line);
 }
@@ -268,7 +299,7 @@
 .trial {
   display: block;
   margin: 16px auto 0;
-  color: #595959;
+  color: var(--muted);
   font-size: 12px;
   width: fit-content;
 }
@@ -284,10 +315,10 @@
   padding: 5px;
   border-radius: 28px;
   border: 1px solid var(--line);
-  background: white;
+  background: var(--surface);
   box-shadow:
-    0 12px 24px -6px #0002,
-    0 2px 2px #0001;
+    0 12px 24px -6px #00071522,
+    0 2px 2px #00071511;
 }
 .tabs :is(button, a) {
   font-size: 14px;
@@ -296,11 +327,11 @@
   border-radius: 24px;
 }
 .tabs button:hover {
-  background: #eaf7f0;
+  background: var(--raised);
 }
 .tabs button[aria-pressed="true"] {
-  background: var(--green);
-  color: white;
+  background: var(--action);
+  color: var(--ink);
 }
 .trust,
 .block,
@@ -314,7 +345,7 @@
   flex-wrap: wrap;
   margin: 30px auto;
   font-size: 22px;
-  color: #505050;
+  color: var(--copy);
 }
 .trust h2,
 .block[id="handoffs"] h2 {
@@ -325,23 +356,23 @@
   letter-spacing: -0.04em;
 }
 .trust h2 {
-  color: #007558;
+  color: var(--accent);
 }
 .trust .grid,
 .grid[data-board="true"] {
   grid-template-columns: repeat(4, 1fr);
 }
 .trust .card svg {
-  background: #e5f4ed;
+  background: var(--raised);
   border-radius: 6px;
-  color: #127d5d;
+  color: var(--accent);
   width: 36px;
   height: 36px;
   padding: 8px;
 }
 .trust .card:nth-child(odd) svg {
-  background: #ebeaff;
-  color: #6151a0;
+  background: var(--selected);
+  color: var(--ice);
 }
 .trust .card p {
   font-size: 14px;
@@ -350,8 +381,8 @@
   padding-block: 64px;
 }
 .block[id="handoffs"] {
-  background: white;
-  box-shadow: 0 0 0 100vmax white;
+  background: var(--surface);
+  box-shadow: 0 0 0 100vmax var(--field);
   clip-path: inset(0 -100vmax);
   padding-block: 100px;
 }
@@ -370,7 +401,7 @@
 }
 .widget {
   grid-column: span 2;
-  background: #f3f3f3 url(/freight/figma-haze.webp) center/cover;
+  background: var(--horizon);
   overflow: hidden;
   border-radius: 12px;
   padding: 24px 24px 0;
@@ -385,7 +416,7 @@
 .widget img {
   width: 100%;
   border-radius: 8px 8px 0 0;
-  box-shadow: 0 12px 32px #0002;
+  box-shadow: 0 12px 32px #00071522;
 }
 .widget:nth-child(n + 3) {
   flex-direction: column-reverse;
@@ -402,10 +433,10 @@
 .block details,
 .table {
   border-radius: 15px;
-  background: white;
-  border: 1px solid #e7e9e8;
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 26px;
-  box-shadow: 0 6px 20px #001a1205;
+  box-shadow: 0 6px 20px #00071505;
 }
 .card {
   display: flex;
@@ -415,8 +446,8 @@
 .card:target,
 .block[data-reveal] article:target,
 .block:has(a[href*="topic=Growth"]) article:nth-child(2) {
-  border-color: #2a9478;
-  box-shadow: 0 10px 26px #0060441a;
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px #0007151a;
 }
 .card ul {
   list-style: disc;
@@ -424,7 +455,7 @@
 }
 .card a,
 .block details a {
-  color: var(--green);
+  color: var(--accent);
   font-weight: 600;
   font-size: 14px;
 }
@@ -445,7 +476,7 @@
 }
 .grid[data-board="true"] {
   margin-top: 10px;
-  background: #eaf5ef;
+  background: var(--panel);
   padding: 16px;
   border-radius: 16px;
 }
@@ -525,24 +556,24 @@
   display: block;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #cfd6d2;
+  border: 1px solid var(--outline);
   width: 100%;
   margin-top: 6px;
-  background: white;
-  color: #161616;
+  background: var(--surface);
+  color: var(--ink);
 }
 .tool input[type="checkbox"] {
-  accent-color: var(--green);
+  accent-color: var(--accent);
 }
 .tool output,
 .chat > div:last-child {
-  background: #eaf6ef;
+  background: var(--panel);
   padding: 24px;
   border-radius: 14px;
 }
 .tool output strong {
   display: block;
-  color: var(--green);
+  color: var(--accent);
   font-size: clamp(30px, 4vw, 50px);
   letter-spacing: -0.04em;
 }
@@ -556,7 +587,7 @@
   padding: 10px;
 }
 .chat button[aria-pressed="true"] {
-  background: #eaf6ef;
+  background: var(--raised);
 }
 .inner,
 .cta {
@@ -581,7 +612,7 @@
   font-size: clamp(40px, 6vw, 76px);
 }
 .footer {
-  background: white;
+  background: var(--surface);
   border-top: 1px solid var(--line);
   padding: 44px 0 18px;
 }
@@ -589,7 +620,7 @@
   display: grid;
   grid-template-columns: 1.4fr repeat(5, minmax(0, 1fr));
   gap: 26px 24px;
-  color: #28433a;
+  color: var(--copy);
   font-size: 14px;
 }
 .identity p {
@@ -603,12 +634,12 @@
   gap: 4px;
   min-height: 36px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--accent);
 }
 .footerGrid h2 {
   margin: 0 0 10px;
   text-align: left;
-  color: #53645e;
+  color: var(--muted);
   font:
     500 12px/1.5 var(--font-geist-mono),
     monospace;
@@ -631,7 +662,7 @@
   grid-column: 1/-1;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  color: #52645d;
+  color: var(--muted);
   font-size: 13px;
 }
 .footerBase a {
@@ -654,14 +685,14 @@
     left: 0;
     top: 100%;
     width: 100%;
-    background: white;
+    background: var(--surface);
     border-radius: 12px;
     padding: 20px;
     display: grid;
     justify-content: stretch;
     max-height: 70dvh;
     overflow-y: auto;
-    box-shadow: 0 12px 24px #0002;
+    box-shadow: 0 12px 24px #00071522;
   }
   .header .brand {
     margin-right: auto;
@@ -714,7 +745,7 @@
   .hero,
   .inner,
   .cta {
-    background-image: url(/freight/figma-haze-mobile.webp);
+    background-image: none;
     background-size: cover;
     padding: 36px 16px;
   }
@@ -812,7 +843,7 @@
     font-size: clamp(27px, 9.6vw, 44px);
   }
   .hero > p {
-    background-color: #ffffff4d;
+    background-color: #081f374d;
     border-radius: 12px;
   }
 }

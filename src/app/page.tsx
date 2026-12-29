@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Plan trips, manage your fleet, and connect delivery documents and billing in Reanzly. Explore the software or request a demo.",
   alternates: { canonical: "https://www.reanzly.com/" },
-  icons: { icon: "/freight/lotus.png" },
+  icons: { icon: "/freight/lotus-blue.svg" },
 };
 
 export default function RootPage() {

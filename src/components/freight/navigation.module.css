@@ -12,11 +12,11 @@
 }
 
 .trigger[aria-expanded="true"] {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .trigger[aria-expanded="true"]::before {
-  background: #edf5ef;
+  background: var(--raised);
 }
 
 .trigger[aria-expanded="true"] svg {
@@ -28,8 +28,8 @@
 }
 
 .panel {
-  border: 1px solid #d9e5dc;
-  background: #fbfdfa;
+  border: 1px solid var(--line);
+  background: var(--surface);
   border-radius: 9px;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .intro > .introTitle {
-  color: #103d30;
+  color: var(--ink);
   font: 400 clamp(26px, 2.9vw, 39px)/1.07 Newsreader, Georgia, serif;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -58,7 +58,7 @@
 .intro > a,
 .feature > span {
   font-weight: 600;
-  color: var(--green);
+  color: var(--accent);
 }
 
 .intro > a {
@@ -70,7 +70,7 @@
 }
 
 .linkGroup > p {
-  color: #50665c;
+  color: var(--muted);
   font-size: 12px;
   font-weight: 650;
   margin-bottom: 8px;
@@ -93,7 +93,7 @@
 }
 
 .linkGroup a:hover {
-  background: #eaf5ed;
+  background: var(--raised);
 }
 
 .feature {
@@ -103,17 +103,17 @@
   grid-template-columns: 1fr auto;
   gap: 12px;
   padding: 10px;
-  border: 1px solid #dae7de;
+  border: 1px solid var(--line);
   border-radius: 7px;
-  background: #eef6ee;
+  background: var(--panel);
 }
 
 .feature:hover {
-  background: #e5f2e7;
+  background: var(--raised);
 }
 
 .feature > svg {
-  color: var(--green);
+  color: var(--accent);
   align-self: center;
 }
 
@@ -122,9 +122,9 @@
   grid-column: 1 / -1;
   overflow: hidden;
   aspect-ratio: 1.62;
-  border: 1px solid #dbe6dd;
+  border: 1px solid var(--line);
   border-radius: 4px;
-  background: #dfede2;
+  background: var(--raised);
 }
 
 .featureImage img {
@@ -137,7 +137,7 @@
     position: fixed;
     inset: 0;
     z-index: 3;
-    background: #082d234a;
+    background: #0824474a;
   }
 
   .panel {
@@ -147,7 +147,7 @@
     max-height: calc(100vh - 112px);
     max-height: calc(100dvh - 112px);
     overflow-y: auto;
-    box-shadow: 0 24px 60px #0a312834;
+    box-shadow: 0 24px 60px #00071534;
   }
 
   .panelGrid {

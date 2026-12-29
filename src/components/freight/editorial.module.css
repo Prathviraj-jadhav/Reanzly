@@ -1,21 +1,16 @@
 .site {
-  --ink: #102d23;
-  --field: #eaf2e8;
-  --paper: #f7f8f4;
-  --line: #dce5db;
   --freight-lights:
-    radial-gradient(ellipse 7% 99% at 88% 114%, #effff5 8%, #89f6cd9e 46%, transparent 100%),
-    radial-gradient(ellipse 2.5% 68% at 76% 104%, #adf8d98a, transparent),
-    radial-gradient(ellipse 4% 84% at 55% 120%, #effff5de, transparent),
-    radial-gradient(ellipse 10% 111% at 24% 127%, #d8ffef 10%, #6ff3b956 57%, transparent),
-    radial-gradient(ellipse 5% 89% at 11% 106%, #7eecba99, transparent),
-    linear-gradient(180deg, #011612 5%, #003d32 47%, #028866 75%, #88e8bc);
+    radial-gradient(ellipse 30% 88% at 88% 128%, #d8f5ff, #4da7f58a 44%, transparent),
+    radial-gradient(ellipse 7% 100% at 75% 112%, #90d5ff9c, transparent),
+    radial-gradient(ellipse 8% 74% at 54% 113%, #4596e6a1, transparent),
+    radial-gradient(ellipse 30% 84% at 11% 126%, #cbeeff, #2789ed73 46%, transparent),
+    linear-gradient(180deg, #010b17 5%, #06213d 48%, #094884 76%, #498fde);
 }
 
 .site > header {
   border-radius: 9px;
-  background: #fdfefa;
-  box-shadow: 0 5px 16px #163c2c06;
+  background: var(--surface);
+  box-shadow: 0 5px 16px #00071506;
 }
 
 .site :is(main, header) a[class] {
@@ -40,9 +35,9 @@
   width: 100vw;
   transform: translateX(-50%);
   background:
-    radial-gradient(ellipse at 98% 2%, #d8eadf, transparent 56%),
-    linear-gradient(110deg, #edf2e8, #f2f7ef);
-  border-block: 1px solid #dce8de;
+    radial-gradient(ellipse at 98% 2%, var(--raised), transparent 56%),
+    linear-gradient(110deg, var(--raised), var(--panel));
+  border-block: 1px solid var(--line);
   content: "";
 }
 
@@ -63,7 +58,7 @@
 .site main[data-home] > section[id="find-your-fit"] > div {
   width: 100%;
   margin-inline: 0;
-  box-shadow: 0 16px 44px #113b3013;
+  box-shadow: 0 16px 44px #00071513;
 }
 
 @media (min-width: 990px) {
@@ -96,8 +91,8 @@
 .site .innerHero {
   padding: clamp(42px, 6.5vw, 86px) max(24px, calc((100% - 1200px) / 2));
   background:
-    radial-gradient(ellipse at 86% 43%, #d9eada 0%, #eef4ec 44%, transparent 78%),
-    #f4f7f0;
+    linear-gradient(90deg, var(--paper), #021126e8 34%, transparent 93%),
+    var(--horizon);
   text-align: left;
 }
 
@@ -105,8 +100,8 @@
   inset: 0 0 0 48%;
   border: 0;
   background-image:
-    linear-gradient(90deg, #28604b24 1px, transparent 1px),
-    linear-gradient(#28604b24 1px, transparent 1px);
+    linear-gradient(90deg, #78bcff24 1px, transparent 1px),
+    linear-gradient(#78bcff24 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 77% 35%, black, transparent 72%);
 }
 
@@ -140,8 +135,8 @@
   padding: clamp(30px, 4vw, 54px) clamp(22px, 4.5vw, 60px);
   border-radius: 9px;
   text-align: left;
-  color: #f4fff9;
-  background: #031b18;
+  color: var(--ink);
+  background: var(--field);
   border: none;
 }
 
@@ -151,7 +146,7 @@
   z-index: -1;
   inset: 0;
   background: url(/freight/loading-hour.webp) 52% 67% / cover no-repeat;
-  filter: hue-rotate(26deg);
+  filter: url("#freight-blue");
   mask-image: linear-gradient(90deg, transparent 17%, #000 54%);
 }
 
@@ -171,7 +166,7 @@
   text-wrap: balance;
 }
 .site .closing > p {
-  color: #d6ece1;
+  color: var(--ink);
   margin: 18px 0 0;
   max-width: 43%;
   font-size: clamp(16px, 1.4vw, 18px);
@@ -182,17 +177,24 @@
 }
 .site .closing a[class] {
   border-radius: 5px;
-  border-color: #b6e2ce85;
-  background: #052e27a1;
-  color: white;
+  border-color: #9ccfff85;
+  background: #000d21a1;
+  color: var(--ink);
 }
 .site .closing a:first-child {
-  color: #052e27;
-  border-color: #a0f6ce;
-  background: #a0f6ce;
+  color: var(--paper);
+  border-color: var(--ice);
+  background: var(--accent);
 }
-.site .closing a:hover { background: #e7fff4; color: #04382d; }
-.site .closing a:focus-visible { outline-color: #dffff0; }
+.site .closing a:hover { background: var(--ice); color: var(--paper); }
+@media (max-width: 900px) {
+  .site .innerHero {
+    background:
+      linear-gradient(170deg, var(--paper) 14%, #021128da 57%, #00133130 88%),
+      var(--horizon);
+  }
+}
+.site .closing a:focus-visible { outline-color: var(--focus); }
 @media (max-width: 800px) {
   .site .closing {
     padding-bottom: clamp(190px, 46vw, 335px);
@@ -208,29 +210,29 @@
 
 .site .footer {
   margin-top: clamp(32px, 5vw, 62px);
-  border-top: 1px solid #214d3b;
-  background: #0f3026;
+  border-top: 1px solid var(--accent);
+  background: var(--panel);
 }
 
 .site .footer :is(nav h2, p, a, span) {
-  color: #e0eee3;
+  color: var(--ink);
 }
 
 .site .footer :is(nav h2, p) {
-  color: #bbd4c5;
+  color: var(--copy);
 }
 
 .site .footer a:hover {
-  color: #b9edc8;
+  color: var(--copy);
   text-decoration: underline;
 }
 
 .site .footer a:focus-visible {
-  outline-color: #a1dcb9;
+  outline-color: var(--focus);
 }
 
 .site .footer > div > div:last-child {
-  border-color: #ffffff37;
+  border-color: #9ccfff37;
 }
 
 @media (min-width: 960px) {

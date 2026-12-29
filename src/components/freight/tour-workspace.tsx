@@ -189,7 +189,7 @@ export default function TourWorkspace() {
           <TripSummary lane={lane} plan={plan} />
         </div>
         <div className={t.footer}>
-          <span><Image src="/freight/figma-lotus.png" alt="" width={27} height={20} /> Reanzly <i /> Sample workspace</span>
+          <span><Image src="/freight/lotus-blue.svg" alt="" width={27} height={20} /> Reanzly <i /> Sample workspace</span>
           <button type="button" disabled={!step} onClick={() => navigate(step - 1)}><ArrowLeft size={16} /> Previous</button>
           <button type="button" className={t.primary} onClick={advance}>
             {last ? <>Start again <RotateCcw size={15} /></> : <>Next step <ArrowRight size={16} /></>}

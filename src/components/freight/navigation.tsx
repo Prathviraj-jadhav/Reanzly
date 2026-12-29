@@ -15,7 +15,7 @@ const demo = "/contact?intent=walkthrough&topic=Product%20walkthrough";
 export function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <FreightLink href="/" className={styles.brand} onNavigate={onNavigate}>
-      <Image alt="" width={40} height={29} src="/freight/figma-lotus.png" />
+      <Image alt="" width={40} height={29} src="/freight/lotus-blue.svg" />
       Reanzly
     </FreightLink>
   );
