@@ -34,16 +34,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   REANZLY_LANE_RATES,
-  SEED_MARKETPLACE_LOADS,
-  SEED_QUOTES,
   SEED_LISTING,
   DEFAULT_MARKUP_PCT,
   VEHICLE_TYPES,
   LISTING_SERVICE_OPTIONS,
   LISTING_SPECIALIZATIONS,
   LISTING_CERTIFICATIONS,
-  type MarketplaceLoad,
-  type BrokerQuote,
   type MarketplaceListing,
   formatINR,
   formatINRCompact,
@@ -55,9 +51,11 @@ import {
   FieldLabel,
 } from "./_helpers";
 
-import { useBrokerEnquiriesData } from "./use-broker-enquiries-data";
-import { useBrokerQuotesData } from "./use-broker-quotes-data";
+import { useBrokerEnquiriesData, type EnquiryDTO } from "./use-broker-enquiries-data";
+import { useBrokerQuotesData, type BrokerQuoteDTO } from "./use-broker-quotes-data";
 import { useBrokerProfileData } from "./use-broker-profile-data";
+
+type MarketplaceLoad = EnquiryDTO & { customerRating?: number; timeToQuoteHrs?: number };
 
 type PostingTimeFilter = "any" | "24h" | "48h" | "7d";
 
@@ -87,16 +85,17 @@ export function BrokerMarketplaceModule() {
   const [postingTimeFilter, setPostingTimeFilter] = useState<PostingTimeFilter>("any");
 
   // Quote drawer - opens when "Quote" button is clicked on a load row.
-  const [quoteTarget, setQuoteTarget] = useState<any | null>(null);
+  const [quoteTarget, setQuoteTarget] = useState<MarketplaceLoad | null>(null);
 
   // ===== Derived: filtered loads =====
   const filteredLoads = useMemo(() => {
-    let r = loads;
+    let r: MarketplaceLoad[] = loads;
     if (loadSearch.trim()) {
       const q = loadSearch.toLowerCase().trim();
       r = r.filter(
         (l) =>
           l.id.toLowerCase().includes(q) ||
+          l.enquiryId.toLowerCase().includes(q) ||
           l.lane.toLowerCase().includes(q) ||
           l.customer.toLowerCase().includes(q),
       );
@@ -128,10 +127,10 @@ export function BrokerMarketplaceModule() {
   );
 
   // ===== Handlers =====
-  const quoteLoad = (load: any) => setQuoteTarget(load);
+  const quoteLoad = (load: MarketplaceLoad) => setQuoteTarget(load);
 
   const submitQuote = async (input: {
-    load: any;
+    load: MarketplaceLoad;
     markupPct: number;
     etaHours: number;
     terms: string;
@@ -164,7 +163,7 @@ export function BrokerMarketplaceModule() {
     }
   };
 
-  const followUpQuote = (q: BrokerQuote) => {
+  const followUpQuote = (q: BrokerQuoteDTO) => {
     toast(`Reminder set for ${q.id}`, {
       description: `Follow-up scheduled for tomorrow 10:00 IST · ${q.customer}.`,
       icon: <BellRing className="h-4 w-4" />,
@@ -370,9 +369,9 @@ export function BrokerMarketplaceModule() {
             </thead>
             <tbody>
               {filteredLoads.map((l, i) => {
-                const resale = resaleRate(l.baseRatePerKm, markupPct);
-                const urgent = l.timeToQuoteHrs <= 4;
-                const postedLabel = relativeTime(l.postedAt);
+                const resale = resaleRate(l.expectedRatePerKm, markupPct);
+                const urgent = l.timeToQuoteHrs != null && l.timeToQuoteHrs <= 4;
+                const postedLabel = relativeTime(l.receivedAt);
                 return (
                   <tr
                     key={l.id}
@@ -381,11 +380,11 @@ export function BrokerMarketplaceModule() {
                     }
                   >
                     <td className="px-4 py-2.5">
-                      <div className="tabular text-[12.5px] font-medium text-foreground">{l.id}</div>
+                      <div className="tabular text-[12.5px] font-medium text-foreground">{l.enquiryId}</div>
                       <div className="text-[11px] text-muted-foreground">
                         <span className={"inline-flex items-center gap-1 " + (urgent ? "font-medium text-foreground" : "")}>
                           <Clock className="h-3 w-3" />
-                          {l.timeToQuoteHrs}h left to quote
+                          {l.timeToQuoteHrs != null ? l.timeToQuoteHrs + "h left to quote" : l.status}
                         </span>
                       </div>
                     </td>
@@ -393,7 +392,7 @@ export function BrokerMarketplaceModule() {
                     <td className="hidden px-4 py-2.5 text-left text-muted-foreground sm:table-cell">{l.vehicleType}</td>
                     <td className="px-4 py-2.5 text-right tabular text-muted-foreground">{l.weightTon} T</td>
                     <td className="px-4 py-2.5 text-left text-muted-foreground">{formatDate(l.pickupDate)}</td>
-                    <td className="px-4 py-2.5 text-right tabular text-muted-foreground">{formatINR(l.baseRatePerKm)}/km</td>
+                    <td className="px-4 py-2.5 text-right tabular text-muted-foreground">{formatINR(l.expectedRatePerKm)}/km</td>
                     <td className="px-4 py-2.5 text-right">
                       <span className="tabular font-medium text-foreground">{formatINR(resale)}/km</span>
                     </td>
@@ -401,7 +400,7 @@ export function BrokerMarketplaceModule() {
                       <div className="text-foreground">{l.customer}</div>
                       <div className="mt-0.5 inline-flex items-center gap-1 text-[10px] tabular text-muted-foreground">
                         <Star className="h-2.5 w-2.5" />
-                        {l.customerRating.toFixed(1)}
+                        {l.customerRating?.toFixed(1) ?? "Unrated"}
                       </div>
                     </td>
                     <td className="px-4 py-2.5 text-left">
@@ -1258,7 +1257,7 @@ function QuoteDrawer({
   );
 
   const lane = load ? REANZLY_LANE_RATES.find((l) => l.lane === load.lane) : undefined;
-  const resale = load ? resaleRate(load.baseRatePerKm, markupPct) : 0;
+  const resale = load ? resaleRate(load.expectedRatePerKm, markupPct) : 0;
   const totalFreight = lane ? resale * lane.distanceKm : 0;
   const open = !!load;
 
@@ -1279,8 +1278,8 @@ function QuoteDrawer({
             {/* Pre-filled load summary - read-only */}
             <div className="border-b border-border bg-muted/20 px-5 py-3">
               <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                <span className="tabular font-medium text-foreground">{load.id}</span>
-                <span>posted {relativeTime(load.postedAt)}</span>
+                <span className="tabular font-medium text-foreground">{load.enquiryId}</span>
+                <span>posted {relativeTime(load.receivedAt)}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-2 text-[13px] font-medium text-foreground">
                 <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
@@ -1309,14 +1308,14 @@ function QuoteDrawer({
                   <div className="mt-0.5 flex items-center gap-2 text-[12.5px] font-medium text-foreground">
                     {load.customer}
                     <span className="inline-flex items-center gap-0.5 text-[10px] tabular text-muted-foreground">
-                      <Star className="h-2.5 w-2.5" /> {load.customerRating.toFixed(1)}
+                      <Star className="h-2.5 w-2.5" /> {load.customerRating?.toFixed(1) ?? "Unrated"}
                     </span>
                   </div>
                 </div>
               </div>
               <div className="mt-2 flex items-center justify-between border-t border-border pt-2 text-[12px]">
                 <span className="text-muted-foreground">Customer base rate</span>
-                <span className="tabular font-medium text-foreground">{formatINR(load.baseRatePerKm)}/km</span>
+                <span className="tabular font-medium text-foreground">{formatINR(load.expectedRatePerKm)}/km</span>
               </div>
             </div>
 

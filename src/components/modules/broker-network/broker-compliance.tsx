@@ -17,33 +17,26 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toastSuccess, toastInfo } from "@/lib/toast";
 import {
-  SEED_GST_RETURNS,
-  SEED_TDS_RETURNS,
-  SEED_LICENSES,
   COMPLIANCE_STATUSES,
   complianceStatusBadge,
   documentStatusBadge,
-  type GstReturnRow,
-  type TdsReturnRow,
-  type LicenseValidityRow,
   type ComplianceStatus,
   formatINR,
   formatINRCompact,
   formatDate,
   relativeTime,
-  daysAhead,
   daysAgo,
   KpiTile,
 } from "./_helpers";
-import { useBrokerComplianceData, BrokerTaxReturnDTO, BrokerLicenseDTO } from "./use-broker-compliance-data";
+import { useBrokerComplianceData, type BrokerTaxReturnDTO, type BrokerLicenseDTO } from "./use-broker-compliance-data";
 
 /* ============================================================
    BrokerCompliance - broker compliance dashboard.
    ------------------------------------------------------------
    Single source of truth for statutory filings:
-   â€¢ GST returns (GSTR-1 + GSTR-3B) for last 6 quarters
-   â€¢ TDS quarterly returns (26Q for non-salary, 24Q for salary)
-   â€¢ Broker license validity (IRGT, GST, MSME, NACH, Trade License)
+   • GST returns (GSTR-1 + GSTR-3B) for last 6 quarters
+   • TDS quarterly returns (26Q for non-salary, 24Q for salary)
+   • Broker license validity (IRGT, GST, MSME, NACH, Trade License)
    Includes a calendar-style grid view + status tables.
    ============================================================ */
 
@@ -149,11 +142,11 @@ export function BrokerCompliance() {
       header: "Due date",
       sortable: true,
       align: "left",
-      sortValue: (r) => r.dueDate,
+      sortValue: (r) => r.dueDate ?? "",
       render: (r) => (
         <div className="text-[12px] tabular">
-          <div className="text-foreground">{formatDate(r.dueDate)}</div>
-          <div className="text-[10px] text-muted-foreground">{relativeTime(r.dueDate)}</div>
+          <div className="text-foreground">{r.dueDate ? formatDate(r.dueDate) : "Pending"}</div>
+          <div className="text-[10px] text-muted-foreground">{r.dueDate && relativeTime(r.dueDate)}</div>
         </div>
       ),
     },
@@ -180,7 +173,7 @@ export function BrokerCompliance() {
           {r.ackNo ? (
             <>
               <div className="text-foreground">{r.ackNo}</div>
-              <div className="text-[10px] text-muted-foreground">{r.filedAt ? formatDate(r.filedAt) : ""}</div>
+              <div className="text-[10px] text-muted-foreground">{r.filedDate ? formatDate(r.filedDate) : ""}</div>
             </>
           ) : (
             <span className="text-muted-foreground">-</span>
@@ -226,7 +219,7 @@ export function BrokerCompliance() {
   ];
 
   // ===== TDS columns =====
-  const tdsColumns: Column<BrokerTaxReturnDTO>[] = [
+  const tdsColumns: Column<BrokerTaxReturnDTO & { deducteeCount?: number }>[] = [
     {
       key: "formType",
       header: "Form",
@@ -255,11 +248,11 @@ export function BrokerCompliance() {
       header: "Due date",
       sortable: true,
       align: "left",
-      sortValue: (r) => r.dueDate,
+      sortValue: (r) => r.dueDate ?? "",
       render: (r) => (
         <div className="text-[12px] tabular">
-          <div className="text-foreground">{formatDate(r.dueDate)}</div>
-          <div className="text-[10px] text-muted-foreground">{relativeTime(r.dueDate)}</div>
+          <div className="text-foreground">{r.dueDate ? formatDate(r.dueDate) : "Pending"}</div>
+          <div className="text-[10px] text-muted-foreground">{r.dueDate && relativeTime(r.dueDate)}</div>
         </div>
       ),
     },
@@ -268,9 +261,9 @@ export function BrokerCompliance() {
       header: "Deductees",
       sortable: true,
       align: "right",
-      sortValue: (r) => r.deducteeCount,
+      sortValue: (r) => r.deducteeCount ?? -1,
       hideable: true,
-      render: (r) => <span className="tabular text-muted-foreground">{r.deducteeCount}</span>,
+      render: (r) => <span className="tabular text-muted-foreground">{r.deducteeCount ?? "N/A"}</span>,
     },
     {
       key: "amount",
@@ -353,7 +346,7 @@ export function BrokerCompliance() {
         <KpiTile icon={<AlertCircle className="h-3.5 w-3.5" />} label="Overdue" value={String(overdue)} hint="penalty risk" />
         <KpiTile icon={<Receipt className="h-3.5 w-3.5" />} label="GST liability" value={formatINRCompact(totalGstLiability)} hint="unfiled periods" />
         <KpiTile icon={<Banknote className="h-3.5 w-3.5" />} label="TDS liability" value={formatINRCompact(totalTdsLiability)} hint="unfiled quarters" />
-        <KpiTile icon={<ShieldCheck className="h-3.5 w-3.5" />} label="Licenses valid" value={`${validLicenses}/${SEED_LICENSES.length}`} hint={`${expiringLicenses} expiring Â· ${expiredLicenses} expired`} />
+        <KpiTile icon={<ShieldCheck className="h-3.5 w-3.5" />} label="Licenses valid" value={`${validLicenses}/${licenses.length}`} hint={`${expiringLicenses} expiring · ${expiredLicenses} expired`} />
       </div>
 
       {/* Compliance score banner */}
@@ -366,7 +359,7 @@ export function BrokerCompliance() {
             <div>
               <div className="text-[10px] font-medium uppercase tracking-wider text-background/60">Compliance score</div>
               <div className="mt-0.5 text-[20px] font-medium leading-none tabular">
-                {Math.round((filed / (filed + due + overdue)) * 100)}<span className="text-[14px] text-background/60">/100</span>
+                {taxReturns.length ? Math.round((filed / taxReturns.length) * 100) : "N/A"}<span className="text-[14px] text-background/60">/100</span>
               </div>
             </div>
           </div>
@@ -385,7 +378,7 @@ export function BrokerCompliance() {
                 <span>{overdue} overdue</span>
               </div>
             )}
-            <div className="hidden text-background/60 sm:inline">Â·</div>
+            <div className="hidden text-background/60 sm:inline">·</div>
             <div className="text-background/60 tabular">Updated {relativeTime(daysAgo(0))}</div>
           </div>
         </div>
@@ -457,7 +450,7 @@ export function BrokerCompliance() {
                     <span className="text-[12.5px] font-medium text-foreground">{period}</span>
                   </div>
                   <span className="text-[10px] uppercase tracking-wider text-muted-foreground tabular">
-                    due {formatDate(rows[0]?.dueDate ?? "")}
+                    {rows[0]?.dueDate ? "Due " + formatDate(rows[0].dueDate) : "Date pending"}
                   </span>
                 </div>
                 <div className="mt-2 space-y-2">
@@ -495,9 +488,9 @@ export function BrokerCompliance() {
         flush
       >
         <DataTable
-          data={SEED_TDS_RETURNS}
+          data={tdsReturns}
           columns={tdsColumns}
-          searchKeys={["formType", "quarter", "ackNo"]}
+          searchKeys={["formType", "period", "ackNo"]}
           searchPlaceholder="Search form, quarter..."
           pageSize={10}
           initialSort={{ key: "dueDate", dir: "desc" }}
@@ -516,14 +509,15 @@ export function BrokerCompliance() {
             <div className="flex items-center gap-2 rounded-[5px] border border-border bg-muted/30 px-2.5 py-1 text-[11px]">
               <Clock className="h-3 w-3 text-muted-foreground" />
               <span className="text-muted-foreground">Next expiry:</span>
-              <span className="font-medium text-foreground">{nextExpiry.name}</span>
-              <span className="tabular text-muted-foreground">Â· {formatDate(nextExpiry.expiresAt)}</span>
+              <span className="font-medium text-foreground">{nextExpiry.licenseType}</span>
+              <span className="tabular text-muted-foreground">· {formatDate(nextExpiry.expiresAt)}</span>
             </div>
           ) : undefined
         }
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SEED_LICENSES.map((l) => {
+          {loaded && !licenses.length && <p className="text-xs text-muted-foreground">No licenses to show.</p>}
+          {licenses.map((l) => {
             const b = documentStatusBadge(l.status);
             const daysLeft = Math.ceil((new Date(l.expiresAt).getTime() - Date.now()) / 86400000);
             return (
@@ -549,7 +543,7 @@ export function BrokerCompliance() {
                 <div className="grid grid-cols-2 gap-2 border-t border-border pt-2 text-[11px]">
                   <div>
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Reference</div>
-                    <div className="mt-0.5 truncate text-foreground tabular">{l.referenceNo}</div>
+                    <div className="mt-0.5 truncate text-foreground tabular">{l.licenseNumber}</div>
                   </div>
                   <div>
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Expires</div>
@@ -573,11 +567,11 @@ export function BrokerCompliance() {
       {/* Footer */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> Auto-synced with GSTN + TRACES</span>
-        <span>Â·</span>
+        <span>·</span>
         <span>TDS @ 1% u/s 194H on broker commission</span>
-        <span>Â·</span>
+        <span>·</span>
         <span>IRGT renewal 30 days before expiry</span>
-        <span>Â·</span>
+        <span>·</span>
         <span className="tabular">Last refreshed {relativeTime(daysAgo(0))}</span>
       </div>
     </div>
