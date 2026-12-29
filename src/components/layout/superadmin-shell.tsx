@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useState, useMemo, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -198,9 +199,7 @@ export function SuperAdminShell() {
             <Command className="h-[18px] w-[18px]" />
           </button>
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-foreground text-[12px] font-bold text-background">
-              RZ
-            </span>
+            <WorkspaceMark />
             <div className="flex min-w-0 items-baseline gap-2">
               <span className="truncate text-[14px] font-medium tracking-tight">Reanzly</span>
               <span className="hidden sm:inline shrink-0 rounded-[3px] border border-border px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -342,7 +341,7 @@ export function SuperAdminShell() {
                         )}
                       </button>
                     );
-                  })})
+                  })}
                 </div>
               );
             })}
@@ -392,9 +391,7 @@ export function SuperAdminShell() {
               {/* Drawer header */}
               <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] bg-foreground text-[12px] font-bold text-background">
-                    RZ
-                  </span>
+                  <WorkspaceMark />
                   <span className="truncate text-[14px] font-medium tracking-tight">Reanzly Internal</span>
                 </div>
                 <button
@@ -481,7 +478,7 @@ export function SuperAdminShell() {
                             </div>
                           </button>
                         );
-                      })})
+                      })}
                     </div>
                   );
                 })}
@@ -538,7 +535,8 @@ export function SuperAdminShell() {
           </div>
 
           {/* Scrollable content */}
-          <div className="flex flex-1 flex-col overflow-y-auto scrollbar-thin">
+          <div data-workspace-scroll="superadmin" className="flex flex-1 flex-col overflow-y-auto scrollbar-thin">
+            <WorkspaceSky />
             <div className="mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
               <ErrorBoundary label={SUB_NAV.find((i) => i.id === safeActive)?.label ?? safeActive}>
                 {safeActive === "overview" && <OverviewView onNavigate={(v) => setActive(v as AdminSubView)} />}

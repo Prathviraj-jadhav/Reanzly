@@ -8,7 +8,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { SavageInput, SavageTextarea } from "@/components/shared/savage-input";
 import { DataTable, type Column } from "@/components/shared/data-table";
 import { useAppStore } from "@/lib/store/app-store";
-import type { Driver } from "@/lib/types";
+import type { Driver, Vehicle } from "@/lib/types";
 import { Car, Plus, ArrowUpRight, Calendar, ArrowRightLeft } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -23,7 +23,7 @@ export function DriverVehicleAssignmentTab({ driver }: { driver: Driver }) {
   const { navigateDetail } = useAppStore();
   const [dialogOpen, setDialogOpen] = useState(false);
 
-  const [vehicles, setVehicles] = useState<any[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
 
   useEffect(() => {
     fetch("/api/vehicles")
@@ -136,7 +136,7 @@ export function DriverVehicleAssignmentTab({ driver }: { driver: Driver }) {
           pageSize={10}
           initialSort={{ key: "to", dir: "desc" }}
           onRowClick={(r) => {
-            const v = VEHICLES.find((ve) => ve.name === r.vehicleName);
+            const v = vehicles.find((ve) => ve.name === r.vehicleName);
             if (v) navigateDetail("vehicles", v.id);
           }}
           emptyTitle="No assignment history"
@@ -145,6 +145,7 @@ export function DriverVehicleAssignmentTab({ driver }: { driver: Driver }) {
       </SectionCard>
 
       <AssignVehicleDialog
+        vehicles={vehicles}
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         driverName={driver.name}
@@ -155,6 +156,7 @@ export function DriverVehicleAssignmentTab({ driver }: { driver: Driver }) {
 }
 
 function AssignVehicleDialog({
+  vehicles,
   open,
   onOpenChange,
   driverName,
@@ -164,6 +166,7 @@ function AssignVehicleDialog({
   onOpenChange: (v: boolean) => void;
   driverName: string;
   currentVehicleName?: string;
+  vehicles: Vehicle[];
 }) {
   const [vehicleName, setVehicleName] = useState("");
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
@@ -200,7 +203,7 @@ function AssignVehicleDialog({
                 <SelectValue placeholder="Select vehicle" />
               </SelectTrigger>
               <SelectContent>
-                {VEHICLES.slice(0, 18).map((v) => (
+                {vehicles.slice(0, 18).map((v) => (
                   <SelectItem key={v.id} value={v.name} className="text-[13px]">
                     {v.name} · {v.licensePlate}
                   </SelectItem>

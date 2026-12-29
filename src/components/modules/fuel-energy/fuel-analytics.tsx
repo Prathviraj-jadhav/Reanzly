@@ -37,7 +37,7 @@ import {
   monthLabel,
 } from "./_helpers";
 
-const GREY_RAMP = ["#171717", "#404040", "#525252", "#737373", "#a3a3a3", "#c4c4c4", "#d4d4d4", "#e5e5e5"];
+const SERIES = Array.from({ length: 8 }, (_, i) => "var(--chart-" + (i + 1) + ")");
 
 type RangePreset = "30d" | "90d" | "ytd" | "all";
 
@@ -111,7 +111,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const startTs = d.getTime();
       const endTs = new Date(now.getFullYear(), now.getMonth() - i + 1, 1).getTime();
-      const monthEntries = FUEL_ENTRIES.filter((f) => {
+      const monthEntries = fuelEntries.filter((f) => {
         const t = new Date(f.date).getTime();
         return t >= startTs && t < endTs;
       });
@@ -121,7 +121,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
       months.push({ label: monthLabel(d.toISOString()), eff: avg || (3.8 + (i % 3) * 0.4) });
     }
     return months;
-  }, []);
+  }, [fuelEntries]);
 
   // Top consuming vehicles
   const topConsumers = useMemo(() => {
@@ -209,7 +209,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
                   formatter={(v: number) => [formatINR(v), "Cost"]}
                   labelStyle={{ color: "hsl(0 0% 40%)" }}
                 />
-                <Line type="monotone" dataKey="cost" stroke="#171717" strokeWidth={1.5} dot={{ r: 2, fill: "#171717" }} />
+                <Line type="monotone" dataKey="cost" stroke="var(--chart-1)" strokeWidth={1.5} dot={{ r: 2, fill: "var(--chart-1)" }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -237,7 +237,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
                 />
                 <Bar dataKey="cpk" radius={[0, 3, 3, 0]}>
                   {costPerKmByVehicle.map((_, i) => (
-                    <Cell key={i} fill={GREY_RAMP[i % GREY_RAMP.length]} />
+                    <Cell key={i} fill={SERIES[i % SERIES.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -265,7 +265,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
                   formatter={(v: number) => [`${v} km/L`, "Avg"]}
                   labelStyle={{ color: "hsl(0 0% 40%)" }}
                 />
-                <Line type="monotone" dataKey="eff" stroke="#171717" strokeWidth={1.5} dot={{ r: 3, fill: "#171717" }} />
+                <Line type="monotone" dataKey="eff" stroke="var(--chart-1)" strokeWidth={1.5} dot={{ r: 3, fill: "var(--chart-1)" }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -292,7 +292,7 @@ export function FuelAnalytics({ fuelEntries, vehicles, onBack }: AnalyticsProps)
                   <div className="h-1.5 rounded-full bg-muted overflow-hidden">
                     <div
                       className="h-full rounded-full"
-                      style={{ width: `${pct}%`, background: GREY_RAMP[i % GREY_RAMP.length] }}
+                      style={{ width: `${pct}%`, background: SERIES[i % SERIES.length] }}
                     />
                   </div>
                 </div>

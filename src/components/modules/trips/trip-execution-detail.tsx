@@ -1,4 +1,5 @@
 "use client";
+import { useReferenceRows } from "@/hooks/use-reference-rows";
 import { useState, useMemo } from "react";
 import {
   DetailLayout,
@@ -14,7 +15,7 @@ import {
   tripStatusBadge,
   paymentStatusBadge,
 } from "@/components/shared/status-badge";
-import type { Trip } from "@/lib/types";
+import type { Trip, Driver, Vehicle } from "@/lib/types";
 import {
   Printer,
   Send,
@@ -91,6 +92,8 @@ interface TripExecutionDetailProps {
 
 export function TripExecutionDetail({ tripId, trips, onUpdate }: TripExecutionDetailProps) {
   const { navigate, navigateBack } = useAppStore();
+  const vehicles = useReferenceRows("vehicles");
+  const drivers = useReferenceRows("drivers");
   const [activeTab, setActiveTab] = useState("route");
   const [expenses, setExpenses] = useState<ExpenseItem[]>(() => [
     { id: "e1", type: "Loading", amount: "1200", note: "Origin loading" },
@@ -123,9 +126,9 @@ export function TripExecutionDetail({ tripId, trips, onUpdate }: TripExecutionDe
   const { variant, pulse } = tripStatusBadge(status);
 
   // ===== Synthetic but deterministic per-trip data =====
-  const vehicle = VEHICLES.find((v) => v.id === trip.vehicleId);
-  const driver = DRIVERS.find((d) => d.id === trip.driverId);
-  const secondDriver = DRIVERS[seed % DRIVERS.length];
+  const vehicle = vehicles?.find((v) => v.id === trip.vehicleId);
+  const driver = drivers?.find((d) => d.id === trip.driverId);
+  const secondDriver = "secondDriverId" in trip ? drivers?.find((d) => d.id === trip.secondDriverId) : undefined;
   const pincode = (seed * 7919) % 900000 + 100000;
   const invoiceValue = trip.freightAmount + (seed % 7) * 12000 + 4500;
   const packages = 8 + (seed % 40);
@@ -355,9 +358,9 @@ function AssignmentTab({
   seed,
 }: {
   trip: Trip;
-  vehicle: (ReturnType<typeof VEHICLES.find> extends infer T ? NonNullable<T> : never) | null;
-  driver: (ReturnType<typeof DRIVERS.find> extends infer T ? NonNullable<T> : never) | null;
-  secondDriver: (ReturnType<typeof DRIVERS.find> extends infer T ? NonNullable<T> : never) | null;
+  vehicle: Vehicle | null;
+  driver: Driver | null;
+  secondDriver: Driver | null;
   seed: number;
 }) {
   const [fleetMode, setFleetMode] = useState<"self" | "3pl">("self");
@@ -411,7 +414,7 @@ function AssignmentTab({
           <InfoRow label="License Expiry" value={driver ? formatDate(driver.licenseExpiry) : "-"} mono />
           <InfoRow label="City" value={driver?.city ?? "-"} />
           <InfoRow label="Rating" value={driver ? `★ ${driver.rating.toFixed(1)}` : "-"} />
-          <InfoRow label="Second Driver" value={seed % 3 === 0 ? (secondDriver?.name ?? "-") : "-"} />
+          <InfoRow label="Second Driver" value={secondDriver?.name ?? "-"} />
         </div>
       </SectionCard>
 

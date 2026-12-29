@@ -30,7 +30,7 @@ export function StatusBadge({ children, variant = "outline", className, pulse, t
   const badge = (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.5px] font-medium leading-none whitespace-nowrap",
+        "rz-status inline-flex items-center gap-1.5 rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.5px] font-medium leading-none whitespace-nowrap",
         variant === "solid" && "border-foreground bg-foreground text-background",
         variant === "outline" && "border-border bg-background text-foreground",
         variant === "muted" && "border-transparent bg-muted text-muted-foreground",

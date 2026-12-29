@@ -15,7 +15,7 @@ import {
   type ReportConfigForm, type ReportType,
 } from "./_helpers";
 
-const GREY_RAMP = ["#171717", "#525252", "#737373", "#a3a3a3", "#c4c4c4"];
+const SERIES = Array.from({ length: 5 }, (_, i) => "var(--chart-" + (i + 1) + ")");
 
 interface ReportData {
   rows: Record<string, string>[];
@@ -186,7 +186,7 @@ export function GeneratedReport({ report, form, onBack, onSchedule, onSaveCustom
                     />
                     <Bar dataKey="value" radius={[3, 3, 0, 0]}>
                       {chartData.map((_, i) => (
-                        <Cell key={i} fill={GREY_RAMP[i % GREY_RAMP.length]} />
+                        <Cell key={i} fill={SERIES[i % SERIES.length]} />
                       ))}
                     </Bar>
                   </BarChart>

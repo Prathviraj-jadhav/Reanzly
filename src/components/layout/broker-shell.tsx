@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -193,9 +194,7 @@ export function BrokerShell() {
             <Command className="h-3.5 w-3.5" />
           </button>
           <div className="flex min-w-0 items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] bg-foreground text-[12px] font-bold text-background">
-              RZ
-            </span>
+            <WorkspaceMark />
             <div className="flex min-w-0 items-baseline gap-2">
               <span className="truncate text-[14px] font-semibold tracking-tight">Reanzly</span>
               <span className="hidden shrink-0 rounded-[3px] border border-border px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground sm:inline">
@@ -367,9 +366,7 @@ export function BrokerShell() {
               {/* Drawer header */}
               <div className="flex h-14 shrink-0 items-center justify-between border-b border-border px-4">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] bg-foreground text-[12px] font-bold text-background">
-                    RZ
-                  </span>
+                  <WorkspaceMark />
                   <span className="truncate text-[14px] font-semibold tracking-tight">Reanzly Broker</span>
                 </div>
                 <button
@@ -493,7 +490,8 @@ export function BrokerShell() {
           </div>
 
           {/* Scrollable content */}
-          <div className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
+          <div data-workspace-scroll="broker" className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
+            <WorkspaceSky />
             <div className="mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
               <ErrorBoundary label={activeLabel}>
                 {safeActive === "overview" && (

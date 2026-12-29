@@ -286,7 +286,7 @@ export function OverviewView({ onNavigate }: { onNavigate?: (view: string) => vo
                         <div
                           className={cn(
                             "w-full rounded-t-[2px] transition-all",
-                            i === trend.length - 1 ? "bg-foreground" : "bg-foreground/30",
+                            i === trend.length - 1 ? "bg-primary" : "bg-primary/40",
                           )}
                           style={{ height: `${Math.max(8, h)}%` }}
                         />

@@ -70,7 +70,7 @@ export function SortableWidget({
               <GripVertical className="h-3.5 w-3.5" />
             </button>
           )}
-          <h3 className="truncate text-[12px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
+          <h3 className="truncate text-[13px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
           {isDragging && (
             <span className="ml-1 hidden rounded-[2px] border border-border px-1 py-0.5 text-[9px] tabular text-muted-foreground sm:inline">
               dragging
@@ -107,7 +107,7 @@ export function SortableWidget({
         </div>
       </div>
       {/* ===== Body ===== */}
-      <div className="flex-1 min-h-0 overflow-hidden p-3">
+      <div className="flex-1 min-h-0 overflow-y-auto p-3">
         {children ?? (
           <div className="flex h-full items-center justify-center text-[11px] text-muted-foreground">
             Widget not found: {widgetId}
@@ -134,9 +134,9 @@ export function StaticWidget({
 }) {
   const def = WIDGET_CATALOG_MAP[widgetId];
   return (
-    <div className={cn(sizeClasses(size), "flex flex-col rounded-[6px] border border-border bg-card")}>
+    <div className={cn(sizeClasses(size), "dashboard-widget flex flex-col rounded-[6px] border border-border bg-card")}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <h3 className="truncate text-[12px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
+        <h3 className="truncate text-[13px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
         <span className="text-[9px] tabular uppercase tracking-wider text-muted-foreground/60">
           {WIDGET_SIZE_META[size].label}
         </span>

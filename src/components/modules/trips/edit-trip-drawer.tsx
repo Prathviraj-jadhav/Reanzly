@@ -67,7 +67,10 @@ function fromTrip(t: Trip): EditForm {
 
 export function EditTripDrawer({ open, onClose, trip, onUpdate }: EditTripDrawerProps) {
   const [form, setForm] = useState<EditForm>(() =>
-    trip ? fromTrip(trip) : fromTrip(EMPTY_TRIP),
+    trip ? fromTrip(trip) : {
+      status: "Planned", paymentStatus: "Unpaid", freightAmount: "", expectedDelivery: "",
+      driverId: "", vehicleId: "", eWayBill: "", distanceKm: "",
+    },
   );
 
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);

@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useRef, useState } from "react";
 import { useAppStore, type ModuleId } from "@/lib/store/app-store";
@@ -335,8 +336,8 @@ function MobileSidebar(
           onClick={() => props.navigate("dashboard")}
           className="tap flex items-center gap-2.5"
         >
-          <ReanzlyLogo className="h-5 w-5 shrink-0" />
-          <span className="text-[15px] font-medium tracking-tight text-foreground">Reanzly</span>
+          <WorkspaceMark />
+          <span className="text-[18px] font-semibold tracking-tight text-foreground">Reanzly</span>
         </button>
         <button
           onClick={props.onClose}
@@ -476,7 +477,7 @@ function SidebarContent({
       >
         {/* Online pulse dot - monochrome, sits at the logo corner */}
         <div className="relative shrink-0">
-          <ReanzlyLogo className="h-5 w-5" />
+          <WorkspaceMark />
           <span
             className="pulse-dot absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-foreground ring-2 ring-sidebar"
             aria-label="System online"
@@ -808,6 +809,7 @@ function NavButton({
   const Icon = item.icon;
   const btn = (
     <button
+      aria-current={isActive ? "page" : undefined}
       onClick={() => navigate(item.id)}
       className={cn(
         "tap group relative flex min-h-[32px] w-full items-center gap-2.5 rounded-[5px] px-2.5 py-[6px] text-[13px] transition-colors",
@@ -926,20 +928,5 @@ function MoreSheetItem({
         )}
       </span>
     </button>
-  );
-}
-
-function ReanzlyLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={cn(className, "rean-mark")} aria-label="Reanzly">
-      <path
-        d="M3 12 L7 4 L12 9 L17 4 L21 12 L17 20 L12 15 L7 20 Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <circle cx="12" cy="12" r="2" fill="currentColor" />
-    </svg>
   );
 }

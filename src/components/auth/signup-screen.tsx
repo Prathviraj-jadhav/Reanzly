@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -784,9 +785,9 @@ export function SignupScreen() {
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+    <div data-workspace-auth="" className="flex min-h-screen w-full flex-col bg-background text-foreground">
       {!isSubdomainLocked && (
-        <div className="z-50 flex items-center justify-center gap-2 border-b border-yellow-500/20 bg-yellow-500/5 py-1 text-[11px] text-yellow-600 dark:text-yellow-400">
+        <div className="z-50 flex items-center justify-center gap-2 border-b border-border bg-card py-1 text-[11px] text-primary">
           <span className="font-semibold uppercase tracking-wider">Preview Subdomain:</span>
           <button
             type="button"
@@ -796,7 +797,7 @@ export function SignupScreen() {
             }}
             className={cn(
               "px-2 py-0.5 rounded transition-colors font-mono",
-              signupSubdomain === "app" ? "bg-yellow-500 text-background font-semibold" : "hover:bg-yellow-500/20"
+              signupSubdomain === "app" ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-accent"
             )}
           >
             app.reanzly.com (Fleet App)
@@ -809,7 +810,7 @@ export function SignupScreen() {
             }}
             className={cn(
               "px-2 py-0.5 rounded transition-colors font-mono",
-              signupSubdomain === "freight" ? "bg-yellow-500 text-background font-semibold" : "hover:bg-yellow-500/20"
+              signupSubdomain === "freight" ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-accent"
             )}
           >
             freight.reanzly.com (Marketplace)
@@ -819,9 +820,7 @@ export function SignupScreen() {
       {/* Top hairline brand bar */}
       <header className="flex h-12 shrink-0 items-center justify-between border-b border-border px-4">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-[4px] bg-foreground text-[11px] font-bold text-background">
-            RZ
-          </span>
+          <WorkspaceMark />
           <span className="text-[13px] font-semibold tracking-tight">Reanzly</span>
           <span className="hidden text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:inline">
             Logistics OS
@@ -858,9 +857,9 @@ export function SignupScreen() {
               muted
               playsInline
               loop
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover opacity-20 grayscale motion-reduce:hidden"
             />
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px]" />
+            <WorkspaceSky />
           </div>
 
           <div className="relative z-10 flex items-center gap-2">
@@ -1057,9 +1056,7 @@ export function SignupScreen() {
             <div className="mx-auto w-full max-w-[640px] px-4 py-6 sm:px-8 sm:py-8">
               {/* Mobile brand line */}
               <div className="mb-4 flex items-center gap-2 lg:hidden">
-                <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-foreground text-[12px] font-bold text-background">
-                  RZ
-                </span>
+                <WorkspaceMark />
                 <span className="text-[15px] font-semibold tracking-tight">Reanzly</span>
               </div>
 

@@ -115,17 +115,17 @@ export function BrokerOverview({ onNavigate }: BrokerOverviewProps) {
   return (
     <div className="flex flex-col gap-5">
       {/* Welcome header */}
-      <div className="rounded-[6px] border border-border bg-foreground p-5 text-background sm:p-6">
+      <div className="rz-welcome rounded-[6px] border border-border p-5 text-foreground sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-background/60">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
               <Handshake className="h-3 w-3" />
               Reanzly Broker Portal
             </div>
             <h1 className="mt-2 text-[24px] font-semibold leading-tight tracking-tight sm:text-[28px]">
               Your brokerage at a glance
             </h1>
-            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-background/70">
+            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-muted-foreground">
               Resell Reanzly capacity under your own brand. Set your markup, manage sub-brokers, quote on marketplace loads, run settlement cycles, and get paid via NACH - all from one panel.
             </p>
           </div>
@@ -133,7 +133,7 @@ export function BrokerOverview({ onNavigate }: BrokerOverviewProps) {
             <button
               type="button"
               onClick={() => onNavigate?.("marketplace")}
-              className="tap inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-background/30 bg-background px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-background/90"
+              className="tap inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-primary bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Store className="h-3.5 w-3.5" />
               Browse marketplace
@@ -151,7 +151,7 @@ export function BrokerOverview({ onNavigate }: BrokerOverviewProps) {
         </div>
 
         {/* Inline stats row */}
-        <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-background/20 bg-background/20 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-border bg-border sm:grid-cols-4">
           <StatCell label="Active sub-brokers" value={String(activeSubBrokers)} hint={`${subBrokers.length} total`} />
           <StatCell label="Pending enquiries" value={String(pendingEnquiries)} hint="awaiting your quote" />
           <StatCell label="Quote win rate" value={`${quoteWinRate}%`} hint={`${acceptedQuotes} won / ${decidedQuotes} decided`} />
@@ -335,10 +335,10 @@ export function BrokerOverview({ onNavigate }: BrokerOverviewProps) {
 
 function StatCell({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="bg-foreground p-3">
-      <p className="text-[10px] uppercase tracking-[0.14em] text-background/60">{label}</p>
+    <div className="bg-card p-3">
+      <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       <p className="mt-1 text-[20px] font-semibold tabular-nums leading-none">{value}</p>
-      {hint && <p className="mt-1 text-[10px] text-background/60 tabular">{hint}</p>}
+      {hint && <p className="mt-1 text-[10px] text-muted-foreground tabular">{hint}</p>}
     </div>
   );
 }

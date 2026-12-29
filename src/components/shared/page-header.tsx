@@ -55,7 +55,7 @@ export function PageHeader({
   const { activeView, navigate, navigateBack } = useAppStore();
 
   return (
-    <div className={cn("flex flex-col gap-3 border-b border-border pb-4 animate-slide-up", className)}>
+    <div className={cn("rz-page-heading flex flex-col gap-3 border-b border-border pb-4 animate-slide-up", className)}>
       {/* Breadcrumb */}
       {activeView.breadcrumb.length > 0 && (
         <Breadcrumb>
@@ -92,7 +92,7 @@ export function PageHeader({
             </button>
           )}
           <div className="min-w-0">
-            <h1 className="text-[16px] font-semibold leading-tight tracking-tight text-foreground">{title}</h1>
+            <h1 className="font-semibold leading-tight tracking-tight text-foreground">{title}</h1>
             {description && <p className="mt-1 text-[13px] text-muted-foreground">{description}</p>}
             {meta && meta.length > 0 && (
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -106,7 +106,7 @@ export function PageHeader({
             )}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
           {context}
           {actions}
         </div>

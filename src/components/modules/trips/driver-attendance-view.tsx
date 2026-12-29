@@ -62,7 +62,7 @@ export function DriverAttendanceView({ open, onOpenChange }: DriverAttendanceVie
             </DialogTitle>
             <DialogDescription className="text-[12px] text-muted-foreground">
               {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short", year: "numeric" })}
-              {" · "}{rows.length} drivers on roster
+              {" · "}{rows.length} drivers on roster · Sample data
             </DialogDescription>
           </div>
           <Btn

@@ -1,0 +1,211 @@
+/* All interactive portals use the same hierarchy. Printed documents retain
+   their dedicated paper layout and customer artwork is never recolored. */
+@media screen {
+  :is([data-workspace-scroll], [data-workspace-auth]) {
+    --rz-title: clamp(23px, 2vw, 30px);
+    --rz-number: clamp(21px, 1.8vw, 26px);
+    --rz-label: 11px;
+    --rz-body: 13px;
+    font-family: var(--font-geist-sans), sans-serif;
+  }
+  [data-workspace-scroll] {
+    isolation: isolate;
+    position: relative;
+    min-width: 0;
+    background: var(--background);
+    scroll-padding-block: 14px;
+  }
+  .rz-sky {
+    pointer-events: none;
+    user-select: none;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 230px;
+    max-height: 100%;
+    background:
+      radial-gradient(ellipse 40% 90% at 100% 0%, #b2e3ff 0%, #438dec 38%, transparent 80%),
+      radial-gradient(ellipse 80% 100% at 85% 16%, #1c5baf, #0a3466 54%, transparent 100%);
+    mask-image: linear-gradient(#000 0%, #0009 46%, transparent);
+    opacity: .24;
+  }
+  .dark .rz-sky { opacity: .82; }
+  :root:not(.dark) [data-workspace-scroll] .rz-sky {
+    background: radial-gradient(ellipse at 88% 0%, #509aff, #b3d8ff 48%, transparent 84%);
+    opacity: .36;
+  }
+  .rz-sky canvas { width: 100%; height: 100%; display: block; }
+  .rz-sky::after {
+    position: absolute;
+    content: "";
+    inset: 0;
+    background: url("/freight/starlight.svg") top right / 330px;
+    mask-image: linear-gradient(90deg, transparent, #000);
+  }
+  [data-workspace-scroll="field"] .rz-sky { height: 164px; }
+  [data-workspace-scroll="field"] > div:last-child { min-height: 100%; }
+  [data-workspace-auth] .rz-sky {
+    z-index: 0;
+    height: 100%;
+    opacity: 1;
+    background:
+      radial-gradient(ellipse 95% 55% at 100% 90%, #2f80e8, #0a366cc9 53%, transparent),
+      linear-gradient(135deg, #092b56ed, #020e1bec);
+    mask-image: none;
+  }
+  [data-workspace-auth] .rz-sky canvas { opacity: .42; }
+  [data-workspace-auth] section:has(.rz-sky) { background: #020e1b; }
+  [data-workspace-auth] section:has(.rz-sky) h1 {
+    font-size: clamp(36px, 3.4vw, 56px);
+    letter-spacing: -.046em;
+    text-wrap: balance;
+  }
+  [data-workspace-auth] section:has(.rz-sky) > div:not(:first-child) {
+    text-shadow: 0 1px 12px #000d22aa;
+  }
+  [data-workspace-auth] section:has(.rz-sky) :is(p, li, span):not(.text-white) { color: #e3f3ff; }
+  .rz-mark { width: 30px; height: auto; flex: none; }
+  :root:not(.dark) .rz-mark { filter: brightness(.72) saturate(1.5); }
+
+  body:has([data-workspace-scroll]) {
+    font-family: var(--font-geist-sans), sans-serif;
+  }
+  body:has([data-workspace-scroll]) header.h-14,
+  [data-workspace-auth] > header { background: var(--rz-header); }
+  .sidebar-nav-item button[aria-current="page"] { color: var(--foreground); }
+  .sidebar-nav-item button[aria-current="page"] > span:not(.truncate),
+  body:has([data-workspace-scroll]) button[aria-current="page"].bg-foreground {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .sidebar-nav-item button:not([aria-current]) { color: var(--rz-text-secondary); }
+  .sidebar-nav-item button:is(:hover, :focus-visible):not([aria-current]) svg { color: var(--primary); }
+  [data-workspace-scroll] h1 {
+    font-size: var(--rz-title);
+    line-height: 1.15;
+    font-weight: 580;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .rz-page-heading { gap: 10px; }
+  .rz-page-heading nav { color: var(--primary); }
+  .rz-page-heading p { color: var(--rz-text-secondary); font-size: var(--rz-body); }
+  .rz-page-heading .tabular { color: var(--primary); }
+  .rz-welcome { background: linear-gradient(100deg, var(--card) 12%, color-mix(in srgb, var(--card) 52%, transparent)); }
+  .rz-welcome .tabular { color: var(--primary); }
+  .rz-action,
+  :is([data-workspace-auth], [data-workspace-scroll], [role="dialog"]) button.bg-foreground.text-background {
+    background: linear-gradient(160deg, var(--primary), var(--rz-action-edge));
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: inset 0 1px 0 #ffffff28, 0 3px 14px #0063d51a;
+  }
+  .dark .rz-action { background: linear-gradient(163deg, #e0f6ff, var(--primary)); }
+  .rz-action:hover:enabled { filter: brightness(1.07); }
+  .rz-action:active:enabled { filter: brightness(.95); }
+  [data-workspace-scroll] :is(.bg-card.border, .rz-welcome) {
+    border-radius: 8px;
+    box-shadow: inset 0 1px 0 #97cdff0c, 0 4px 14px #00143308;
+  }
+  [data-workspace-scroll] :is(button, [role="button"]).bg-card:hover {
+    border-color: var(--rz-border-hover);
+  }
+  .dashboard-widget {
+    min-width: 0;
+    background: linear-gradient(155deg, var(--card) 22%, color-mix(in srgb, var(--card) 82%, var(--muted)));
+  }
+  .dashboard-widget > div:first-child {
+    background: color-mix(in srgb, var(--muted) 42%, transparent);
+    border-radius: 8px 8px 0 0;
+  }
+  .dashboard-widget h3 { font-size: var(--rz-body); font-weight: 550; }
+  .dashboard-widget:focus-within { border-color: var(--ring); }
+  .rz-kpi { min-width: 0; }
+  .rz-kpi > div:first-child > span { font-size: var(--rz-label); }
+  .rz-kpi > div:first-child svg { color: var(--primary); }
+  .rz-kpi .rz-metric {
+    color: var(--foreground);
+    font: 570 var(--rz-number)/1.12 var(--font-geist-sans), sans-serif;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-widget > div:nth-child(2):has(> .rz-kpi:only-child) {
+    padding: 0;
+    container-type: size;
+  }
+  .dashboard-widget .rz-kpi:only-child {
+    height: 100%;
+    border: 0;
+    background:
+      radial-gradient(ellipse 90% 90% at 108% 116%, color-mix(in srgb, var(--primary) 22%, transparent), transparent),
+      repeating-radial-gradient(ellipse 64% 85% at 108% 132%, transparent 0 15px, #428de015 15px 16px);
+    box-shadow: none;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    padding: clamp(9px, 9cqh, 22px);
+    gap: 4px;
+  }
+  .dashboard-widget .rz-kpi:only-child > :first-child { align-self: start; }
+  .dashboard-widget .rz-kpi:only-child > :nth-child(n+3) { align-self: end; }
+  .dashboard-widget .rz-kpi:only-child .rz-metric { font-size: clamp(20px, min(20cqh, 13cqw), 46px); }
+  .dashboard-widget .rz-kpi:only-child > div:first-child svg { width: 21px; height: 21px; }
+  .dashboard-widget .rz-kpi[role="button"]:only-child:hover { background-color: var(--accent); }
+  [data-workspace-scroll="field"] section:first-child > button.border-border { background-color: var(--card); }
+  [data-workspace-scroll="field"] section:first-child > button.border-border:hover { background-color: var(--accent); }
+  .rz-status { letter-spacing: .04em; line-height: 1.35; }
+  .rz-status.bg-foreground { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  [data-workspace-scroll] table { font-variant-numeric: tabular-nums; }
+  [data-workspace-scroll] thead th {
+    font-size: var(--rz-label);
+    color: var(--rz-text-secondary);
+    letter-spacing: .025em;
+  }
+  [data-workspace-scroll] tbody tr:hover { background-color: var(--rz-hover); }
+  :is([data-workspace-scroll], [data-workspace-auth], [role="dialog"]) :is(input, textarea, select)::placeholder {
+    color: var(--rz-text-placeholder);
+  }
+  :is([data-workspace-scroll], [data-workspace-auth], [role="dialog"]) :is(input, textarea, select):focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 21%, transparent);
+  }
+  body:has(:is([data-workspace-scroll], [data-workspace-auth])) :is(button, a, [role="button"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  [data-workspace-scroll] :is(.text-muted-foreground\/50,.text-muted-foreground\/60,.text-muted-foreground\/70) {
+    color: var(--rz-text-dim);
+  }
+  [data-workspace-scroll] .recharts-cartesian-grid line { stroke: var(--rz-border); }
+  [data-workspace-scroll] .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground); }
+}
+
+/* Animate individual content surfaces, never drag transforms or fixed layers. */
+@keyframes rz-arrive {
+  from { opacity: .48; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-workspace-scroll] :where(.grid:not(.stagger) > :is(.bg-card, .rz-kpi):not(.dashboard-widget, .grow-in)),
+  .rz-welcome,
+  [data-workspace-auth] section > .relative {
+    animation: rz-arrive 310ms cubic-bezier(.2,.72,.26,1) backwards;
+  }
+  [data-workspace-scroll] .grid:not(.stagger) > .bg-card:nth-child(2) { animation-delay: 38ms; }
+  [data-workspace-scroll] .grid:not(.stagger) > .bg-card:nth-child(3) { animation-delay: 76ms; }
+  [data-workspace-scroll] .grid:not(.stagger) > .bg-card:nth-child(n+4) { animation-delay: 114ms; }
+  [data-workspace-scroll] :is(tbody tr, .rz-status, button.tap, .rz-kpi),
+  .sidebar-nav-item svg, .rz-action {
+    transition: background-color 150ms, color 150ms, border-color 150ms, box-shadow 150ms, transform 140ms ease-out, filter 140ms;
+  }
+  .sidebar-nav-item button:hover svg { transform: translateX(1px); }
+  .rz-action:active:enabled { transform: scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rz-sky canvas { display: none; }
+  .tap:active { transform: none; }
+}
+@media print, (forced-colors: active) {
+  .rz-sky { display: none; }
+}

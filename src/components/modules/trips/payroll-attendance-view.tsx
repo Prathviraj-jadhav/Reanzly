@@ -101,7 +101,7 @@ export function PayrollAttendanceView({ open, onOpenChange }: PayrollAttendanceV
               Payroll Attendance
             </DialogTitle>
             <DialogDescription className="text-[12px] text-muted-foreground">
-              Monthly matrix · drivers × days · P/A/L/T codes · per-driver totals.
+              Sample data · Monthly matrix · drivers × days · P/A/L/T codes · per-driver totals.
             </DialogDescription>
           </div>
           <div className="flex items-center gap-2">

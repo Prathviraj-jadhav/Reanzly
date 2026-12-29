@@ -77,7 +77,7 @@ export function KpiCard({
         }
       }}
       className={cn(
-        "group relative flex flex-col gap-2.5 rounded-[3px] border border-border bg-card p-4 tap",
+        "rz-kpi group relative flex flex-col gap-2.5 rounded-[3px] border border-border bg-card p-4 tap",
         isClickable &&
           "cursor-pointer hover:border-foreground/35 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring transition-colors duration-100",
         className,
@@ -94,7 +94,7 @@ export function KpiCard({
       {/* Row 2: value + delta */}
       <div className="flex items-end justify-between gap-2">
         <div className="flex items-baseline gap-2">
-          <span className="tick-up font-mono text-[20px] font-semibold leading-none tracking-tight tabular text-foreground">
+          <span className="rz-metric tick-up font-mono text-[20px] font-semibold leading-none tracking-tight tabular text-foreground">
             {value}
           </span>
           {delta && (
@@ -127,7 +127,7 @@ export function KpiCard({
         <div className="flex flex-col gap-1">
           <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full rounded-full bg-foreground transition-[width] duration-500 ease-out"
+              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
               style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
             />
           </div>
@@ -168,18 +168,18 @@ export function Sparkline({
 
   return (
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={className} aria-hidden>
-      <path d={areaPath} fill="currentColor" className="text-foreground/10" />
+      <path d={areaPath} fill="currentColor" className="text-primary/10" />
       <path
         d={path}
         fill="none"
         stroke="currentColor"
-        className={trendUp ? "text-foreground" : "text-muted-foreground"}
+        className={trendUp ? "text-primary" : "text-muted-foreground"}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
         strokeLinejoin="round"
         vectorEffect="non-scaling-stroke"
       />
-      <circle cx={w} cy={last} r={1.6} fill="currentColor" className={trendUp ? "text-foreground" : "text-muted-foreground"} />
+      <circle cx={w} cy={last} r={1.6} fill="currentColor" className={trendUp ? "text-primary" : "text-muted-foreground"} />
     </svg>
   );
 }

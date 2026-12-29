@@ -1,5 +1,6 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
+import type { Vehicle } from "@/lib/types";
 import { Btn } from "@/components/shared/btn";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { SavageInput } from "@/components/shared/savage-input";
@@ -66,7 +67,7 @@ export function TripPlanningDrawer({ open, onClose }: TripPlanningDrawerProps) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<TripPlanForm>(EMPTY_TRIP_PLAN);
 
-  const [vehicles, setVehicles] = useState<any[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [drivers, setDrivers] = useState<any[]>([]);
   const [trips, setTrips] = useState<any[]>([]);
 
@@ -295,7 +296,7 @@ export function TripPlanningDrawer({ open, onClose }: TripPlanningDrawerProps) {
         {/* Content */}
         <div className="flex-1 overflow-y-auto scrollbar-thin px-5 py-5">
           {step === 1 && (
-            <Step1Vehicle form={form} update={update} vehicleOptions={vehicleOptions} tripOptions={tripOptions} />
+            <Step1Vehicle form={form} update={update} vehicles={vehicles} vehicleOptions={vehicleOptions} tripOptions={tripOptions} />
           )}
           {step === 2 && (
             <Step2Drivers form={form} update={update} driverOptions={driverOptions} />
@@ -430,15 +431,17 @@ function PillChoice<T extends string>({
 function Step1Vehicle({
   form,
   update,
+  vehicles,
   vehicleOptions,
   tripOptions,
 }: {
   form: TripPlanForm;
   update: <K extends keyof TripPlanForm>(k: K, v: TripPlanForm[K]) => void;
+  vehicles: Vehicle[];
   vehicleOptions: AutocompleteOption[];
   tripOptions: AutocompleteOption[];
 }) {
-  const selectedVeh = VEHICLES.find((v) => v.licensePlate === form.vehicle);
+  const selectedVeh = vehicles.find((v) => v.licensePlate === form.vehicle);
   return (
     <StepShell
       icon={<Truck className="h-4 w-4" />}

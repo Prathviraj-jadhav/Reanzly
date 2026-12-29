@@ -1,4 +1,5 @@
 "use client";
+import { useReferenceRows } from "@/hooks/use-reference-rows";
 import { useState, useMemo } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable, type Column } from "@/components/shared/data-table";
@@ -56,6 +57,7 @@ const DATE_RANGE_PRESETS = [
 
 export function ExpensesList({ expenses, onCreate, onOpenAnalytics, onUpdate, onAdd }: ExpensesListProps) {
   const { navigateDetail } = useAppStore();
+  const trips = useReferenceRows("trips");
   const [editing, setEditing] = useState<Expense | null>(null);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<Set<string>>(new Set());
@@ -290,7 +292,7 @@ export function ExpensesList({ expenses, onCreate, onOpenAnalytics, onUpdate, on
     (e) => e.receiptStatus === "Missing",
   ).length;
   const avgPerTrip =
-    expenses.length > 0 ? Math.round(totalSpend / TRIPS.length) : 0;
+    trips?.length ? Math.round(totalSpend / trips.length) : 0;
   const recent30 = expenses.filter(
     (e) => Date.now() - new Date(e.date).getTime() <= 30 * 86400000,
   ).reduce((s, e) => s + e.amount, 0);
@@ -364,7 +366,7 @@ export function ExpensesList({ expenses, onCreate, onOpenAnalytics, onUpdate, on
         <KpiTile
           icon={<CircleDollarSign className="h-3.5 w-3.5" />}
           label="Avg per Trip"
-          value={formatINR(avgPerTrip)}
+          value={trips ? formatINR(avgPerTrip) : "…"}
         />
       </div>
 

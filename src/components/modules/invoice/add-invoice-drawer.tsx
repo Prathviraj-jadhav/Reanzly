@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Btn } from "@/components/shared/btn";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { toast } from "sonner";
@@ -449,6 +449,8 @@ export function AddInvoiceDrawer({ open, onClose, onAdd }: AddInvoiceDrawerProps
 
 // ===== Step 1: Customer & Billing =====
 function Step1Customer({
+  customers,
+  trips,
   form,
   update,
   selectCustomer,

@@ -7,7 +7,14 @@ import {
 } from "lucide-react";
 import { useAppStore } from "@/lib/store/app-store";
 
-const GREY_PALETTES = [
+const PALETTES = [
+  {
+    id: "midnight",
+    name: "Reanzly Blue",
+    description: "Midnight blue, cool surfaces and ice blue accents.",
+    light: { bg: "#eef5ff", fg: "#071e3a", muted: "#deedff", border: "#b8cfe7" },
+    dark: { bg: "#020e1b", fg: "#f0f8ff", muted: "#123657", border: "#25435f" },
+  },
   {
     id: "ink",
     name: "Ink & Paper",
@@ -44,7 +51,7 @@ type FontSize = "small" | "medium" | "large";
 
 export function AppearanceSection() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
-  const [palette, setPalette] = useState("ink");
+  const [palette, setPalette] = useState("midnight");
   const [density, setDensity] = useState<Density>("comfortable");
   const [fontSize, setFontSize] = useState<FontSize>("medium");
   const { currentRole } = useAppStore();
@@ -57,7 +64,7 @@ export function AppearanceSection() {
 
   const handlePalette = (id: string) => {
     setPalette(id);
-    const p = GREY_PALETTES.find((g) => g.id === id);
+    const p = PALETTES.find((g) => g.id === id);
     toast.success(`Palette: ${p?.name}`, { description: p?.description });
   };
 
@@ -74,13 +81,13 @@ export function AppearanceSection() {
   const handleLogo = () => toast("Logo upload", { description: "PNG/SVG, transparent background, max 200x40px." });
   const handleReset = () => {
     setTheme("dark");
-    setPalette("ink");
+    setPalette("midnight");
     setDensity("comfortable");
     setFontSize("medium");
-    toast("Reset to defaults", { description: "Ink & Paper palette, dark theme, comfortable density, medium font." });
+    toast("Reset to defaults", { description: "Reanzly Blue palette, dark theme, comfortable density, medium font." });
   };
 
-  const activePalette = GREY_PALETTES.find((p) => p.id === palette) || GREY_PALETTES[0];
+  const activePalette = PALETTES.find((p) => p.id === palette) || PALETTES[0];
   const previewColors = theme === "light" ? activePalette.light : theme === "dark" ? activePalette.dark : activePalette.dark;
 
   return (
@@ -88,7 +95,7 @@ export function AppearanceSection() {
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
         <div className="min-w-0">
           <h2 className="text-[20px] font-medium leading-tight tracking-tight text-foreground">Appearance</h2>
-          <p className="mt-0.5 text-[13px] text-muted-foreground">Theme, density, font size, logo. Monochrome only.</p>
+          <p className="mt-0.5 text-[13px] text-muted-foreground">Theme, density, font size, logo. Monochrome palettes.</p>
         </div>
         <Btn icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={handleReset}>Reset to Default</Btn>
       </div>
@@ -111,12 +118,12 @@ export function AppearanceSection() {
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Palette className="h-4 w-4 text-muted-foreground" />
-            <h3 className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">Greyscale Palette</h3>
+            <h3 className="text-[12px] font-medium uppercase tracking-wider text-muted-foreground">Color palette</h3>
           </div>
           <span className="text-[11px] text-muted-foreground">Monochrome - no hue</span>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {GREY_PALETTES.map((p) => (
+          {PALETTES.map((p) => (
             <button
               key={p.id}
               onClick={() => handlePalette(p.id)}

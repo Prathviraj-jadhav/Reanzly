@@ -39,7 +39,7 @@ import {
   monthLabel,
 } from "./_helpers";
 
-const GREY_RAMP = ["#171717", "#525252", "#737373", "#a3a3a3", "#c4c4c4", "#e5e5e5"];
+const SERIES = Array.from({ length: 6 }, (_, i) => "var(--chart-" + (i + 1) + ")");
 
 type DateRangePreset = "7d" | "30d" | "90d" | "ytd" | "all";
 
@@ -179,10 +179,10 @@ export function ExpenseAnalytics({ expenses, onBack }: AnalyticsProps) {
     if (preset.days === 0 && datePreset !== "ytd") {
       // all-time fallback: compare last 90d vs previous 90d
       const now = Date.now();
-      const thisPeriod = EXPENSES.filter(
+      const thisPeriod = expenses.filter(
         (e) => now - new Date(e.date).getTime() <= 90 * 86400000,
       );
-      const lastPeriod = EXPENSES.filter((e) => {
+      const lastPeriod = expenses.filter((e) => {
         const t = new Date(e.date).getTime();
         return t > now - 180 * 86400000 && t <= now - 90 * 86400000;
       });
@@ -191,14 +191,14 @@ export function ExpenseAnalytics({ expenses, onBack }: AnalyticsProps) {
     const days = datePreset === "ytd" ? 365 : preset.days;
     const now = Date.now();
     const thisPeriod = filtered;
-    const lastPeriod = EXPENSES.filter((e) => {
+    const lastPeriod = expenses.filter((e) => {
       const t = new Date(e.date).getTime();
       return (
         t > now - 2 * days * 86400000 && t <= now - days * 86400000
       );
     });
     return { thisPeriod, lastPeriod };
-  }, [filtered, datePreset]);
+  }, [filtered, datePreset, expenses]);
 
   const thisTotal = periodComparison.thisPeriod.reduce((s, e) => s + e.amount, 0);
   const lastTotal = periodComparison.lastPeriod.reduce((s, e) => s + e.amount, 0);
@@ -310,7 +310,7 @@ export function ExpenseAnalytics({ expenses, onBack }: AnalyticsProps) {
                   />
                   <Bar dataKey="amount" radius={[0, 2, 2, 0]}>
                     {costByCategory.map((_, i) => (
-                      <Cell key={i} fill={GREY_RAMP[i % GREY_RAMP.length]} />
+                      <Cell key={i} fill={SERIES[i % SERIES.length]} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -420,9 +420,9 @@ export function ExpenseAnalytics({ expenses, onBack }: AnalyticsProps) {
               <Line
                 type="monotone"
                 dataKey="cpk"
-                stroke="#171717"
+                stroke="var(--chart-1)"
                 strokeWidth={1.5}
-                dot={{ r: 3, fill: "#171717" }}
+                dot={{ r: 3, fill: "var(--chart-1)" }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>

@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useState, useEffect } from "react";
 import { useDriverStore } from "@/lib/store/driver-store";
@@ -103,9 +104,7 @@ export function DriverFieldApp() {
           className="flex items-center gap-2"
           aria-label="Go home"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-foreground text-[11px] font-semibold text-background">
-            R
-          </span>
+          <WorkspaceMark />
           <div className="flex flex-col leading-none">
             <span className="text-[13px] font-semibold tracking-tight">Reanzly</span>
             <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -136,7 +135,8 @@ export function DriverFieldApp() {
       </header>
 
       {/* Scrollable screen area */}
-      <main className="scrollbar-thin flex-1 overflow-y-auto">
+      <main data-workspace-scroll="field" className="scrollbar-thin flex-1 overflow-y-auto">
+        <WorkspaceSky />
         <div className="mx-auto w-full max-w-[640px] px-4 py-4 pb-24">
           {tab === "home" && <DriverHome onNavigate={setTab} />}
           {tab === "trips" && <DriverTrips />}

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   DetailLayout,
   InfoRow,
@@ -13,7 +13,7 @@ import {
   tripStatusBadge,
   paymentStatusBadge,
 } from "@/components/shared/status-badge";
-import type { Trip, TripStatus } from "@/lib/types";
+import type { Invoice, Trip, TripStatus } from "@/lib/types";
 import {
   Printer,
   Send,
@@ -88,7 +88,7 @@ export function TripDetail({ tripId, trips, onUpdate }: TripDetailProps) {
   const [currentStatus, setCurrentStatus] = useState<TripStatus | null>(null);
   const [editOpen, setEditOpen] = useState(false);
 
-  const [invoices, setInvoices] = useState<any[]>([]);
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
   
   useEffect(() => {
     fetch("/api/invoices")
@@ -542,7 +542,7 @@ function FinancialTab({
   outstanding: number;
   rateType: string;
   rateValue: number;
-  linkedInvoice: ReturnType<typeof INVOICES.find>;
+  linkedInvoice: Invoice | undefined;
 }) {
   const seed = parseInt(trip.tripId.replace(/\D/g, "")) || 1;
   const gst = Math.round(trip.freightAmount * 0.05);
@@ -776,7 +776,7 @@ function TripTimelineTab({
   linkedInvoice,
 }: {
   trip: Trip;
-  linkedInvoice?: ReturnType<typeof INVOICES.find>;
+  linkedInvoice?: Invoice | undefined;
 }) {
   const seed = parseInt(trip.tripId.replace(/\D/g, "")) || 1;
   const createdTs = new Date(trip.createdDate).getTime();

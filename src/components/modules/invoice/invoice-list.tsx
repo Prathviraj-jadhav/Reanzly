@@ -1,4 +1,6 @@
 "use client";
+import { useReferenceRows } from "@/hooks/use-reference-rows";
+import { usePaymentsData } from "../payments/use-payments-data";
 import { useState, useMemo, type ReactNode } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable, type Column } from "@/components/shared/data-table";
@@ -146,6 +148,9 @@ export function InvoiceList({
   }, [isCustomer, onCreate]);
 
   const invoicesSource = invoices ?? [];
+  const trips = useReferenceRows("trips");
+  const customers = useReferenceRows("customers");
+  const { payments, loaded: paymentsLoaded } = usePaymentsData();
 
   const uniqueCustomers = useMemo(
     () => Array.from(new Set(invoicesSource.map((i) => i.customer))).sort(),
@@ -1032,8 +1037,8 @@ export function InvoiceList({
       )}
 
       <p className="text-[11px] text-muted-foreground">
-        {invoicesSource.length} invoices · {CUSTOMERS.length} customers ·{" "}
-        {TRIPS.length} trips · {PAYMENTS.length} payments · 18% GST default on
+        {invoicesSource.length} invoices · {customers?.length ?? "…"} customers ·{" "}
+        {trips?.length ?? "…"} trips · {paymentsLoaded ? payments.length : "…"} payments · 18% GST default on
         logistics services
       </p>
     </div>

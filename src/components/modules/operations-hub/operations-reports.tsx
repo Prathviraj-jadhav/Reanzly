@@ -40,7 +40,7 @@ interface ReportsProps {
   onAssigneeChange: (a: string) => void;
 }
 
-const GREY_RAMP = ["#171717", "#525252", "#737373", "#a3a3a3", "#c4c4c4", "#e5e5e5"];
+const SERIES = Array.from({ length: 6 }, (_, i) => "var(--chart-" + (i + 1) + ")");
 
 type DateRangePreset = "7d" | "14d" | "30d" | "90d" | "all";
 
@@ -248,11 +248,11 @@ export function OperationsReports({
                 labelStyle={{ color: "var(--muted-foreground)" }}
                 cursor={{ fill: "var(--accent)" }}
               />
-              <Bar dataKey="planned" fill="#a3a3a3" name="Planned" radius={[2, 2, 0, 0]} />
-              <Bar dataKey="completed" fill="#171717" name="Completed" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="planned" fill="var(--chart-2)" name="Planned" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="completed" fill="var(--chart-1)" name="Completed" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
-          <Legend2 items={[{ label: "Planned", color: "#a3a3a3" }, { label: "Completed", color: "#171717" }]} />
+          <Legend2 items={[{ label: "Planned", color: "var(--chart-2)" }, { label: "Completed", color: "var(--chart-1)" }]} />
         </ChartCard>
 
         {/* Chart 2 - cycle time by department */}
@@ -270,7 +270,7 @@ export function OperationsReports({
               />
               <Bar dataKey="cycleDays" radius={[0, 2, 2, 0]}>
                 {cycleTime.map((_, i) => (
-                  <Cell key={i} fill={GREY_RAMP[i % GREY_RAMP.length]} />
+                  <Cell key={i} fill={SERIES[i % SERIES.length]} />
                 ))}
               </Bar>
             </BarChart>
@@ -289,11 +289,11 @@ export function OperationsReports({
                 labelStyle={{ color: "var(--muted-foreground)" }}
                 cursor={{ fill: "var(--accent)" }}
               />
-              <Bar dataKey="total" fill="#171717" name="Total" radius={[2, 2, 0, 0]} />
-              <Bar dataKey="open" fill="#a3a3a3" name="Open" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="total" fill="var(--chart-1)" name="Total" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="open" fill="var(--chart-2)" name="Open" radius={[2, 2, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
-          <Legend2 items={[{ label: "Total", color: "#171717" }, { label: "Open", color: "#a3a3a3" }]} />
+          <Legend2 items={[{ label: "Total", color: "var(--chart-1)" }, { label: "Open", color: "var(--chart-2)" }]} />
         </ChartCard>
 
         {/* Chart 4 - completion rate by assignee (ranked list) */}

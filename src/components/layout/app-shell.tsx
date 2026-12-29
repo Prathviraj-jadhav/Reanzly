@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useAppStore } from "@/lib/store/app-store";
@@ -62,9 +63,7 @@ export function AppShell({ children }: { children?: React.ReactNode }) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background text-foreground">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-foreground text-[12px] font-bold text-background">
-            RZ
-          </span>
+          <WorkspaceMark />
           <span className="text-[14px] font-semibold tracking-tight">Reanzly</span>
           <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
         </div>
@@ -153,7 +152,8 @@ export function AppShell({ children }: { children?: React.ReactNode }) {
         {/* Global alert banner - shown above the main content when a
             system-wide alert is set in the store. Dismissible per session. */}
         <AlertBanner />
-        <main className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
+        <main data-workspace-scroll="main" className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
+          <WorkspaceSky />
           <div className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-5 sm:py-5 lg:px-8">
             {/* ErrorBoundary wraps the module router so a crash in one
                 module renders a graceful fallback instead of a white screen. */}
@@ -200,4 +200,3 @@ export function AppShell({ children }: { children?: React.ReactNode }) {
     </div>
   );
 }
-

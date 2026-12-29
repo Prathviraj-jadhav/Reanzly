@@ -59,9 +59,9 @@ export function Btn({
         sizeCls,
         block && "w-full",
         variant === "primary" &&
-          "bg-foreground text-background border border-foreground hover:opacity-85 active:bg-foreground",
+          "rz-action bg-primary text-primary-foreground border border-primary",
         variant === "outline" &&
-          "border border-border bg-background text-foreground hover:bg-accent hover:border-[var(--rz-border-hover)]",
+          "border border-border bg-card text-foreground hover:bg-accent hover:border-[var(--rz-border-hover)]",
         variant === "ghost" &&
           "text-muted-foreground font-normal hover:bg-accent hover:text-foreground",
         variant === "link" &&

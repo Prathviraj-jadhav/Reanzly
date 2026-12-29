@@ -1,4 +1,6 @@
 "use client";
+// These two simulated attendance views use the demo roster only.
+import { DRIVERS } from "@/lib/mock-data";
 import type { TripStatus, PaymentStatus, OrderMode, RateType } from "@/lib/types";
 
 // ===== Formatters =====

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./workspace.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -22,8 +23,8 @@ export const metadata: Metadata = {
   keywords: ["logistics", "fleet management", "transportation", "ERP", "supply chain", "Reanzly"],
   authors: [{ name: "Albos Technologies" }],
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/freight/lotus-blue.svg",
+    apple: "/freight/lotus-blue.svg",
   },
 };
 

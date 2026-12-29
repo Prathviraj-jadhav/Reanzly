@@ -1,4 +1,5 @@
 "use client";
+import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useState } from "react";
 import { useAppStore, type PortalType } from "@/lib/store/app-store";
@@ -311,13 +312,11 @@ export function LoginScreen() {
   const copy = portalCopy[portal];
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+    <div data-workspace-auth="" className="flex min-h-screen w-full flex-col bg-background text-foreground">
       {/* Top hairline brand bar */}
       <header className="flex h-12 shrink-0 items-center justify-between border-b border-border px-4">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-[4px] bg-foreground text-[11px] font-bold text-background">
-            RZ
-          </span>
+          <WorkspaceMark />
           <span className="text-[13px] font-semibold tracking-tight">Reanzly</span>
           <span className="hidden text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:inline">
             Logistics OS
@@ -370,15 +369,13 @@ export function LoginScreen() {
               muted
               playsInline
               loop
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover opacity-20 grayscale motion-reduce:hidden"
             />
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px]" />
+            <WorkspaceSky />
           </div>
 
           <div className="relative z-10 flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-white text-[12px] font-bold text-black">
-              RZ
-            </span>
+            <WorkspaceMark />
             <span className="text-[13px] font-medium uppercase tracking-[0.16em]">
               {copy.tag}
             </span>
@@ -467,9 +464,7 @@ export function LoginScreen() {
           <div className="w-full max-w-[440px]">
             {/* Mobile brand line */}
             <div className="mb-6 flex items-center gap-2 lg:hidden">
-              <span className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-foreground text-[12px] font-bold text-background">
-                RZ
-              </span>
+              <WorkspaceMark />
               <span className="text-[15px] font-semibold tracking-tight">Reanzly</span>
             </div>
 
@@ -842,7 +837,7 @@ export function LoginScreen() {
               )}
 
               {resetSuccessMsg && (
-                <p className="rounded-[5px] border border-green-500/20 bg-green-500/5 px-3 py-2 text-[12px] text-green-600">
+                <p className="rounded-[5px] border border-border bg-accent px-3 py-2 text-[12px] text-primary">
                   {resetSuccessMsg}
                 </p>
               )}

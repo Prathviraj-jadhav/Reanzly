@@ -520,16 +520,16 @@ export function OverviewMyFocus({
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
   return (
-    <section className="rounded-[6px] border border-border bg-card overflow-hidden">
+    <section className="rz-welcome rounded-[6px] border border-border overflow-hidden">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2.5">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="flex h-5 w-5 items-center justify-center rounded-[3px] bg-foreground text-background">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="flex h-5 w-5 items-center justify-center rounded-[3px] bg-primary text-primary-foreground">
             <ArrowUpRight className="h-3 w-3" />
           </span>
-          <h3 className="text-[13px] font-medium text-foreground truncate">
+          <h1 className="text-foreground truncate">
             {greeting}, {currentStaff.name.split(" ")[0]}
-          </h3>
+          </h1>
           <span className="text-[10px] text-muted-foreground shrink-0">
             Your focus as {role.label}
           </span>

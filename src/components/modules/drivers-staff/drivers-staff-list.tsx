@@ -1,4 +1,5 @@
 "use client";
+import { useReferenceRows } from "@/hooks/use-reference-rows";
 import { useState, useMemo } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { DataTable, type Column } from "@/components/shared/data-table";
@@ -53,6 +54,8 @@ type SubTab = "all" | "drivers" | "staff";
 
 export function DriversStaffList({ drivers, onCreate, onUpdate }: DriversStaffListProps) {
   const { navigateDetail } = useAppStore();
+  const vehicles = useReferenceRows("vehicles");
+  const trips = useReferenceRows("trips");
   const [subTab, setSubTab] = useState<SubTab>("all");
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<Set<string>>(new Set());
@@ -520,7 +523,7 @@ export function DriversStaffList({ drivers, onCreate, onUpdate }: DriversStaffLi
 
       <p className="text-[11px] text-muted-foreground">
         {drivers.length} employees across {DEPARTMENTS.length} departments ·{" "}
-        {VEHICLES.length} vehicles · {TRIPS.length} trips tracked
+        {vehicles?.length ?? "…"} vehicles · {trips?.length ?? "…"} trips tracked
       </p>
 
       <EditEmployeeDrawer

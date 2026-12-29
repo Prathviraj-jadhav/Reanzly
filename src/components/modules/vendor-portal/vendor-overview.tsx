@@ -77,17 +77,17 @@ export function VendorOverview({ onNavigate }: VendorOverviewProps) {
   return (
     <div className="flex flex-col gap-5">
       {/* Welcome header */}
-      <div className="rounded-[6px] border border-border bg-foreground p-5 text-background sm:p-6">
+      <div className="rz-welcome rounded-[6px] border border-border p-5 text-foreground sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-background/60">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
               <Truck className="h-3 w-3" />
               Reanzly Vendor Portal · Read-only access
             </div>
             <h1 className="mt-2 text-[24px] font-semibold leading-tight tracking-tight sm:text-[28px]">
               Your shipments, live.
             </h1>
-            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-background/70">
+            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-muted-foreground">
               No noise, no dashboards you&apos;ll never use. Track your trips, invoices, PODs and ledger - exactly what you need, nothing more.
             </p>
           </div>
@@ -95,7 +95,7 @@ export function VendorOverview({ onNavigate }: VendorOverviewProps) {
             <button
               type="button"
               onClick={() => onNavigate?.("shipments")}
-              className="tap inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-background/30 bg-background px-3 text-[12px] font-medium text-foreground transition-colors hover:bg-background/90"
+              className="tap inline-flex h-9 items-center gap-1.5 rounded-[5px] border border-primary bg-primary px-3 text-[12px] font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Truck className="h-3.5 w-3.5" />
               View shipments
@@ -113,7 +113,7 @@ export function VendorOverview({ onNavigate }: VendorOverviewProps) {
         </div>
 
         {/* Inline stats row */}
-        <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-background/20 bg-background/20 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-border bg-border sm:grid-cols-4">
           <StatCell label="Active shipments" value={String(kpis.activeShipments)} hint={`${kpis.inTransit} in transit`} />
           <StatCell label="Delivered (30d)" value={String(kpis.delivered30d)} hint="last 30 days" />
           <StatCell label="Outstanding invoices" value={String(kpis.outstandingInvoices)} hint={formatINRCompact(kpis.outstandingBalanceINR)} />
@@ -337,10 +337,10 @@ export function VendorOverview({ onNavigate }: VendorOverviewProps) {
 
 function StatCell({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="bg-foreground p-3">
-      <p className="text-[10px] uppercase tracking-[0.14em] text-background/60">{label}</p>
+    <div className="bg-card p-3">
+      <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       <p className="mt-1 text-[20px] font-semibold tabular leading-none">{value}</p>
-      {hint && <p className="mt-1 text-[10px] text-background/60 tabular">{hint}</p>}
+      {hint && <p className="mt-1 text-[10px] text-muted-foreground tabular">{hint}</p>}
     </div>
   );
 }
