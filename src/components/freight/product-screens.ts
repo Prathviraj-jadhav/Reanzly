@@ -9,8 +9,8 @@ export const productScreens = {
   },
   fleet: {
     label: "Fleet map",
-    height: 900,
-    src: "/freight/product/fleet-map.webp",
+    height: 880,
+    src: "/freight/product/dispatch-map.webp",
     detail: "Check vehicle status and location when a tracking feed is available.",
     href: "/fleet",
     action: "View fleet management",

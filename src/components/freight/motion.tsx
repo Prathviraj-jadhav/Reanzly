@@ -125,41 +125,6 @@ export function usePanelMotion(ref: RefObject<HTMLElement | null>, change: numbe
   }, { scope: ref, dependencies: [change, enabled], revertOnUpdate: true });
 }
 
-// Keep the frame mounted so it can resize smoothly as users swap screens.
-export function useShowcaseMotion(
-  frame: RefObject<HTMLDivElement | null>,
-  previousHeight: RefObject<number | null>,
-  index: number,
-) {
-  useGSAP(() => {
-    const element = frame.current;
-    const start = previousHeight.current;
-    if (!element?.firstElementChild || start === null) return;
-
-    const panel = element.firstElementChild;
-    const end = panel.getBoundingClientRect().height;
-    const media = gsap.matchMedia();
-    media.add(motionPreference, () => {
-      if (Math.abs(start - end) > 1) {
-        gsap.fromTo(element, { height: start, overflow: "clip" }, {
-          height: end,
-          duration: 0.28,
-          ease: "power2.out",
-          clearProps: "height,overflow",
-        });
-      }
-      gsap.fromTo(panel, { opacity: 0.86, y: 3 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.26,
-        ease: "power2.out",
-        clearProps: "opacity,transform",
-      });
-    });
-    return () => media.revert();
-  }, { scope: frame, dependencies: [index], revertOnUpdate: true });
-}
-
 export function useFormMotion(ref: RefObject<HTMLFormElement | null>) {
   useGSAP(() => {
     const form = ref.current;

@@ -94,7 +94,57 @@
 .stamp span { color: var(--copy); }
 .foot { bottom: 23px; color: var(--ink); }
 .foot span { margin-left: auto; }
-.map { width: 100%; }
+.checkpoint {
+  position: relative;
+  margin: 0;
+  isolation: isolate;
+  color: white;
+  background: #161616;
+  min-height: clamp(360px, 34vw, 448px);
+}
+.checkpoint img { object-fit: cover; opacity: 0; }
+.checkpoint img[data-active=true] { opacity: 1; }
+.checkpoint img:first-child { object-position: 33% center; }
+.checkpoint figcaption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(16px, 2.2vw, 30px);
+  background: linear-gradient(#0009, transparent 24%, transparent 48%, #000c);
+}
+.checkpoint figcaption div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.checkpoint figcaption div:first-child {
+  margin-bottom: auto;
+  font: 500 12px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.checkpoint figcaption div:nth-child(2) { font-size: 17px; }
+.checkpoint figcaption strong { font: 500 clamp(34px,4vw,54px)/1 Newsreader, Georgia, serif; letter-spacing: -.035em; }
+.checkpoint ol { display: flex; gap: 5px; padding: 0; margin: 15px 0 0; list-style: none; }
+.checkpoint li {
+  flex: 1;
+  border-top: 3px solid #ffffff57;
+  padding-top: 7px;
+  font-size: 12px;
+  color: #eee;
+}
+.checkpoint li[data-passed=true] { border-color: white; }
+.checkpoint li[aria-current] { font-weight: 700; color: white; }
+@media (max-width: 780px) {
+  .checkpoint { min-height: 0; aspect-ratio: 1.55; }
+  .checkpoint figcaption div:first-child { font-size: 10px; }
+  .checkpoint ol { margin-top: 7px; }
+  .checkpoint li { padding-top: 3px; }
+}
+
 .desk {
   padding: clamp(24px, 3.5vw, 52px);
   display: flex;
@@ -224,8 +274,8 @@
 .reply span { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: var(--accent); background: var(--raised); font-size: 12px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .track { transition: stroke-dashoffset .55s ease; }
-  .marker, .heading svg { transition: transform .55s ease; }
+  .checkpoint img { transition: opacity .4s ease; }
+  .heading svg { transition: transform .55s ease; }
   .chart circle { transition: stroke-dasharray .15s, stroke-dashoffset .15s; }
   .parcel { animation: load .24s ease-out; }
   .heading a:hover svg { transform: translate(2px,-2px); }
@@ -244,8 +294,7 @@
   .heading p { max-width: 56ch; }
   .visual { min-height: 280px; padding: 42px 0 38px; }
   .chart { width: min(70%, 228px); }
-  .map, .bay { width: min(100%, 490px); }
-  .map { margin-block: -17px; }
+  .bay { width: min(100%, 490px); }
   .stamp { top: 16px; }
   .foot { bottom: 15px; }
   .paper, .chat { margin-block: 13px; }

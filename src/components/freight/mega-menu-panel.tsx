@@ -27,7 +27,7 @@ export function MegaMenuPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate
         </div>
       ))}
       <FreightLink className={styles.feature} href={menu.feature.href} onNavigate={onNavigate}>
-        <div className={styles.featureImage}>
+        <div className={styles.featureImage} data-duotone={menu.feature.image.startsWith("/freight/product/") ? undefined : ""}>
           <Image
             alt=""
             fill

@@ -40,12 +40,9 @@
 .site ::selection { background: var(--ice); color: var(--paper); }
 .site :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
 
-/* Dark product captures and photography retain their original contrast.
-   Light UI captures use the reversed scale for the dark product preview. */
-.site img:not([src*="lotus-blue"]) { filter: url("#freight-blue"); }
-.site img:is([src*="owner-dashboard"], [src*="invoices.webp"], [src*="trips.webp"], [src*="customer-portal"]) {
-  filter: url("#freight-screen");
-}
+/* Only art-directed photography uses the brand duotone. Keep product
+   screenshots, diagrams and checkpoint photographs in their native colors. */
+.site :is([data-scene], [data-duotone]) img { filter: url("#freight-blue"); }
 .site :is(button, summary) {
   cursor: pointer;
 }

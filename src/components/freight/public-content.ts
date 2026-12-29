@@ -9,7 +9,7 @@ import { productScreens, type ProductScreen } from "./product-screens";
 import type { FreightScene } from "./freight-photo";
 
 const [workflows, ...homeSections] = previousHome;
-const paperwork = block("From paperwork to trip record", "Drag the line to compare a sample document with the details your team checks in Reanzly.", { id: "trip-paperwork" });
+const paperwork = block("From paperwork to trip record", "Choose a sample document. Watch the scan turn notes and paperwork into fields your team can check.", { id: "trip-paperwork" });
 export const homeBlocks: Block[] = [
   workflows, paperwork, journeyBlock, finderBlock, offerBlock,
   ...homeSections.filter((section) => section.tag !== "Trip lifecycle"),

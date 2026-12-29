@@ -1,8 +1,9 @@
 "use client";
-import { ClipboardList, FileCheck2, LayoutDashboard, MapPin, ReceiptText, Sparkles, UsersRound } from "lucide-react";
+import { ClipboardList, FileCheck2, LayoutDashboard, MapPin, Pause, Play, ReceiptText, Sparkles, UsersRound } from "lucide-react";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { usePanelMotion, useShowcaseMotion } from "./motion";
+import { usePanelMotion } from "./motion";
+import { usePreviewPlayback } from "./use-preview-playback";
 import { ProductFrame, ProductWindow } from "./product-frame";
 import { FreightBands } from "./freight-bands";
 import { productScreens } from "./product-screens";
@@ -79,42 +80,93 @@ function PreviewSelection({ select }: { select: (index: number) => void }) {
 }
 
 export function Preview() {
-  const [index, setIndex] = useState(0);
-  const current = useRef(0);
+  const [{ index, last, reverse }, show] = useState({ index: 0, last: -1, reverse: false });
   const frame = useRef<HTMLDivElement>(null);
-  const previousHeight = useRef<number | null>(null);
-  useShowcaseMotion(frame, previousHeight, index);
-  const tab = productTabs[index];
-  const select = useCallback((next: number) => {
-    if (current.current === next) return;
-    previousHeight.current = frame.current?.getBoundingClientRect().height ?? null;
-    current.current = next;
-    setIndex(next);
+  const tabs = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const { playing, enabled, setEnabled } = usePreviewPlayback(frame);
+  const [hover, setHover] = useState(false);
+  const select = useCallback((next: number, backwards = false) => {
+    show(current => next === current.index ? current : { index: next, last: current.index, reverse: backwards });
   }, []);
+  const step = useCallback((delta: number) => {
+    select((index + delta + productTabs.length) % productTabs.length, delta < 0);
+  }, [index, select]);
+
+  useEffect(() => {
+    if (!playing || hover) return;
+    const timer = window.setTimeout(() => step(1), 7000);
+    return () => window.clearTimeout(timer);
+  }, [playing, hover, step]);
+
+  useEffect(() => {
+    const group = tabs.current;
+    const button = group?.children[index];
+    if (!group || !(button instanceof HTMLElement)) return;
+    if (group.scrollWidth > group.clientWidth) {
+      group.scrollTo({ left: button.offsetLeft + (button.offsetWidth - group.clientWidth) / 2 });
+    }
+  }, [index]);
 
   return (
-    <div className={s.preview + " " + p.homePreview} id="product-preview">
+    <div className={s.preview + " " + p.homePreview} id="product-preview"
+      role="region" aria-roledescription="carousel" aria-label="Reanzly product previews">
       <Suspense fallback={null}>
         <PreviewSelection select={select} />
       </Suspense>
-      <div className={p.switcher} role="group" aria-label="Product screens">
-        {productTabs.map(({ screen, icon: Icon }, i) => (
-          <button type="button" key={screen} aria-pressed={index === i} onClick={() => select(i)}>
-            <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
-            {screen === "rean" ? "Rean AI" : productScreens[screen].label}
-          </button>
-        ))}
-      </div>
-      <div className={p.previewPanel}>
-        <div className={p.previewSizing} ref={frame}>
-          <div data-panel key={tab.screen}>
-            {tab.screen === "rean" ? (
+      <div className={p.previewPanel} ref={frame} data-reverse={reverse || undefined}
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+        onFocusCapture={() => setEnabled(false)}
+        onTouchStart={event => {
+          const point = event.touches[0];
+          touch.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+        }}
+        onTouchCancel={() => { touch.current = null; }}
+        onTouchEnd={event => {
+          if (!touch.current) return;
+          const dx = event.changedTouches[0].clientX - touch.current.x;
+          const dy = event.changedTouches[0].clientY - touch.current.y;
+          touch.current = null;
+          if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            setEnabled(false);
+            step(dx < 0 ? 1 : -1);
+          }
+        }}>
+        {productTabs.map(({ screen }, i) => (
+          <div key={screen} inert={i !== index} aria-hidden={i !== index} data-panel
+            data-slide={i === index ? (last < 0 ? "initial" : "current") : i === last ? "last" : undefined}>
+            {screen === "rean" ? (
               <ProductWindow><Questions /></ProductWindow>
             ) : (
-              <ProductFrame screen={tab.screen} priority={index === 0} showLink />
+              <ProductFrame screen={screen} priority={i === 0} showLink />
             )}
           </div>
+        ))}
+      </div>
+      <div className={p.controls}>
+        <div className={p.switcher} ref={tabs} role="group" aria-label="Product screens"
+          onKeyDown={event => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const delta = event.key === "ArrowRight" ? 1 : -1;
+            const next = (Array.from(event.currentTarget.children).indexOf(event.target as Element) + delta + productTabs.length) % productTabs.length;
+            setEnabled(false);
+            select(next, delta < 0);
+            (event.currentTarget.children[next] as HTMLButtonElement).focus({ preventScroll: true });
+          }}>
+          {productTabs.map(({ screen, icon: Icon }, i) => (
+            <button type="button" key={screen} aria-pressed={index === i}
+              onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setEnabled(false); }}
+              onClick={() => { setEnabled(false); select(i, i < index); }}>
+              <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+              {screen === "rean" ? "Rean AI" : productScreens[screen].label}
+            </button>
+          ))}
         </div>
+        <button type="button" className={p.play} onClick={() => { setHover(false); setEnabled(!enabled); }}
+          aria-label={enabled ? "Pause product previews" : "Play product previews"}>
+          {enabled ? <Pause size={16} /> : <Play size={16} />}
+        </button>
       </div>
     </div>
   );

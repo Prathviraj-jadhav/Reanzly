@@ -1,9 +1,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarCheck2,
   Check,
-  ClipboardCheck,
   Database,
   FileCheck2,
   Layers,
@@ -11,7 +9,6 @@ import {
   MapPin,
   ShieldCheck,
   Sparkles,
-  Timer,
   Truck,
 } from "lucide-react";
 import type { Block, LinkItem } from "./content-types";
@@ -22,6 +19,7 @@ import { PlanningBoard, RoleWorkspace } from "./home-examples";
 import { Tool } from "./interactive";
 import { FreightLink } from "./link";
 import { Questions } from "./preview";
+import { OperationsMap } from "./operations-map";
 import { ProductArtwork } from "./product-frame";
 import p from "./home-lower.module.css";
 
@@ -57,9 +55,6 @@ function Planning({ block }: SectionProps) {
   );
 }
 
-const operationIcons = [Truck, Timer, ClipboardCheck, CalendarCheck2];
-const operationTones = ["sky", "steel", "ice", "cobalt"] as const;
-
 function Operations({ block }: SectionProps) {
   return (
     <section className={p.operations} id="operations" aria-labelledby="operations-title" data-reveal>
@@ -68,34 +63,7 @@ function Operations({ block }: SectionProps) {
           <Intro block={block} id="operations-title" />
           <TextLinks links={block.actions} />
         </div>
-        <div className={p.operationsGrid}>
-          <div className={p.opsQueue}>
-            <div className={p.boardBar}>
-              <strong>Control tower</strong>
-              <span>Sample trips</span>
-            </div>
-            <ul>
-              {block.cards.map((card, index) => {
-                const Icon = operationIcons[index] ?? Truck;
-                return (
-                  <li className={p.opsRow} key={card.title}>
-                    <span className={p.opsIcon} data-tone={operationTones[index]}><Icon size={18} aria-hidden="true" /></span>
-                    <div>
-                      <strong>{card.title}</strong>
-                      <p>{card.text}</p>
-                    </div>
-                    <span className={p.opsStatus} data-tone={operationTones[index]}>{card.tag === "Waiting for POD" ? "Proof missing" : card.tag}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <figure className={p.opsFigure}>
-            <div className={p.frameBar}><span /> <span /> <span /> <small>Fleet map</small></div>
-            <ProductArtwork screen="fleet" sizes="(max-width: 920px) 89vw, 580px" />
-            <figcaption>Fleet map preview · sample data</figcaption>
-          </figure>
-        </div>
+        <OperationsMap cards={block.cards} />
       </div>
     </section>
   );

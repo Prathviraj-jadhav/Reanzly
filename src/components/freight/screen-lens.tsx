@@ -19,9 +19,9 @@ const hotspots: Record<ProductScreen, Focus[]> = {
     ["Assignment", 75, 58, "Check the vehicle, driver and current trip status."],
   ],
   fleet: [
-    ["Route", 46, 67, "Read the planned lane and the tracking availability note."],
-    ["Vehicle status", 87, 42, "See how many vehicles are active, idle or offline."],
-    ["GPS feed", 87, 66, "Check for a GPS feed before treating a route as a current location."],
+    ["Route", 38, 56, "Follow the route from Mumbai to Pune and the last report at Lonavala."],
+    ["Vehicle status", 85, 36, "See how many vehicles are active, idle or offline."],
+    ["GPS feed", 85, 81, "Check for a GPS feed before treating a route as a current location."],
   ],
   documents: [
     ["Receipts", 33, 54, "Match a lorry receipt to the associated trip ID."],
