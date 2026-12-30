@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import type { Block, LinkItem } from "./content-types";
 import { detailIcon } from "./detail-icons";
-import { FreightBands } from "./freight-bands";
 import { FreightPhoto } from "./freight-photo";
 import { PlanningBoard, RoleWorkspace } from "./home-examples";
 import { Tool } from "./interactive";
@@ -109,7 +108,7 @@ function Driver({ block }: SectionProps) {
           {block.cards.map((card, index) => {
             const Icon = driverIcons[index] ?? Truck;
             return (
-              <li key={card.title}>
+              <li key={card.title} data-motion-item>
                 <span className={p.icon}><Icon size={19} aria-hidden="true" /></span>
                 <div>
                   <h3>{card.title}</h3>
@@ -128,19 +127,18 @@ function Driver({ block }: SectionProps) {
 function Assistant({ block }: SectionProps) {
   return (
     <section className={p.assistant} id="rean-workspace" aria-labelledby="rean-workspace-title" data-reveal>
-      <FreightBands pattern="steps" />
       <div className={p.shell + " " + p.assistantShell}>
         <div>
           <Intro block={block} id="rean-workspace-title" />
           <ul className={p.assistantBenefits}>
             {block.cards.map((card) => (
-              <li key={card.title}><Sparkles size={16} aria-hidden="true" /> {card.text}</li>
+              <li key={card.title} data-motion-item><Sparkles size={16} aria-hidden="true" /> {card.text}</li>
             ))}
           </ul>
           <TextLinks links={block.actions} />
         </div>
         <div className={p.assistantDemo}>
-          <Questions />
+          <Questions illustrated />
         </div>
       </div>
     </section>
@@ -157,7 +155,7 @@ function Platform({ block }: SectionProps) {
           const Icon = detailIcon(link.href, card.title);
           const screen = link.href === "/move" ? "trips" : link.href === "/fleet" ? "fleet" : undefined;
           return (
-            <FreightLink key={card.title} href={link.href} className={p.moduleCard} data-featured={!!screen || undefined}>
+            <FreightLink key={card.title} href={link.href} className={p.moduleCard} data-motion-item data-featured={!!screen || undefined}>
               <div className={p.moduleCopy}>
                 <span className={p.icon}><Icon size={20} aria-hidden="true" /></span>
                 <div><h3>{card.title}</h3><p>{card.text}</p></div>
@@ -184,7 +182,7 @@ function Solutions({ block }: SectionProps) {
           const link = card.links[0];
           const Icon = detailIcon(link.href, card.title);
           return (
-            <li key={card.title}>
+            <li key={card.title} data-motion-item>
               <FreightLink href={link.href}>
                 <span className={p.icon}><Icon size={19} aria-hidden="true" /></span>
                 <div><h3>{card.title}</h3><p>{card.text}</p></div>
@@ -202,7 +200,7 @@ export function PlanGrid({ block }: SectionProps) {
   return (
     <div className={p.planGrid}>
       {block.cards.map((card) => (
-        <article key={card.title} className={p.planCard} data-featured={card.title === "Growth" || undefined}>
+        <article key={card.title} className={p.planCard} data-motion-item data-featured={card.title === "Growth" || undefined}>
           <h3>{card.title}</h3>
           <p>{card.text}</p>
           <ul>
@@ -278,7 +276,7 @@ export function HomeTrust() {
         </div>
         <div className={p.trustGrid}>
           {trustLinks.map(([Icon, title, text, href]) => (
-            <FreightLink key={title} href={href} className={p.trustCard}>
+            <FreightLink key={title} href={href} className={p.trustCard} data-motion-item>
               <Icon size={21} aria-hidden="true" />
               <div><h3>{title}</h3><p>{text}</p></div>
               <ArrowUpRight size={16} aria-hidden="true" />

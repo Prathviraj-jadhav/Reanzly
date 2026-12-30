@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { usePanelMotion } from "./motion";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { FreightLink } from "./link";
@@ -5,9 +7,11 @@ import type { MegaMenu } from "./mega-menu-data";
 import styles from "./navigation.module.css";
 
 export function MegaMenuPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate: () => void }) {
+  const panel = useRef<HTMLDivElement>(null);
+  usePanelMotion(panel, menu.title);
   return (
-    <div className={styles.panelGrid}>
-      <div className={styles.intro}>
+    <div ref={panel} className={styles.panelGrid}>
+      <div className={styles.intro} data-panel-part>
         <p className={styles.introTitle}>{menu.title}</p>
         <p>{menu.description}</p>
         <FreightLink href={menu.action.href} onNavigate={onNavigate}>
@@ -15,7 +19,7 @@ export function MegaMenuPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate
         </FreightLink>
       </div>
       {menu.columns.map(({ label, links }) => (
-        <div className={styles.linkGroup} key={label}>
+        <div className={styles.linkGroup} data-panel-part key={label}>
           <p>{label}</p>
           <ul aria-label={label}>
             {links.map((link) => (
@@ -26,7 +30,7 @@ export function MegaMenuPanel({ menu, onNavigate }: { menu: MegaMenu; onNavigate
           </ul>
         </div>
       ))}
-      <FreightLink className={styles.feature} href={menu.feature.href} onNavigate={onNavigate}>
+      <FreightLink className={styles.feature} data-panel-part href={menu.feature.href} onNavigate={onNavigate}>
         <div className={styles.featureImage} data-duotone={menu.feature.image.startsWith("/freight/product/") ? undefined : ""}>
           <Image
             alt=""

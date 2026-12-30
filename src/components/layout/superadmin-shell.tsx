@@ -1,5 +1,5 @@
 "use client";
-import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
+import { WorkspaceMark } from "@/components/workspace/workspace-sky";
 
 import { useState, useMemo, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -536,7 +536,6 @@ export function SuperAdminShell() {
 
           {/* Scrollable content */}
           <div data-workspace-scroll="superadmin" className="flex flex-1 flex-col overflow-y-auto scrollbar-thin">
-            <WorkspaceSky />
             <div className="mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
               <ErrorBoundary label={SUB_NAV.find((i) => i.id === safeActive)?.label ?? safeActive}>
                 {safeActive === "overview" && <OverviewView onNavigate={(v) => setActive(v as AdminSubView)} />}

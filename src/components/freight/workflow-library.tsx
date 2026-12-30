@@ -85,7 +85,7 @@ export function WorkflowLibrary({ block }: { block: Block }) {
             const rean = href === "/?preview=rean#product-preview";
             const scene = workflowScenes[href];
             return (
-              <FreightLink key={href} href={href} className={styles.card} data-category={filterByRoute[href]}>
+              <FreightLink key={href} href={href} className={styles.card} data-panel-part data-category={filterByRoute[href]}>
                 <div className={styles.cardArt}>
                   {scene && (
                     <div className={styles.backdrop} aria-hidden="true">

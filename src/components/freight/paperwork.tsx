@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, ClipboardList, FileCheck2, Pause, Play, ReceiptText, ScanLine } from "lucide-react";
 import type { Block } from "./content-types";
 import { FreightLink } from "./link";
@@ -59,10 +61,40 @@ function RecordView({ sample }: { sample: Sample }) {
 }
 
 function Scan({ sample, playing }: { sample: Sample; playing: boolean }) {
+  const windowRef = useRef<HTMLDivElement>(null);
+  const scan = useRef<gsap.core.Timeline | null>(null);
+  useGSAP(() => {
+    const pane = windowRef.current;
+    if (!pane) return;
+    const media = gsap.matchMedia();
+    media.add({ vertical: "(max-width: 740px)", all: "all" }, ({ conditions }) => {
+      const vertical = conditions?.vertical;
+      const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 2.5 });
+      timeline.to(pane.querySelectorAll(`.${p.track}`), {
+        ...(vertical ? { yPercent: 100 } : { xPercent: 100 }),
+        duration: 3.5, ease: "power2.inOut",
+      }, 0.8)
+        .to(pane.querySelector(`.${p.beam} svg`), {
+          scale: 1.24, repeat: 1, yoyo: true, duration: 0.9, ease: "sine.inOut",
+        }, 1.65)
+        .from(pane.querySelectorAll(`.${p.outgoing} > :first-child dd`), {
+          opacity: 0.18, x: -10, stagger: 0.12, duration: 0.55, ease: "power2.out",
+        }, 3.71);
+      scan.current = timeline;
+      if (pane.dataset.playing === "true") timeline.play();
+      return () => { scan.current = null; };
+    });
+    return () => media.revert();
+  }, { scope: windowRef });
+
+  useEffect(() => {
+    scan.current?.paused(!playing);
+  }, [playing]);
+
   // Two identical tracks move together behind fixed masks. Only the visual
   // representation changes at the midpoint. Expose each document once.
   return (
-    <div className={p.window} data-playing={playing}>
+    <div ref={windowRef} className={p.window} data-playing={playing}>
       <div className={p.incoming}>
         <div className={p.track}><Paper sample={sample} /></div>
         <div className={p.track} aria-hidden="true"><Paper sample={sample} /></div>

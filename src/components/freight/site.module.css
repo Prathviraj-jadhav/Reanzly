@@ -4,18 +4,18 @@
   font-display: swap;
 }
 .site {
-  /* Freight UI. Use one blue scale for surfaces, typography and interaction. */
-  --paper: #020e1b;
-  --field: #05182b;
-  --surface: #081e34;
-  --panel: #0d2945;
-  --raised: #123657;
+  /* Neutral page and card surfaces. Reserve blue for controls and artwork. */
+  --paper: #0c0c0c;
+  --field: #121212;
+  --surface: #191919;
+  --panel: #202020;
+  --raised: #292929;
   --selected: #174778;
-  --line: #25435f;
-  --outline: #4f779f;
-  --ink: #f0f8ff;
-  --copy: #cee1f4;
-  --muted: #a4bdd7;
+  --line: #353535;
+  --outline: #737373;
+  --ink: #fafafa;
+  --copy: #dedede;
+  --muted: #bcbcbc;
   --accent: #91d4ff;
   --ice: #daf4ff;
   --action: #1559b6;
@@ -251,26 +251,10 @@
 }
 .hero {
   padding: 56px 20px 44px;
-  background-position: center -92px;
-  background-size: 100% calc(100% + 92px);
+  background: var(--paper);
   overflow: hidden;
   position: relative;
   isolation: isolate;
-}
-.haze {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0;
-  /* Reuse the responsive artwork and keep the text area clear. */
-  background: var(--paper);
-  background-image: inherit;
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 115% 110%;
-  transform: scaleX(-1);
-  mask-image: linear-gradient(to right, black, transparent 42% 58%, black);
 }
 .pill {
   display: inline-block;
@@ -609,7 +593,7 @@
   font-size: clamp(40px, 6vw, 76px);
 }
 .footer {
-  background: var(--surface);
+  background: var(--field);
   border-top: 1px solid var(--line);
   padding: 44px 0 18px;
 }

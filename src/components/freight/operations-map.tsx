@@ -2,7 +2,10 @@
 
 import Image from "next/image";
 import { CalendarCheck2, ClipboardCheck, Timer, Truck } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useMotion } from "./motion";
+import { routeTraces } from "./route-traces";
 import type { Block } from "./content-types";
 import p from "./home-lower.module.css";
 
@@ -18,8 +21,49 @@ function tripRoute(id: string) {
   return Object.hasOwn(routes, id) ? routes[id as keyof typeof routes] : null;
 }
 
+function RouteTrace({ file }: { file: keyof typeof routeTraces }) {
+  const ref = useRef<SVGSVGElement>(null);
+  useMotion(ref, (overlay) => {
+    const line = overlay.querySelector("path")!;
+    const dot = overlay.querySelector("circle")!;
+    const length = line.getTotalLength();
+    const progress = { distance: 0 };
+    const start = line.getPointAtLength(0);
+    dot.setAttribute("cx", String(start.x));
+    dot.setAttribute("cy", String(start.y));
+    const trace = gsap.timeline({
+      scrollTrigger: {
+        trigger: overlay, start: "top 90%", end: "bottom 10%",
+        toggleActions: "restart reset restart reset",
+      },
+    });
+    trace.set(overlay, { opacity: 1 })
+      .fromTo(line, { strokeDasharray: length, strokeDashoffset: length }, {
+        strokeDashoffset: 0, duration: 1.8, ease: "power1.inOut",
+      })
+      .to(progress, {
+        distance: length, duration: 1.8, ease: "power1.inOut",
+        onUpdate() {
+          const { x, y } = line.getPointAtLength(progress.distance);
+          dot.setAttribute("cx", String(x));
+          dot.setAttribute("cy", String(y));
+        },
+      }, 0)
+      .to(dot, { attr: { r: 34 }, fillOpacity: 0, duration: 0.55 }, 1.8)
+      .to(overlay, { opacity: 0, duration: 0.55 }, 1.8);
+  }, [file]);
+
+  return (
+    <svg className={p.trace} ref={ref} viewBox="0 0 800 450" aria-hidden="true">
+      <path d={routeTraces[file]} fill="none" stroke="#102c63" strokeWidth="5" strokeLinecap="round" />
+      <circle r="10" fill="#102c63" stroke="white" strokeWidth="4" />
+    </svg>
+  );
+}
+
 export function OperationsMap({ cards }: { cards: Block["cards"] }) {
   const [selected, select] = useState(0);
+  const [loaded, setLoaded] = useState<string>();
   const trip = cards[selected];
   const route = tripRoute(trip.title);
   return (
@@ -34,7 +78,7 @@ export function OperationsMap({ cards }: { cards: Block["cards"] }) {
             const sample = tripRoute(card.title);
             const Icon = sample?.icon ?? Truck;
             return (
-              <li key={card.title}>
+              <li key={card.title} data-motion-item>
                 <button className={p.opsRow} type="button" aria-pressed={selected === index}
                   aria-controls="fleet-sample" disabled={!sample} onClick={() => select(index)}>
                   <span className={p.opsIcon} data-tone={sample?.tone}><Icon size={18} aria-hidden="true" /></span>
@@ -55,7 +99,8 @@ export function OperationsMap({ cards }: { cards: Block["cards"] }) {
           <a className={p.routeImage} href={`/freight/product/route-${route.file}.webp`} target="_blank" rel="noopener"
             aria-label={`Open full map for ${trip.title} in a new tab`}>
             <Image src={`/freight/product/route-${route.file}.webp`} alt={trip.text + " " + route.report}
-              width={1600} height={900} sizes="(max-width: 920px) 94vw, 560px" />
+              key={route.file} onLoad={() => setLoaded(route.file)} width={1600} height={900} sizes="(max-width: 920px) 94vw, 560px" />
+            {loaded === route.file && <RouteTrace file={route.file} />}
           </a>
         )}
         <figcaption>Sample route · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></figcaption>

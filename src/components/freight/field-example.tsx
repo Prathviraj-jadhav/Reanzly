@@ -29,7 +29,7 @@ export function FieldExample({ kind }: { kind: Example }) {
           <FreightLink href={href}>{link} <ArrowUpRight size={17} aria-hidden="true" /></FreightLink>
         </div>
       </div>
-      <div className={x.stage}><Panel /></div>
+      <div className={x.stage} data-motion-item><Panel /></div>
     </section>
   );
 }

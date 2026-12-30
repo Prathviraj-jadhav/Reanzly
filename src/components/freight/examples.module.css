@@ -95,6 +95,7 @@
 .foot { bottom: 23px; color: var(--ink); }
 .foot span { margin-left: auto; }
 .checkpoint {
+  overflow: clip;
   position: relative;
   margin: 0;
   isolation: isolate;
@@ -274,7 +275,6 @@
 .reply span { width: 24px; height: 24px; display: grid; place-items: center; flex: none; color: var(--accent); background: var(--raised); font-size: 12px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .checkpoint img { transition: opacity .4s ease; }
   .heading svg { transition: transform .55s ease; }
   .chart circle { transition: stroke-dasharray .15s, stroke-dashoffset .15s; }
   .parcel { animation: load .24s ease-out; }

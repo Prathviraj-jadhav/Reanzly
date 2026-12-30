@@ -1,177 +1,174 @@
 "use client";
+
 import { useRef, type ReactNode, type RefObject } from "react";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const motionPreference = "(prefers-reduced-motion: no-preference)";
-const scrollEdge = 72;
 
-function observeReveals(reveals: Map<HTMLElement, gsap.core.Animation>) {
+// Scope animations to the current component. A preference or route change
+// restores the original styles and removes only the triggers we own.
+export function useMotion<T extends Element>(
+  ref: RefObject<T | null>,
+  setup: (root: T) => void | (() => void),
+  dependencies: unknown[] = [],
+) {
+  useGSAP(() => {
+    const root = ref.current;
+    if (!root) return;
+    const media = gsap.matchMedia();
+    media.add(motionPreference, () => setup(root));
+    return () => media.revert();
+  }, { scope: ref, dependencies, revertOnUpdate: true });
+}
+
+function rise(target: gsap.TweenTarget, distance: number, stagger: gsap.TweenVars["stagger"] = 0) {
+  return gsap.fromTo(target, { opacity: 0.12, y: distance }, {
+    opacity: 1, y: 0, duration: 0.52, stagger, ease: "power3.out",
+    clearProps: "opacity,transform", paused: true, immediateRender: false,
+  });
+}
+
+// Observe the actual rows instead of staggering an entire long section.
+// Only siblings entering together share a delay. Keyboard focus always wins.
+function revealOnEntry(items: Map<HTMLElement, gsap.core.Animation>, replay = false) {
+  if (!items.size) return;
   if (!("IntersectionObserver" in window)) {
-    reveals.forEach((animation) => animation.play());
+    items.forEach((animation) => animation.progress(1));
     return;
   }
-
   const observer = new IntersectionObserver((entries) => {
+    const groups = new Map<HTMLElement, number>();
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const target = entry.target as HTMLElement;
-      const animation = reveals.get(target);
-      if (target.contains(document.activeElement)) animation?.progress(1).pause();
-      else animation?.play();
-      observer.unobserve(target);
+      const item = entry.target as HTMLElement;
+      const animation = items.get(item);
+      if (!animation) continue;
+      if (item.contains(document.activeElement)) {
+        animation.progress(1).pause();
+        continue;
+      }
+      if (!entry.isIntersecting) {
+        // Reversing a translated row above the viewport can push it back
+        // across the boundary and trigger a second reveal.
+        if (replay && animation.progress() > 0 && entry.boundingClientRect.top > 0) animation.timeScale(2).reverse();
+        continue;
+      }
+      const group = item.parentElement ?? item;
+      const position = groups.get(group) ?? 0;
+      groups.set(group, position + 1);
+      animation.timeScale(1).delay(Math.min(position, 4) * 0.075).restart(true);
+      if (!replay) observer.unobserve(item);
     }
-  }, { rootMargin: "32px 0px" });
-
-  const listeners = [...reveals].map(([target, animation]) => {
-    const finish = () => {
-      animation.progress(1).pause();
-      observer.unobserve(target);
-    };
-    target.addEventListener("focusin", finish);
-    observer.observe(target);
-    return () => target.removeEventListener("focusin", finish);
   });
 
+  const finish = (event: FocusEvent) => {
+    const item = event.currentTarget as HTMLElement;
+    items.get(item)?.progress(1).pause();
+    if (!replay) observer.unobserve(item);
+  };
+  items.forEach((_, item) => {
+    item.addEventListener("focusin", finish);
+    observer.observe(item);
+  });
   return () => {
     observer.disconnect();
-    listeners.forEach((remove) => remove());
+    items.forEach((_, item) => item.removeEventListener("focusin", finish));
   };
 }
 
-function observeScrollFades(root: HTMLElement) {
-  if (!("IntersectionObserver" in window)) return;
-
-  const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
-  const targets = sections.flatMap((section) => {
-    const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-motion-item]"));
-    if (!cards.length) return [section];
-    // Reveal the headings and cards separately, so their opacity never multiplies.
-    return [...section.querySelectorAll<HTMLElement>(":scope > small, :scope > h2, :scope > p"), ...cards];
+function openingSequence(root: HTMLElement) {
+  const hero = root.querySelector<HTMLElement>("main > section:first-child");
+  if (!hero) return;
+  const preview = hero.querySelector("#product-preview");
+  const stage = hero.querySelector("[data-preview-stage]");
+  const intro = gsap.timeline({ defaults: { ease: "power3.out", duration: 0.72 } });
+  if (hero.contains(document.activeElement)) return;
+  hero.querySelectorAll<HTMLElement>("[data-enter]").forEach((item, i) => {
+    const title = item.tagName === "H1";
+    intro.from(item, {
+      y: title ? 36 : 20, opacity: title ? 0.36 : 0,
+      ...(title && { clipPath: "inset(0 0 92% 0)" }),
+      clearProps: "transform,opacity,clipPath",
+    }, i * 0.115);
   });
-
-  const states = new Map(targets.map((target) => {
-    const { top, bottom, width, height } = target.getBoundingClientRect();
-    const visible = width > 0 && height > 0 && bottom >= scrollEdge && top <= window.innerHeight - scrollEdge;
-    const fade = gsap.fromTo(target, { opacity: 0.8 }, {
-      opacity: 1,
-      duration: 0.36,
-      ease: "sine.inOut",
-      paused: true,
+  if (preview && stage) {
+    intro.from(stage, { y: 54, opacity: 0, duration: 0.9, clearProps: "opacity,transform" }, 0.4);
+    gsap.fromTo(preview, { scale: 0.93, rotationX: 6, transformPerspective: 1300, transformOrigin: "50% 0%" }, {
+      scale: 1, rotationX: 0, ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "+=390", scrub: 0.45 },
     });
-    fade.progress(visible || target.contains(document.activeElement) ? 1 : 0).pause();
-    const state = { fade, visible };
-    return [target, state] as const;
-  }));
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const target = entry.target as HTMLElement;
-      const state = states.get(target);
-      if (!state) continue;
-      state.visible = entry.isIntersecting;
-      if (target.contains(document.activeElement)) state.fade.progress(1).pause();
-      else if (state.visible) state.fade.play();
-      else state.fade.reverse();
-    }
-  }, { rootMargin: `-${scrollEdge}px 0px` });
-
-  const listeners = [...states].map(([target, state]) => {
-    const focus = () => state.fade.progress(1).pause();
-    const blur = (event: FocusEvent) => {
-      if (event.relatedTarget instanceof Node && target.contains(event.relatedTarget)) return;
-      if (!state.visible) state.fade.reverse();
-    };
-    target.addEventListener("focusin", focus);
-    target.addEventListener("focusout", blur);
-    observer.observe(target);
-    return () => {
-      target.removeEventListener("focusin", focus);
-      target.removeEventListener("focusout", blur);
-    };
-  });
-
-  return () => {
-    observer.disconnect();
-    listeners.forEach((remove) => remove());
-  };
+  }
+  const finish = () => intro.progress(1);
+  hero.addEventListener("focusin", finish);
+  return () => hero.removeEventListener("focusin", finish);
 }
 
-function entrance(target: gsap.TweenTarget, { y = 8, duration = 0.42, stagger = 0 }: { y?: number; duration?: number; stagger?: number } = {}) {
-  return gsap.fromTo(target, { opacity: 0.62, y }, {
-    opacity: 1,
-    y: 0,
-    duration,
-    stagger,
-    ease: "power2.out",
-    clearProps: "opacity,transform",
-    immediateRender: false,
-    paused: true,
+function scrollArtwork(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>("[data-pattern]").forEach((art) => {
+    const wave = art.dataset.pattern === "wave";
+    gsap.from(art.children, {
+      scaleY: 0.18, transformOrigin: wave ? "center" : "bottom",
+      stagger: { amount: 0.55, from: wave ? "center" : "start" }, ease: "none",
+      scrollTrigger: { trigger: art, start: "top 97%", end: "center 54%", scrub: 0.4 },
+    });
+  });
+  root.querySelectorAll<HTMLElement>('[data-treatment="quiet"] > div:first-child').forEach((photo) => {
+    if (photo.closest("[data-category]")) return;
+    gsap.fromTo(photo, { scale: 1.12, yPercent: -5 }, {
+      yPercent: 5, ease: "none",
+      scrollTrigger: { trigger: photo.parentElement, start: "top bottom", end: "bottom top", scrub: 0.45 },
+    });
   });
 }
 
 export function usePanelMotion(ref: RefObject<HTMLElement | null>, change: number | string | boolean, enabled = true) {
-  useGSAP(() => {
-    const element = ref.current;
-    if (!element || !enabled) return;
-    const media = gsap.matchMedia();
-    media.add(motionPreference, () => {
-      if (!element.contains(document.activeElement)) entrance(element, { y: 6, duration: 0.32 }).play();
-    });
-    return () => media.revert();
-  }, { scope: ref, dependencies: [change, enabled], revertOnUpdate: true });
+  useMotion(ref, (panel) => {
+    if (!enabled || panel.contains(document.activeElement)) return;
+    const parts = panel.querySelectorAll<HTMLElement>(":scope > [data-panel-part]");
+    const reveal = rise(parts.length ? parts : panel, 16, { amount: Math.min(0.36, parts.length * 0.055) });
+    const bar = panel.querySelector("[data-cost-bar]");
+    const transition = gsap.timeline({ paused: true }).add(reveal.play(), 0);
+    if (bar) transition.from(bar, {
+      scaleX: 0, transformOrigin: "left", duration: 0.85, ease: "power3.out", clearProps: "transform,transformOrigin",
+    }, 0.12);
+    return revealOnEntry(new Map([[panel, transition]]));
+  }, [change, enabled]);
 }
 
 export function useFormMotion(ref: RefObject<HTMLFormElement | null>) {
-  useGSAP(() => {
-    const form = ref.current;
-    if (!form) return;
-    const media = gsap.matchMedia();
-    media.add(motionPreference, () => {
-      const fields = form.querySelectorAll<HTMLElement>("[data-form-field]");
-      if (!fields.length) return;
-      const reveal = entrance(fields, { y: 8, duration: 0.36, stagger: 0.035 });
-      return observeReveals(new Map([[form, reveal]]));
-    });
-    return () => media.revert();
-  }, { scope: ref });
+  useMotion(ref, (form) => {
+    const fields = form.querySelectorAll<HTMLElement>("[data-form-field]");
+    if (fields.length) return revealOnEntry(new Map([[form, rise(fields, 18, 0.065)]]));
+  });
 }
 
 export function Motion({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  useGSAP(
-    () => {
-      const root = ref.current;
-      if (!root) return;
-      const media = gsap.matchMedia();
-      media.add(motionPreference, () => {
-        const opening = root.querySelectorAll<HTMLElement>("[data-enter]");
-        if (opening.length) entrance(opening, { y: 10, stagger: 0.055 }).play();
-
-        const stopFades = observeScrollFades(root);
-
-        const haze = root.querySelector<HTMLElement>("[data-haze]");
-        if (!haze) return stopFades;
-        if (haze.dataset.haze === "ambient") {
-          gsap.to(haze, { opacity: 0.42, duration: 0.85, ease: "sine.out" });
-          return stopFades;
-        }
-        if (!("IntersectionObserver" in window)) return stopFades;
-        const fade = gsap.to(haze, { opacity: 0.85, duration: 5, ease: "sine.inOut", repeat: -1, yoyo: true, paused: true });
-        const visibility = new IntersectionObserver(([entry]) => fade.paused(!entry.isIntersecting));
-        visibility.observe(haze);
-        return () => {
-          visibility.disconnect();
-          stopFades?.();
-        };
+  useMotion(ref, (root) => {
+    const stopOpening = openingSequence(root);
+    scrollArtwork(root);
+    const items = new Map<HTMLElement, gsap.core.Animation>();
+    root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((section) => {
+      if (section.querySelector("[data-enter]")) return;
+      section.querySelectorAll<HTMLElement>("h2, :scope > small, :scope > p, [data-motion-item], details").forEach((item) => {
+        if (item.parentElement?.closest("[data-motion-item]")) return;
+        items.set(item, rise(item, item.tagName === "H2" ? 32 : 24));
       });
-      return () => media.revert();
-    },
-    { scope: ref, dependencies: [pathname], revertOnUpdate: true },
-  );
+    });
+    const stopReveals = revealOnEntry(items, true);
+    // Filters, FAQs and forms change the positions of artwork below them.
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => ScrollTrigger.refresh(true));
+    resize?.observe(root);
+    return () => {
+      resize?.disconnect();
+      stopOpening?.();
+      stopReveals?.();
+    };
+  }, [pathname]);
   return <div ref={ref}>{children}</div>;
 }

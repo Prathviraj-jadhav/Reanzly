@@ -2,7 +2,9 @@
 import { ClipboardList, FileCheck2, LayoutDashboard, MapPin, Pause, Play, ReceiptText, Sparkles, UsersRound } from "lucide-react";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { usePanelMotion } from "./motion";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { useMotion, usePanelMotion } from "./motion";
 import { usePreviewPlayback } from "./use-preview-playback";
 import { ProductFrame, ProductWindow } from "./product-frame";
 import { FreightBands } from "./freight-bands";
@@ -62,9 +64,9 @@ export function Questions({ illustrated = false }: { illustrated?: boolean }) {
         ))}
       </div>
       <div ref={answer} aria-live="polite">
-        <small>Sample answer</small>
-        <h3>{examples[selected][0]}</h3>
-        <p>{examples[selected][1]}</p>
+        <small data-panel-part>Sample answer</small>
+        <h3 data-panel-part>{examples[selected][0]}</h3>
+        <p data-panel-part>{examples[selected][1]}</p>
         {illustrated && <FreightBands pattern="wave" />}
       </div>
     </div>
@@ -93,10 +95,34 @@ export function Preview() {
     select((index + delta + productTabs.length) % productTabs.length, delta < 0);
   }, [index, select]);
 
+  useMotion(frame, (stage) => {
+    const previous = stage.querySelector('[data-slide="last"]');
+    const current = stage.querySelector('[data-slide="current"]');
+    if (!previous || !current) return;
+    const direction = reverse ? -1 : 1;
+    gsap.timeline({ defaults: { duration: 0.72, ease: "power3.inOut" } })
+      .fromTo(previous, { visibility: "visible", xPercent: 0 }, {
+        xPercent: -100 * direction, clearProps: "transform,visibility",
+      })
+      .fromTo(current, { xPercent: 100 * direction }, {
+        xPercent: 0, clearProps: "transform",
+      }, 0);
+  }, [index]);
+
+  // The playhead drives both the countdown and the next slide. Pausing
+  // preserves the time remaining, even when the tab or frame is offscreen.
+  const countdown = useRef<gsap.core.Tween | null>(null);
+  useGSAP(() => {
+    const line = tabs.current?.querySelector('[aria-pressed="true"] [data-duration]');
+    if (!line) return;
+    countdown.current = gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1, paused: true, duration: 7, ease: "none", onComplete: () => step(1),
+    });
+    return () => { countdown.current = null; };
+  }, { scope: tabs, dependencies: [step], revertOnUpdate: true });
+
   useEffect(() => {
-    if (!playing || hover) return;
-    const timer = window.setTimeout(() => step(1), 7000);
-    return () => window.clearTimeout(timer);
+    countdown.current?.paused(!playing || hover);
   }, [playing, hover, step]);
 
   useEffect(() => {
@@ -114,7 +140,7 @@ export function Preview() {
       <Suspense fallback={null}>
         <PreviewSelection select={select} />
       </Suspense>
-      <div className={p.previewPanel} ref={frame} data-reverse={reverse || undefined}
+      <div className={p.previewPanel} ref={frame} data-preview-stage
         onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
         onFocusCapture={() => setEnabled(false)}
         onTouchStart={event => {
@@ -160,6 +186,7 @@ export function Preview() {
               onClick={() => { setEnabled(false); select(i, i < index); }}>
               <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
               {screen === "rean" ? "Rean AI" : productScreens[screen].label}
+              <span data-duration aria-hidden="true" />
             </button>
           ))}
         </div>

@@ -34,9 +34,7 @@
   inset: 0 auto 0 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse at 98% 2%, var(--raised), transparent 56%),
-    linear-gradient(110deg, var(--raised), var(--panel));
+  background: var(--field);
   border-block: 1px solid var(--line);
   content: "";
 }
@@ -90,19 +88,8 @@
 
 .site .innerHero {
   padding: clamp(42px, 6.5vw, 86px) max(24px, calc((100% - 1200px) / 2));
-  background:
-    linear-gradient(90deg, var(--paper), #021126e8 34%, transparent 93%),
-    var(--horizon);
+  background: var(--paper);
   text-align: left;
-}
-
-.site .innerHero::after {
-  inset: 0 0 0 48%;
-  border: 0;
-  background-image:
-    linear-gradient(90deg, #78bcff24 1px, transparent 1px),
-    linear-gradient(#78bcff24 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at 77% 35%, black, transparent 72%);
 }
 
 .site .innerHero > small {
@@ -187,13 +174,6 @@
   background: var(--accent);
 }
 .site .closing a:hover { background: var(--ice); color: var(--paper); }
-@media (max-width: 900px) {
-  .site .innerHero {
-    background:
-      linear-gradient(170deg, var(--paper) 14%, #021128da 57%, #00133130 88%),
-      var(--horizon);
-  }
-}
 .site .closing a:focus-visible { outline-color: var(--focus); }
 @media (max-width: 800px) {
   .site .closing {
@@ -210,8 +190,8 @@
 
 .site .footer {
   margin-top: clamp(32px, 5vw, 62px);
-  border-top: 1px solid var(--accent);
-  background: var(--panel);
+  border-top: 1px solid var(--line);
+  background: var(--field);
 }
 
 .site .footer :is(nav h2, p, a, span) {

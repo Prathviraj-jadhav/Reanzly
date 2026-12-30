@@ -15,24 +15,12 @@
     background: var(--background);
     scroll-padding-block: 14px;
   }
+  /* The sky is artwork for the sign-in panel only. */
   .rz-sky {
     pointer-events: none;
     user-select: none;
     position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: 230px;
-    max-height: 100%;
-    background:
-      radial-gradient(ellipse 40% 90% at 100% 0%, #b2e3ff 0%, #438dec 38%, transparent 80%),
-      radial-gradient(ellipse 80% 100% at 85% 16%, #1c5baf, #0a3466 54%, transparent 100%);
-    mask-image: linear-gradient(#000 0%, #0009 46%, transparent);
-    opacity: .24;
-  }
-  .dark .rz-sky { opacity: .82; }
-  :root:not(.dark) [data-workspace-scroll] .rz-sky {
-    background: radial-gradient(ellipse at 88% 0%, #509aff, #b3d8ff 48%, transparent 84%);
-    opacity: .36;
+    inset: 0;
   }
   .rz-sky canvas { width: 100%; height: 100%; display: block; }
   .rz-sky::after {
@@ -42,16 +30,12 @@
     background: url("/freight/starlight.svg") top right / 330px;
     mask-image: linear-gradient(90deg, transparent, #000);
   }
-  [data-workspace-scroll="field"] .rz-sky { height: 164px; }
   [data-workspace-scroll="field"] > div:last-child { min-height: 100%; }
   [data-workspace-auth] .rz-sky {
     z-index: 0;
-    height: 100%;
-    opacity: 1;
     background:
       radial-gradient(ellipse 95% 55% at 100% 90%, #2f80e8, #0a366cc9 53%, transparent),
       linear-gradient(135deg, #092b56ed, #020e1bec);
-    mask-image: none;
   }
   [data-workspace-auth] .rz-sky canvas { opacity: .42; }
   [data-workspace-auth] section:has(.rz-sky) { background: #020e1b; }

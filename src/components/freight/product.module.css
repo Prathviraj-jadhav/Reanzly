@@ -11,6 +11,7 @@
 }
 
 .switcher button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,6 +35,15 @@
   color: var(--ink);
 }
 
+.switcher [data-duration] {
+  position: absolute;
+  pointer-events: none;
+  inset: auto 5px 2px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
 .controls {
   display: flex;
   justify-content: center;
@@ -69,9 +79,7 @@
   border-radius: 11px;
   touch-action: pan-y pinch-zoom;
   box-shadow: 0 22px 66px -24px #00071570;
-  --entry: 100%;
 }
-.previewPanel[data-reverse] { --entry: -100%; }
 .previewPanel > [data-panel][inert] {
   position: absolute;
   visibility: hidden;
@@ -106,14 +114,7 @@
   overflow-y: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .previewPanel > [data-slide="current"] { animation: arrive .56s cubic-bezier(.22,.68,.22,1); }
-  .previewPanel > [data-slide="last"] { animation: leave .56s cubic-bezier(.22,.68,.22,1); }
   .switcher { scroll-behavior: smooth; }
-  @keyframes arrive { from { transform: translateX(var(--entry)); } }
-  @keyframes leave {
-    from { visibility: visible; transform: translateX(0); }
-    to { visibility: visible; transform: translateX(calc(-1 * var(--entry))); }
-  }
 }
 @media (max-width: 740px) {
   .previewPanel .caption { display: grid; gap: 7px; min-height: 130px; text-align: left; }

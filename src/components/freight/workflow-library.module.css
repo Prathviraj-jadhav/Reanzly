@@ -1,6 +1,6 @@
 .section {
   border-block: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--field);
   padding: clamp(46px, 6.7vw, 90px) 0;
   scroll-margin-top: 24px;
 }

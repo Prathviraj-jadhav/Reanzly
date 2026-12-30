@@ -21,7 +21,7 @@ function TripCosts({ fuel, tolls, other }: { fuel: number; tolls: number; other:
   ];
   return (
     <div className={f.costs}>
-      <div className={f.costBar} aria-hidden="true">
+      <div className={f.costBar} data-cost-bar aria-hidden="true">
         {costs.map(({ name, value, color }) => (
           <span key={name} style={{ flexGrow: value, backgroundColor: color }} />
         ))}

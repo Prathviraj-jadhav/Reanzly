@@ -261,9 +261,7 @@
 
 .operations {
   border-block: 1px solid var(--line);
-  background:
-    radial-gradient(ellipse at 91% 18%, var(--raised), transparent 52%),
-    linear-gradient(120deg, var(--panel), var(--panel));
+  background: var(--field);
 }
 
 .operationsGrid {
@@ -394,7 +392,8 @@
 }
 .frameBar > small { color: var(--accent); flex: none; }
 .opsFigure .frameBar > span { font-size: 12px; text-align: right; color: var(--copy); }
-.routeImage { margin-block: auto; display: block; }
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.routeImage { position: relative; margin-block: auto; display: block; }
 .routeImage img { display: block; width: 100%; height: auto; }
 .opsFigure figcaption a { white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
 .opsFigure figcaption a:hover { color: var(--ink); }
@@ -609,11 +608,6 @@
   background: var(--field);
   color: var(--ink);
 }
-.assistant > [data-pattern] {
-  z-index: -1;
-  left: 32%;
-  mask-image: linear-gradient(100deg, transparent 2%, black 68%);
-}
 .driver .intro small::before,
 .estimator .intro small::before,
 .assistant .intro small::before,
@@ -661,6 +655,17 @@
   background: var(--surface);
   color: var(--copy);
   box-shadow: 0 24px 45px #0007154d;
+}
+
+.assistantDemo > div > div:last-child {
+  position: relative;
+  overflow: clip;
+  padding-bottom: 92px;
+}
+
+.assistantDemo [data-pattern="wave"] {
+  inset: auto 8% 18px;
+  height: 56px;
 }
 
 .assistantDemo strong {
@@ -848,8 +853,7 @@
 
 .plans {
   border-block: 1px solid var(--line);
-  background:
-    linear-gradient(120deg, var(--panel), var(--panel) 68%, var(--raised));
+  background: var(--field);
 }
 
 .planGrid {
@@ -1006,7 +1010,7 @@
 
 .trust {
   border-block: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--field);
 }
 
 .trustIntro {
@@ -1089,11 +1093,6 @@
 
 @media (max-width: 880px) {
   .lanePhoto { max-height: 330px; }
-  .assistant > [data-pattern] {
-    left: 0;
-    top: 28%;
-    mask-image: linear-gradient(transparent, black 72%);
-  }
 
   .planning,
   .estimator,

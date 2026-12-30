@@ -89,15 +89,9 @@
   width: 50%;
   height: 100%;
   left: 0;
-  animation: pass 7s linear infinite paused;
 }
 .incoming .track:first-child { left: -50%; }
 .outgoing .track:last-child { left: 50%; }
-.window[data-playing=true] .track { animation-play-state: running; }
-@keyframes pass {
-  0%, 15% { transform: none; animation-timing-function: cubic-bezier(.46,0,.28,1); }
-  65%, 100% { transform: translateX(100%); }
-}
 .paper, .record {
   box-sizing: border-box;
   width: min(80%, 440px);
@@ -195,7 +189,7 @@
   .window { height: 662px; }
   .incoming { clip-path: inset(0 0 50% 0); }
   .outgoing { clip-path: inset(50% 0 0 0); }
-  .track { width: 100%; height: 50%; top: 0; animation-name: passDown; }
+  .track { width: 100%; height: 50%; top: 0; }
   .incoming .track:first-child { top: -50%; left: 0; }
   .outgoing .track:last-child { top: 50%; left: 0; }
   .beam { inset: 50% 0 auto; margin: -1px 0 0; width: auto; height: 2px; }
@@ -205,10 +199,6 @@
   .record dl > div { min-height: 32px; }
   .check { padding-top: 8px; font-size: 12px; }
   .record dd { font-size: 13px; }
-  @keyframes passDown {
-    0%, 15% { transform: none; animation-timing-function: cubic-bezier(.46,0,.28,1); }
-    65%, 100% { transform: translateY(100%); }
-  }
 }
 @media (max-width: 460px) {
   .tabs button:not(.pause) svg { display: none; }

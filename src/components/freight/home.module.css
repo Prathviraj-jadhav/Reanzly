@@ -1,24 +1,5 @@
 main .hero {
   padding: clamp(38px, 4.3vw, 62px) 24px clamp(52px, 6vw, 84px);
-  background:
-    radial-gradient(ellipse 44% 50% at 50% 21%, #031327 13%, #021022a8 54%, transparent),
-    radial-gradient(ellipse 94% 26% at 52% 66%, #e5f8ff 12%, #92cdfd 38%, #266ed8 65%, transparent),
-    linear-gradient(180deg, var(--paper), #041329 20%, #09295d 39%, #276dd5 55%, #9ad5ff 66%, #2162b1 77%, #051a37 93%, var(--paper));
-}
-
-main .hero .haze {
-  background: radial-gradient(ellipse at 50% 75%, #a4dfff, transparent 58%);
-  transform: none;
-}
-
-main .hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  content: "";
-  background: url(/freight/starlight.svg) center top / 390px 390px;
-  mask-image: linear-gradient(transparent, black 24%, black 66%, transparent);
-  pointer-events: none;
 }
 
 main .hero .pill {
@@ -31,17 +12,6 @@ main .hero .pill {
 main .hero h1 {
   margin-top: clamp(19px, 2.1vw, 28px);
   color: var(--ink);
-}
-
-@supports (background-clip: text) {
-  main .hero h1 {
-    background: linear-gradient(175deg, #fff 32%, #bedffd 90%);
-    background-clip: text;
-    color: transparent;
-  }
-}
-@media (forced-colors: active) {
-  main .hero h1 { color: CanvasText; }
 }
 
 main .hero > p {
@@ -69,7 +39,7 @@ main .hero .trial {
 main .trust {
   padding: clamp(42px, 5.3vw, 74px) 0;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--panel), var(--surface));
+  background: var(--field);
 }
 
 main .trust > div:first-of-type {

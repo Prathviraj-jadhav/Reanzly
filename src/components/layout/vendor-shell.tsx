@@ -1,5 +1,5 @@
 "use client";
-import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
+import { WorkspaceMark } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -476,7 +476,6 @@ export function VendorShell() {
 
           {/* Scrollable content */}
           <div data-workspace-scroll="vendor" className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
-            <WorkspaceSky />
             <div className="mx-auto w-full max-w-[1400px] px-4 py-5 sm:px-6 lg:px-8">
               <ErrorBoundary label={activeLabel}>
                 {safeActive === "overview" && (

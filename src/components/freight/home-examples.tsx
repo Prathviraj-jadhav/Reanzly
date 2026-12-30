@@ -41,7 +41,7 @@ export function PlanningBoard({ cards }: { cards: Cards }) {
       </div>
       <div className={p.week} role="group" aria-label="Planning days">
         {cards.map((card, index) => (
-          <button key={card.tag} type="button" aria-pressed={day === index} aria-controls="planning-detail" onClick={() => setDay(index)}>
+          <button key={card.tag} data-motion-item type="button" aria-pressed={day === index} aria-controls="planning-detail" onClick={() => setDay(index)}>
             <span>{card.tag}</span>
             <strong>{card.title}</strong>
           </button>
@@ -55,7 +55,7 @@ export function PlanningBoard({ cards }: { cards: Cards }) {
           <p>{entry.text}</p>
         </div>
       </article>
-      <figure className={p.planArtwork}>
+      <figure className={p.planArtwork} data-motion-item>
         <ProductArtwork screen="trips" sizes="(max-width: 920px) 89vw, 710px" />
         <figcaption>Trip register preview</figcaption>
       </figure>
@@ -90,21 +90,21 @@ export function RoleWorkspace({ cards }: { cards: Cards }) {
         {cards.map((card, index) => {
           const Icon = roleIcons[index];
           return (
-            <button key={card.title} type="button" aria-pressed={selected === index} aria-controls="role-preview" onClick={() => select(index)}>
+            <button key={card.title} data-motion-item type="button" aria-pressed={selected === index} aria-controls="role-preview" onClick={() => select(index)}>
               <Icon size={17} strokeWidth={1.8} aria-hidden="true" /> {card.title}
             </button>
           );
         })}
       </div>
       <div id="role-preview" className={p.rolePanel} ref={detail} aria-live="polite">
-        <div className={p.roleCopy}>
+        <div className={p.roleCopy} data-panel-part>
           <h3>{role.title}</h3>
           <p>{role.text}</p>
           <FreightLink className={p.textLink} href={link.href}>
             {link.label} <ArrowRight size={16} aria-hidden="true" />
           </FreightLink>
         </div>
-        <figure className={p.roleArtwork}>
+        <figure className={p.roleArtwork} data-panel-part>
           <div className={p.frameBar}><span /> <span /> <span /> <small>{productScreens[screen].label} preview</small></div>
           <ProductArtwork screen={screen} sizes="(max-width: 720px) 88vw, 690px" />
           <figcaption>Related Reanzly screen · sample data</figcaption>

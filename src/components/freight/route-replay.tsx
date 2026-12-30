@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useMotion, usePanelMotion } from "./motion";
 import Image from "next/image";
 import x from "./examples.module.css";
 
@@ -12,8 +14,21 @@ const reports = [
 
 function TripPhoto({ index }: { index: number }) {
   const report = reports[index];
+  const frame = useRef<HTMLElement>(null);
+  useMotion(frame, (photo) => {
+    const image = photo.querySelector('img[data-active="true"]');
+    if (!image) return;
+    const shot = gsap.timeline({
+      scrollTrigger: { trigger: photo, start: "top 95%", once: true },
+      defaults: { ease: "power3.out", clearProps: "transform,opacity" },
+    });
+    shot.from(image, { scale: 1.12, opacity: 0.45, duration: 1.15 })
+      .from(photo.querySelectorAll("figcaption div:nth-child(2) > *"), {
+        y: 18, opacity: 0, stagger: 0.08, duration: 0.48,
+      }, 0.08);
+  }, [index]);
   return (
-    <figure className={x.checkpoint}>
+    <figure className={x.checkpoint} ref={frame}>
       {reports.map((point, i) => (
         <Image key={point.photo} fill src={`/freight/${point.photo}.webp`} sizes="(max-width: 780px) 96vw, 660px"
           alt={point.alt} aria-hidden={i !== index} data-active={i === index} />
@@ -36,6 +51,8 @@ function TripPhoto({ index }: { index: number }) {
 
 export function RouteReplay() {
   const [index, setIndex] = useState(1);
+  const note = useRef<HTMLDivElement>(null);
+  usePanelMotion(note, index);
   return (
     <>
       <TripPhoto index={index} />
@@ -48,7 +65,7 @@ export function RouteReplay() {
             </button>
           ))}
         </div>
-        <div className={x.note} role="status"><strong>{reports[index].name}</strong> {reports[index].note}</div>
+        <div ref={note} className={x.note} role="status"><strong>{reports[index].name}</strong> {reports[index].note}</div>
       </div>
     </>
   );

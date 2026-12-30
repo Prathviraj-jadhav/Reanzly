@@ -49,11 +49,11 @@
 :root {
   --radius: 3px;
   --radius-sm: 2px;
-  --rz-bg: #eef5ff;
+  --rz-bg: #f6f6f6;
   --rz-surface: #fff;
   --rz-surface-elevated: #fff;
-  --rz-sidebar: #f7fbff;
-  --rz-header: #f7fbff;
+  --rz-sidebar: #ffffff;
+  --rz-header: #ffffff;
   --rz-border: #c5d8ed;
   --rz-border-subtle: #dbe7f5;
   --rz-border-hover: #73a2d6;
@@ -115,13 +115,13 @@
 }
 
 .dark {
-  --rz-bg: #020e1b;
-  --rz-surface: #081e34;
-  --rz-surface-elevated: #0b243e;
-  --rz-sidebar: #05182b;
-  --rz-header: #061a2f;
-  --rz-border: #25435f;
-  --rz-border-subtle: #19334e;
+  --rz-bg: #0c0c0c;
+  --rz-surface: #191919;
+  --rz-surface-elevated: #202020;
+  --rz-sidebar: #141414;
+  --rz-header: #141414;
+  --rz-border: #383838;
+  --rz-border-subtle: #2c2c2c;
   --rz-border-hover: #507ba6;
   --rz-text: #f0f8ff;
   --rz-text-secondary: #cee1f4;
@@ -130,7 +130,7 @@
   --rz-text-placeholder: #8ba9ca;
   --rz-hover: #123657;
   --rz-hover-strong: #184676;
-  --rz-input-bg: #05182b;
+  --rz-input-bg: #141414;
   --rz-badge-bg: #15395f;
   --rz-selected-bg: #164479;
   --rz-overlay: #000816a8;

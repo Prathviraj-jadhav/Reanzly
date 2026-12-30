@@ -47,7 +47,6 @@ function Actions({ links, animate = false }: { links: LinkItem[]; animate?: bool
 function Hero() {
   return (
     <section className={`${s.hero} ${h.hero}`} data-reveal>
-      <div data-haze="ambient" aria-hidden="true" className={`${s.haze} ${h.haze}`} />
       <span data-enter className={s.pill + " " + h.pill}>
         For logistics businesses in India
       </span>
@@ -67,7 +66,7 @@ function Hero() {
           demo,
         ]}
       />
-      <FreightLink className={s.trial + " " + h.trial} href="/plans">
+      <FreightLink data-enter className={s.trial + " " + h.trial} href="/plans">
         Compare plans
       </FreightLink>
       <Preview />
@@ -128,7 +127,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
     const photo = b.filterable ? guidePhotos[c.links[0]?.href] : c.photo;
     const illustration = b.filterable && guideArt[c.links[0]?.href];
     return (
-      <article key={c.id || c.title + i} id={c.id} className={`${s.card} ${journal.entry} ${detailed ? d.detailCard : ""}`} data-motion-item={detailed || undefined}>
+      <article key={c.id || c.title + i} id={c.id} className={`${s.card} ${journal.entry} ${detailed ? d.detailCard : ""}`} data-motion-item>
         {photo && <div className={journal.thumbnail}><FreightPhoto scene={photo} sizes="(max-width: 980px) 94vw, (max-width: 1200px) 47vw, 590px" /></div>}
         {illustration && <div className={journal.thumbnail}><Image src={illustration} fill sizes="(max-width: 720px) 94vw, 390px" alt="" /></div>}
         {featured && i === 0 && (
@@ -171,7 +170,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
       {b.intro && <p>{b.intro}</p>}
       {b.tool && <Tool name={b.tool} />}
       {b.productScreen && (
-        <div className={productStyles.detailPreview}>
+        <div className={productStyles.detailPreview} data-motion-item>
           <ScreenLens key={b.productScreen} screen={b.productScreen}>
             <ProductFrame screen={b.productScreen} />
           </ScreenLens>
@@ -275,7 +274,6 @@ export function FreightSite({ page }: { page?: PageData }) {
         <main id="content" data-home={page ? undefined : true}>
           {page ? (
             <section className={`${s.inner} ${d.innerHero} ${e.innerHero}`} data-reveal>
-              <div data-haze="ambient" aria-hidden="true" className={s.haze} />
               <small data-enter>{page.tag}</small>
               <h1 data-enter>{page.headline}</h1>
               <p data-enter>{page.intro}</p>

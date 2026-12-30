@@ -1,5 +1,5 @@
 "use client";
-import { WorkspaceMark, WorkspaceSky } from "@/components/workspace/workspace-sky";
+import { WorkspaceMark } from "@/components/workspace/workspace-sky";
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useAppStore } from "@/lib/store/app-store";
@@ -153,7 +153,6 @@ export function AppShell({ children }: { children?: React.ReactNode }) {
             system-wide alert is set in the store. Dismissible per session. */}
         <AlertBanner />
         <main data-workspace-scroll="main" className="scrollbar-thin flex flex-1 flex-col overflow-y-auto">
-          <WorkspaceSky />
           <div className="mx-auto w-full max-w-[1440px] px-4 py-4 sm:px-5 sm:py-5 lg:px-8">
             {/* ErrorBoundary wraps the module router so a crash in one
                 module renders a graceful fallback instead of a white screen. */}
