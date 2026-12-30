@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="blue" cx=".9" cy=".94" r=".89">
+      <stop stop-color="#4bafff"/><stop offset=".37" stop-color="#074bf3"/>
+      <stop offset="1" stop-color="#031957" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tile" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path fill="#030f42" d="M0 0H40V160H0Z M0 0H160V40H0Z" opacity=".21"/>
+      <path fill="#030f42" d="M80 0H120V160H80Z M0 80H160V120H0Z" opacity=".1"/>
+      <path fill="#a3eeff" d="M40 40H80V80H40Z M120 120H160V160H120Z" opacity=".09"/>
+      <path fill="#020b24" d="M0 120H40V160H0Z M80 0H120V40H80Z" opacity=".13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#blue)" d="M0 0H600V360H0Z"/>
+  <path fill="url(#tile)" d="M0 0H600V360H0Z"/>
+</svg>

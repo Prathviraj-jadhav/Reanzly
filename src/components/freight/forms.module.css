@@ -35,9 +35,9 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: var(--horizon);
-  opacity: 0.36;
-  mask-image: radial-gradient(ellipse at bottom right, #000, transparent 76%);
+  background: var(--rz-art-folds) right top / 100% 70% no-repeat;
+  mask-image: radial-gradient(ellipse 70% 57% at 92% 0, #000, transparent);
+  opacity: .76;
 }
 
 .formIcon {

@@ -47,6 +47,11 @@
 /* Shared workspace surfaces. Map the existing component API once so menus,
    sheets, charts and dialogs rendered in portals also follow the active theme. */
 :root {
+  /* Decorative artwork shared by individual cards and metric widgets. */
+  --rz-art-folds: url("/freight/card-folds.svg");
+  --rz-art-pixels: url("/freight/card-pixels.svg");
+  --rz-art-cascade: url("/freight/card-cascade.svg");
+  --rz-art-flare: url("/freight/card-flare.svg");
   --radius: 3px;
   --radius-sm: 2px;
   --rz-bg: #f6f6f6;

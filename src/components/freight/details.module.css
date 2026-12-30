@@ -65,17 +65,25 @@
 }
 
 .detailSection .featureGrid > .detailCard:first-child {
-  background: linear-gradient(124deg, #082447 14%, var(--action) 72%, #124b8b);
+  background:
+    linear-gradient(90deg, #060f29 6%, #071744bf 52%, transparent 84%),
+    var(--rz-art-pixels) center / cover, #123fc3;
   border-color: var(--accent);
   color: var(--ink);
 }
 
-.featureGrid > .detailCard:first-child::before {
-  background:
-    linear-gradient(90deg, #081f3744 1px, transparent 1px),
-    linear-gradient(#081f3744 1px, transparent 1px);
-  background-size: 26px 26px;
+.featureGrid > .detailCard:first-child::before { content: none; }
+
+.featureGrid > .detailCard:nth-child(n + 3)::before,
+.explorerResult::before {
+  inset: auto 0 0 auto;
+  width: min(74%, 330px);
+  background: var(--art, var(--rz-art-folds)) center / 100% 100%;
+  mask-image: radial-gradient(ellipse 85% 84% at 100% 100%, black, transparent);
+  opacity: .78;
 }
+.featureGrid > .detailCard:nth-child(4) { --art: var(--rz-art-flare); }
+.featureGrid > .detailCard:nth-child(5) { --art: var(--rz-art-cascade); }
 
 .featureGrid > .detailCard:first-child p {
   color: var(--ink);

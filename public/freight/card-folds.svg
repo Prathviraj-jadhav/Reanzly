@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="facet" x1=".05" y1=".95" x2=".79" y2=".52">
+      <stop stop-color="#99e6ff"/><stop offset=".28" stop-color="#2e89ff"/>
+      <stop offset=".62" stop-color="#114cfe" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#062671" stop-opacity="0"/>
+    </linearGradient>
+    <path id="fold" fill="url(#facet)" d="M5 161L93 9Q100 -3 107 9L195 161Q202 173 188 173H12Q-2 173 5 161"/>
+    <g id="strip">
+      <use href="#fold"/>
+      <use href="#fold" transform="rotate(180 154 89)"/>
+      <use href="#fold" x="216"/>
+      <use href="#fold" transform="rotate(180 262 89)"/>
+      <use href="#fold" x="432"/>
+      <use href="#fold" transform="rotate(180 370 89)"/>
+      <use href="#fold" x="648"/>
+    </g>
+  </defs>
+  <use href="#strip" x="-42"/>
+  <use href="#strip" x="-42" y="180"/>
+</svg>

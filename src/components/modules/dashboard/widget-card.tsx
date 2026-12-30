@@ -47,6 +47,7 @@ export function SortableWidget({
   return (
     <div
       ref={setNodeRef}
+      data-widget={widgetId}
       style={style}
       className={cn(
         "dashboard-widget",
@@ -134,7 +135,7 @@ export function StaticWidget({
 }) {
   const def = WIDGET_CATALOG_MAP[widgetId];
   return (
-    <div className={cn(sizeClasses(size), "dashboard-widget flex flex-col rounded-[6px] border border-border bg-card")}>
+    <div data-widget={widgetId} className={cn(sizeClasses(size), "dashboard-widget flex flex-col rounded-[6px] border border-border bg-card")}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <h3 className="truncate text-[13px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
         <span className="text-[9px] tabular uppercase tracking-wider text-muted-foreground/60">

@@ -430,7 +430,7 @@
   color: var(--ink);
   border-color: var(--accent);
   border-radius: 7px;
-  background: linear-gradient(145deg, #082447, #0d3866);
+  background: #0a162f;
 }
 
 .estimatorTool form output :is(small, p, strong) {
@@ -661,6 +661,7 @@
   position: relative;
   overflow: clip;
   padding-bottom: 92px;
+  background: var(--rz-art-flare) center bottom / 100% 102px no-repeat, #080f23;
 }
 
 .assistantDemo [data-pattern="wave"] {
@@ -712,11 +713,36 @@
 
 .moduleCard[data-featured] {
   grid-column: span 2;
-  background: radial-gradient(ellipse at 82% 95%, var(--selected), transparent 78%), var(--raised);
+  background:
+    linear-gradient(100deg, #090f21 5%, #09112bd9 47%, transparent 95%),
+    var(--rz-art-pixels) center / cover, #102e79;
+}
+.moduleCard[data-featured]:nth-child(2) {
+  background:
+    linear-gradient(100deg, #081123 5%, #06142bd9 47%, transparent 100%),
+    var(--rz-art-cascade) center / cover, #0a3671;
 }
 
-.moduleCard[data-featured]:nth-child(2) {
-  background: radial-gradient(ellipse at 52% 110%, var(--raised), transparent 80%), var(--panel);
+.moduleCard:not([data-featured]) {
+  background: #0c1120;
+  --art: var(--rz-art-pixels);
+}
+.moduleCard:not([data-featured]) .moduleCopy p { color: #c5cfdb; }
+.moduleCard:nth-child(4) { --art: var(--rz-art-flare); }
+.moduleCard:nth-child(5) { --art: var(--rz-art-folds); }
+.moduleCard:nth-child(6) { --art: var(--rz-art-cascade); }
+.moduleCard:not([data-featured])::after {
+  content: "";
+  margin-top: auto;
+  height: clamp(62px, 7.4vw, 98px);
+  background: var(--art) center bottom / 100% 160% no-repeat;
+  mask-image: linear-gradient(transparent, black 72%);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .moduleCard:not([data-featured])::after { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+  .moduleCard:not([data-featured]):is(:hover, :focus-visible)::after { transform: scale(1.12, 1.18); }
 }
 
 .moduleCard:hover {
@@ -741,6 +767,7 @@
 }
 
 .moduleCopy > svg {
+  color: white;
   grid-row: 1;
   grid-column: 2;
   margin-top: 4px;
@@ -1176,6 +1203,16 @@
     grid-template-columns: 29px minmax(0, 1fr) 72px;
     padding-inline: 8px;
     gap: 6px;
+  }
+}
+
+@media (max-width: 620px) {
+  .moduleCard[data-featured] {
+    grid-column: 1 / -1;
+  }
+
+  .moduleCard[data-featured] .moduleCopy {
+    background: linear-gradient(180deg, transparent, #060e2073 70%, transparent);
   }
 }
 
