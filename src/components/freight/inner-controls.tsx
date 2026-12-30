@@ -6,7 +6,7 @@ import { FreightLink } from "./link";
 import c from "./inner-controls.module.css";
 
 const hints: Record<string, string[]> = {
-  "services-directory": ["Staffing", "Software", "Sales"],
+  "services-directory": ["IT services", "Staffing", "Software", "Sales"],
   "business-types": ["Fleet", "Warehouse", "Suppliers"],
   "product-areas": ["Driver", "Finance", "Portal"],
   "marketplace-categories": ["Transport", "Storage", "Repairs"],

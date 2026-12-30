@@ -172,8 +172,21 @@ export const productBlock = block("Reanzly software modules", "Choose a module b
 export const businessPages: Readonly<Record<string, PageData>> = {
   ...Object.fromEntries(Object.entries(services).map(([slug, guide]) => [slug, servicePage(guide)])),
   ...Object.fromEntries(Object.entries(audienceDetails).map(([slug, details]) => [slug, audiencePage(details)])),
+  "it-services": landing("IT services and products", "IT services for logistics and manufacturing", "Explore software, automation and cloud services for your business. Choose a workflow and tell us what needs to connect.", "Professional services", link("Browse products and services", "#it-catalogue"), enquiry("project", "IT services", "Discuss a project"), [
+    block("Products and services", "Open a card to see a sample workflow and project scope. We’ll confirm availability, integrations, delivery dates and pricing with you.", { id: "it-catalogue" }),
+    block("How a project takes shape", "Start with a single site or workflow. Agree on what success looks like before extending it to other teams.", {
+      cards: [
+        card("Map the work", "Bring a sample order, form or report. Identify who enters each detail, where it goes and what holds up the next step."),
+        card("Test one handoff", "Choose a pilot, such as passing a quality release from QMS to WMS. Check permissions, missing data and exceptions with the people responsible."),
+        card("Plan the rollout", "Review pilot results against your starting point. Agree on data migration, training, support and a rollout schedule for each location."),
+      ],
+    }),
+  ]),
   services: landing("Professional services", "Professional services for logistics businesses", "Discuss projects in staffing, software, sales, marketing and operations. We’ll define the scope and availability with you.", "Professional services", enquiry("growth", "Professional services consultation", "Discuss a service"), link("Find your workflow", "/solutions"), [
-    block("Find a service", "Choose the area that matches what you want to improve.", { id: "services-directory", cards: Object.entries(services).map(([slug, guide]) => card(guide.name, guide.problem, link("Explore this service", `/services/${slug}`))) }),
+    block("Find a service", "Choose the area that matches what you want to improve.", { id: "services-directory", cards: [
+      card("IT services and products", "Find warehouse, fleet, manufacturing and business software alongside cloud, automation and consulting services.", link("Browse the IT catalogue", "/it-services")),
+      ...Object.entries(services).map(([slug, guide]) => card(guide.name, guide.problem, link("Explore this service", `/services/${slug}`))),
+    ] }),
   ]),
   marketplace: landing("Supply chain marketplace", "Supply chain marketplace enquiries", "Choose a category and tell us what you need or can offer. We’ll discuss availability and listing details before anything is published.", "Marketplace", enquiry("marketplace", "List my business", "Express interest in listing"), link("See marketplace categories", "#marketplace-categories"), [
     block("Marketplace categories", "Choose the category that matches your enquiry.", { id: "marketplace-categories", cards: marketplaceCategories.map(([name, description]) => card(name, description, enquiry("marketplace", name, "Enquire about this category"))) }),

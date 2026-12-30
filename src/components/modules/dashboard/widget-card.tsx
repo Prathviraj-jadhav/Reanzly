@@ -4,6 +4,7 @@ import { type ReactNode } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, X, Maximize2, ChevronDown } from "lucide-react";
+import { useCardMotion } from "@/components/shared/use-card-motion";
 import { cn } from "@/lib/utils";
 import {
   WIDGET_CATALOG_MAP, sizeClasses, nextSize, WIDGET_SIZE_META, type WidgetSize,
@@ -33,6 +34,7 @@ interface SortableWidgetProps {
 export function SortableWidget({
   iid, widgetId, size, editMode, readOnly, onRemove, onResize, children,
 }: SortableWidgetProps) {
+  const header = useCardMotion<HTMLDivElement>("widget", widgetId);
   const def = WIDGET_CATALOG_MAP[widgetId];
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: iid });
 
@@ -58,7 +60,7 @@ export function SortableWidget({
       )}
     >
       {/* ===== Header / chrome ===== */}
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+      <div ref={header} className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <div className="flex min-w-0 items-center gap-1.5">
           {editMode && !readOnly && (
             <button
@@ -133,10 +135,11 @@ export function StaticWidget({
 }: {
   widgetId: string; size: WidgetSize; children: ReactNode;
 }) {
+  const header = useCardMotion<HTMLDivElement>("widget", widgetId);
   const def = WIDGET_CATALOG_MAP[widgetId];
   return (
     <div data-widget={widgetId} className={cn(sizeClasses(size), "dashboard-widget flex flex-col rounded-[6px] border border-border bg-card")}>
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+      <div ref={header} className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <h3 className="truncate text-[13px] font-medium tracking-tight text-foreground">{def?.title ?? widgetId}</h3>
         <span className="text-[9px] tabular uppercase tracking-wider text-muted-foreground/60">
           {WIDGET_SIZE_META[size].label}

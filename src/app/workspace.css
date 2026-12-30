@@ -119,6 +119,28 @@
     container-type: size;
   }
   /* Keep art attached to the metric when widgets move or resize. */
+  /* Keep the decoration inside the header strip, clear of data and controls.
+     Standalone metrics carry their artwork in the body instead. */
+  .dashboard-widget[data-widget^="chart-"] { --widget-art: var(--rz-art-cascade); }
+  .dashboard-widget[data-widget^="list-"] { --widget-art: var(--rz-art-folds); }
+  .dashboard-widget[data-widget^="table-"] { --widget-art: var(--rz-art-pixels); }
+  .dashboard-widget:not(:has(> div:nth-child(2) > .rz-kpi:only-child)) > div:first-child {
+    position: relative;
+    isolation: isolate;
+  }
+  .dashboard-widget:not(:has(> div:nth-child(2) > .rz-kpi:only-child)) > div:first-child::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(210px, 55%);
+    pointer-events: none;
+    background: var(--widget-art, var(--rz-art-flare)) right center / var(--art-width, 100%) 145% no-repeat;
+    mask-image: linear-gradient(90deg, transparent, black 68%, #0003 96%);
+    border-radius: inherit;
+    opacity: calc(var(--header-art, .21) + var(--art-lift, 0));
+  }
+  .dark .dashboard-widget { --header-art: .48; }
   .dashboard-widget[data-widget="kpi-active-trips"] { --widget-art: var(--rz-art-cascade); }
   .dashboard-widget[data-widget="kpi-on-time"] { --widget-art: var(--rz-art-pixels); }
   .dashboard-widget[data-widget="kpi-revenue-today"] { --widget-art: var(--rz-art-flare); }
@@ -130,11 +152,11 @@
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    background: var(--widget-art, var(--rz-art-pixels)) right center / 100% 100% no-repeat;
+    background: var(--widget-art, var(--rz-art-pixels)) right center / var(--art-width, 100%) 100% no-repeat;
     mask-image: radial-gradient(ellipse 78% 74% at 100% 56%, black, transparent);
-    opacity: .33;
+    opacity: calc(.33 + var(--art-lift, 0));
   }
-  .dark .dashboard-widget .rz-kpi:only-child::before { opacity: .76; }
+  .dark .dashboard-widget .rz-kpi:only-child::before { opacity: calc(.76 + var(--art-lift, 0)); }
   .dashboard-widget .rz-kpi:only-child {
     height: 100%;
     border: 0;
@@ -208,5 +230,6 @@
 }
 @media print, (forced-colors: active) {
   .rz-sky { display: none; }
-  .dashboard-widget .rz-kpi:only-child::before { content: none; }
+  .dashboard-widget[data-widget] > div:first-child::before,
+  .dashboard-widget .rz-kpi:only-child::before { content: none !important; }
 }

@@ -57,7 +57,7 @@ const workflowScenes: Partial<Record<string, FreightScene>> = {
 };
 
 const directoryScenes: Partial<Record<string, FreightScene[]>> = {
-  services: ["driver", "blueprint", "yard"],
+  services: ["dispatch", "driver", "blueprint", "yard"],
   marketplace: ["truck", "crane", "parcel"],
   partners: ["office", "yard"],
   platform: ["dispatch", "truck"],
@@ -94,6 +94,11 @@ export function publicPage(slug: string): PageData | undefined {
     const { title, intro } = examples[example];
     const after = blocks[1]?.tag === "Sample record" ? 2 : 1;
     blocks.splice(after, 0, block(title, intro, { id: "working-example", example }));
+  }
+  if (["custom-software", "feature-directory", "automation", "consulting"].includes(slug)) {
+    blocks.push(block("Explore IT services and products", "Compare warehouse, transport, manufacturing and business systems. See what each project can cover and how it could work in your team.", {
+      actions: [{ label: "Browse the IT catalogue", href: "/it-services" }],
+    }));
   }
   return { ...page, blocks };
 }

@@ -42,8 +42,8 @@ export const megaMenus = {
     description: "Discuss a project with Reanzly, enquire about marketplace listings, or explore the partner programme.",
     action: { label: "Explore services", href: "/services" },
     columns: [
-      { label: "For your business", links: services.slice(0, 2) },
-      { label: "Work together", links: services.slice(2) },
+      { label: "For your business", links: services.slice(0, 3) },
+      { label: "Work together", links: services.slice(3) },
     ],
     feature: { title: "Follow the connected supply chain", href: "/ecosystem", image: "/freight/freight-arch.webp" },
   },

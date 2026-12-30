@@ -16,6 +16,7 @@ import { detailIcon } from "./detail-icons";
 import { FreightPhoto } from "./freight-photo";
 import { PlanningBoard, RoleWorkspace } from "./home-examples";
 import { Tool } from "./interactive";
+import { CardArt } from "./card-art";
 import { FreightLink } from "./link";
 import { Questions } from "./preview";
 import { OperationsMap } from "./operations-map";
@@ -196,10 +197,10 @@ function Solutions({ block }: SectionProps) {
   );
 }
 
-export function PlanGrid({ block }: SectionProps) {
+export function PlanGrid({ block, innerPage }: SectionProps & { innerPage?: boolean }) {
   return (
     <div className={p.planGrid}>
-      {block.cards.map((card) => (
+      {block.cards.map((card, index) => (
         <article key={card.title} className={p.planCard} data-motion-item data-featured={card.title === "Growth" || undefined}>
           <h3>{card.title}</h3>
           <p>{card.text}</p>
@@ -207,6 +208,7 @@ export function PlanGrid({ block }: SectionProps) {
             {card.items.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}
           </ul>
           <TextLinks links={card.links} />
+          {innerPage && <CardArt index={index} />}
         </article>
       ))}
     </div>

@@ -7,13 +7,14 @@ import { Preview } from "./preview";
 import { FieldExample } from "./field-example";
 import { Directory, ServiceScope, PlanFocus } from "./inner-controls";
 import inner from "./inner-controls.module.css";
+import { CardArt } from "./card-art";
 import { WorkflowLibrary } from "./workflow-library";
 import { Paperwork } from "./paperwork";
 import { HomeTrust, PlanGrid, homeDetailSections } from "./home-details";
 import { FreightPhoto, type FreightScene } from "./freight-photo";
 import { TripTour } from "./trip-tour";
 import { Motion } from "./motion";
-import { Tool, Filter } from "./interactive";
+import { Tool, Filter, ItCatalogue } from "./interactive";
 import groups from "./navigation.json";
 import { homeBlocks } from "./public-content";
 import type { Block, LinkItem, PageData } from "./content-types";
@@ -88,8 +89,13 @@ const guideArt: Partial<Record<string, string>> = {
   "/memory-check": "/freight/memory-proof.jpeg",
 };
 
+const searchTerms = new Map(groups.flatMap(group => group.links).map(link => [
+  link.href, "keywords" in link && typeof link.keywords === "string" ? link.keywords : "",
+]));
+
 function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) {
   if (b.example) return <FieldExample kind={b.example} />;
+  if (b.id === "it-catalogue") return <ItCatalogue title={b.title} intro={b.intro} />;
   if (b.id === "handoffs") return <WorkflowLibrary block={b} />;
   if (b.id === "trip-paperwork") return <Paperwork block={b} />;
   if (b.cards[0]?.id === "stage-0") return <TripTour cards={b.cards} />;
@@ -160,6 +166,7 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
             <ArrowUpRight size={16} aria-hidden="true" />
           </FreightLink>
         ))}
+        {innerPage && !b.scene && !featured && <CardArt index={i} />}
       </article>
     );
   });
@@ -186,14 +193,14 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
       )}
       {cards.length > 0 &&
         (b.tag === "Plans" ? (
-          <div className={journal.comparison}><PlanGrid block={b} /></div>
+          <div className={journal.comparison}><PlanGrid block={b} innerPage={innerPage} /></div>
         ) : b.filterable ? (
           <Filter tags={b.cards.map((c) => c.tag)}>{cards}</Filter>
         ) : searchable ? (
           <Directory
             name={b.id || b.tag}
             gridClass={[s.grid, journal.catalog, detailed && d.directoryGrid].filter(Boolean).join(" ")}
-            searchText={b.cards.map(c => [c.title, c.text, ...c.items, ...c.links.map(link => link.label)].join(" "))}
+            searchText={b.cards.map(c => [c.title, c.text, ...c.items, ...c.links.flatMap(link => [link.label, searchTerms.get(link.href)])].join(" "))}
           >
             {cards}
           </Directory>
@@ -237,9 +244,9 @@ function Content({ block: b, innerPage }: { block: Block; innerPage: boolean }) 
         </div>
         </PlanFocus>
       )}
-      {b.questions.map((q) => (
+      {b.questions.map((q, index) => (
         <details key={q.question}>
-          <summary>{q.question}</summary>
+          <summary>{q.question}{innerPage && <CardArt index={index} />}</summary>
           <p>{q.answer}</p>
           {q.links.map((a) => (
             <FreightLink key={a.href} href={a.href}>
@@ -297,6 +304,7 @@ export function FreightSite({ page }: { page?: PageData }) {
               height={44}
               alt=""
             />
+            {page && <CardArt index={1} />}
             <h2>{cta.title}</h2>
             <p>{cta.text}</p>
             <Actions links={cta.links} />

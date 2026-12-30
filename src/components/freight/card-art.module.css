@@ -1,0 +1,43 @@
+article:has(> .art), details:has(> summary > .art) {
+  position: relative;
+  isolation: isolate;
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: clip;
+  opacity: calc(.63 + var(--art-lift, 0));
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: min(78%, 295px);
+  height: min(100%, 166px);
+  background: var(--artwork) right center / var(--art-width, 100%) 100% no-repeat;
+  mask-image: radial-gradient(ellipse 83% 87% at right bottom, black 2%, #0006 46%, transparent 100%);
+}
+
+.art[data-art=cascade] { --artwork: var(--rz-art-cascade); }
+.art[data-art=pixels] { --artwork: var(--rz-art-pixels); }
+.art[data-art=folds] { --artwork: var(--rz-art-folds); }
+.art[data-art=flare] { --artwork: var(--rz-art-flare); }
+summary > .art { opacity: calc(.32 + var(--art-lift, 0)); }
+summary > .art::before { width: min(44%, 175px); }
+aside > .art { opacity: calc(.55 + var(--art-lift, 0)); }
+.art[data-banner] { opacity: calc(.84 + var(--art-lift, 0)); }
+.art[data-banner]::before {
+  top: 0;
+  width: 88%;
+  height: 107px;
+  mask-image: radial-gradient(ellipse 85% 96% at 92% 0, black 20%, transparent);
+}
+
+@media print, (forced-colors: active) {
+  .art { display: none; }
+}

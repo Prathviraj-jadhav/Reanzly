@@ -82,7 +82,11 @@ export function Header() {
   }
   const results = groups
     .flatMap((g) => g.links)
-    .filter((l) => l.label.toLowerCase().includes(query.trim().toLowerCase()));
+    .filter((l) => {
+      const term = query.trim().toLowerCase();
+      return l.label.toLowerCase().includes(term) ||
+        ("keywords" in l && typeof l.keywords === "string" && l.keywords.toLowerCase().split(" ").includes(term));
+    });
   return (
     <>
       {menu !== null && <div className={n.scrim} aria-hidden="true" />}

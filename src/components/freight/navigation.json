@@ -163,6 +163,11 @@
         "href": "/services"
       },
       {
+        "label": "IT services and products",
+        "href": "/it-services",
+        "keywords": "WMS TMS LMS FMS MES QMS HRMS ERP CRM PMS ITMS SOP VMS CMMS BI warehouse logistics transport manufacturing ticketing cloud industrial automation"
+      },
+      {
         "label": "Marketplace",
         "href": "/marketplace"
       },

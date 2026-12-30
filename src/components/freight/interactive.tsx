@@ -13,6 +13,7 @@ const loading = () => (
     Loading…
   </div>
 );
+export const ItCatalogue = dynamic(() => import("./it-catalogue").then(mod => mod.ItCatalogue), { loading });
 const TourWorkspace = dynamic(() => import("./tour-workspace"), { loading });
 const Calculator = dynamic(() => import("./tools").then((m) => m.Calculator), {
   loading,

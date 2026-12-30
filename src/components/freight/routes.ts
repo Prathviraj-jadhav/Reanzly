@@ -2,7 +2,7 @@ const sections = {
   platform: ["connect", "dispatch", "finance", "fleet", "insights", "integrations", "money", "move", "people", "proof", "stores", "tour", "feature-directory", "crm", "team-chat", "customer-portal", "supplier-portal"],
   roles: ["driver-app"],
   solutions: ["branches", "brokers", "manufacturers", "third-party-logistics", "transporters", "suppliers", "fleet-owners", "warehouses", "service-providers", "retailers"],
-  services: ["staffing", "custom-software", "marketing", "sales", "consulting", "processes", "automation"],
+  services: ["it-services", "staffing", "custom-software", "marketing", "sales", "consulting", "processes", "automation"],
   partners: ["affiliates"],
   "field-notes": ["delivery-guide", "freight-calculator", "implementation", "margin-guide", "memory-check", "pilot"],
   company: ["channel-partners", "contact", "investors", "security"],

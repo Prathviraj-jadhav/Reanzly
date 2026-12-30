@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   DndContext, closestCenter, KeyboardSensor, PointerSensor, TouchSensor,
   useSensor, useSensors, type DragEndEvent,
@@ -32,19 +32,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-
-/**
- * Reduced-motion guard - inlined here (rather than imported from
- * `@/lib/animations`) so this module doesn't statically pull the entire
- * GSAP library into the dashboard chunk. `@/lib/animations` re-exports
- * `gsap`/`useGSAP` from `gsap-utils.ts`, which imports gsap at module
- * load - so even importing the tiny `prefersReducedMotion` flag would
- * drag GSAP into the compile graph. GSAP is loaded lazily in the
- * DashboardGrid effect below instead.
- */
-const prefersReducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ============================================================
    DashboardModule - modular, customizable widget workspace.
@@ -386,39 +373,11 @@ function DashboardGrid({
   layout, editMode, readOnly, sensors, onDragEnd, onRemove, onResize,
 }: DashboardGridProps) {
   const items = layout.map((l) => l.iid);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Widget stagger entrance - plays once on mount. GSAP is lazy-loaded
-  // so it doesn't bloat the dashboard chunk's compile graph (the static
-  // import was a contributor to the dev server OOM). Scoped to the grid
-  // container via gsap.context; cleanup reverts the tweens on unmount.
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    let cancelled = false;
-    let ctx: { revert: () => void } | undefined;
-    void (async () => {
-      const { gsap } = await import("gsap");
-      if (cancelled) return;
-      ctx = gsap.context(() => {
-        gsap.from(".dashboard-widget", {
-          y: 12,
-          opacity: 0,
-          duration: 0.3,
-          stagger: 0.04,
-          ease: "power2.out",
-        });
-      }, containerRef);
-    })();
-    return () => {
-      cancelled = true;
-      ctx?.revert();
-    };
-  }, []);
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
       <SortableContext items={items} strategy={rectSortingStrategy}>
-        <div ref={containerRef} className="grid grid-cols-2 gap-3 auto-rows-[140px] md:grid-cols-4 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 auto-rows-[140px] md:grid-cols-4 lg:grid-cols-6">
           {layout.map((item) => {
             const def = WIDGET_CATALOG_MAP[item.widgetId];
             if (!def) {
@@ -559,5 +518,3 @@ function hasActiveFilter(filter: { branch?: string; group?: string; location?: s
     (filter.location && filter.location !== "All Locations"),
   );
 }
-
-
